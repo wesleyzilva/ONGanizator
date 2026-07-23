@@ -40,15 +40,17 @@ ONGanizator e uma plataforma SaaS de governanca, captacao, monitoramento e compl
 
 ## 4. Regras legais brasileiras como diferencial
 
-A plataforma deve orientar a empresa sobre qual mecanismo legal usar, quais beneficios podem existir e qual documentacao e obrigatoria. O objetivo nao e substituir assessoria juridica/contabil, mas reduzir friccao e padronizar a jornada.
+A plataforma deve orientar a empresa sobre qual mecanismo legal usar, quais beneficios podem existir e qual documentacao e obrigatoria. O objetivo nao e substituir assessoria juridica/contabil, mas reduzir friccao e padronizar a jornada. Nesse contexto, a trilha deve destacar desde o inicio a regra tributaria relevante para doacoes e incentivos, inclusive a possivel dedutibilidade no IRPJ/CSLL e o limite de ate 2% do lucro operacional, quando aplicavel.
 
 | Mecanismo | Base legal | Beneficio para empresa | Requisitos principais | Uso ideal |
 |---|---|---|---|---|
-| Doacao direta | Lei 9.249/95 e RIR/2018 | Dedutibilidade como despesa operacional dentro dos limites aplicaveis | Empresa geralmente no Lucro Real; ONG regular; recibo e finalidade clara | Doacao simples, recorrente ou institucional |
+| Doacao direta | Lei 9.249/95 e RIR/2018 | Dedutibilidade tributaria como despesa operacional dentro dos limites aplicaveis; em muitos cenarios, ate 2% do lucro operacional | Empresa geralmente no Lucro Real; ONG regular; recibo e finalidade clara; comprovacao contabeis | Doacao simples, recorrente ou institucional |
 | FIA | ECA, art. 260 | Destinacao de parte do IR devido | Projeto aprovado por CMDCA; fundo municipal/estadual | Crianca e adolescente |
 | Lei Rouanet | Lei 8.313/91 | Incentivo fiscal cultural | Projeto aprovado no MinC/PRONAC; contas especificas | Cultura, arte, patrimonio |
-| Lei de Incentivo ao Esporte | Lei 11.438/06 | Incentivo fiscal esportivo | Projeto aprovado pelo Ministerio do Esporte | Esporte, paraesporte, inclusao |
-| PRONON/PRONAS | Lei 12.715/12 | Incentivo fiscal para saude | Projeto aprovado pelo Ministerio da Saude | Oncologia e pessoa com deficiencia |
+| Lei do Esporte | Lei 11.438/06 | Incentivo fiscal esportivo | Projeto aprovado pelo Ministerio do Esporte | Esporte, paraesporte, inclusao |
+| Lei da Crianca e do Adolescente (ECA) | Lei 8.069/90 | Maior alinhamento com a protecao de criancas e adolescentes | Documentacao social, publico-alvo e evidencias de impacto | Projetos voltados a crianca e adolescente |
+| Lei do Idoso | Lei 10.741/03 | Maior alinhamento com a protecao do idoso | Cadastro/atuacao em programas de envelhecimento ativo e cuidado | Projetos com idosos |
+| PRONON/PRONAS / Lei PCD | Lei 12.715/12 | Incentivo fiscal para saude e inclusao | Projeto aprovado pelo Ministerio da Saude; foco em saude, acessibilidade e pessoa com deficiencia | Oncologia, pessoa com deficiencia e projetos de inclusao |
 | MROSC | Lei 13.019/2014 | Marco de parceria com poder publico | Plano de trabalho, chamamento/dispensa, prestacao de contas | Parcerias OSC-poder publico |
 
 ## 5. Fontes de receita
