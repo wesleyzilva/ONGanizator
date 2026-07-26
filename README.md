@@ -165,6 +165,64 @@ Workflow: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
 
 ---
 
+## Ferramentas de IA
+
+| AI Tool | Purpose & Usage |
+| :--- | :--- |
+| **Google AI Studio** | Content generation, text refinement, website documentation, and marketing copy optimization. |
+| **Perplexity** | Market research, competitive analysis, and information consolidation from diverse sources. |
+| **Gemini** | Code assistance, architectural recommendations, proposal drafting, and technical documentation. |
+
+---
+
+## Guardrails de IA
+
+Este projeto conecta ONGs, investidores e captação de recursos — contexto crítico que exige rigor no uso de IA. Seguir estes guardrails é mandatório:
+
+### 🔒 Segurança e Privacidade
+- Nunca processar dados sensíveis (PII de beneficiários, dados financeiros, termos jurídicos confidenciais) sem controle de acesso explícito.
+- Aplicar mascaramento, RBAC e criptografia ponta-a-ponta para relatórios, propostas e auditoria.
+- Logs de uso de IA devem ser auditáveis e rastreáveis.
+
+### ✅ Precisão e Não-Alucinação
+- **Proibido:** usar IA como única fonte de verdade para KPIs, metas, percentuais, regras fiscais ou análise de risco.
+- **Obrigatório:** validar output contra schema estruturado e dados internos antes de exibir.
+- Para score de maturidade, matching, e impacto — sempre retornar dados estruturados (JSON) com explicação legível.
+
+### 👤 Supervisão Humana
+- Relatórios anuais, propostas a financiadores e análise de risco reputacional **devem passar por revisão humana** antes de publicar.
+- Recomendações de captação e legal não são decisões IA — apenas sugestões para decisão humana.
+- Marque explicitamente: *"Gerado com apoio de IA - Revisar antes de usar."*
+
+### 🛡️ Proteção Contra Injeção e Entrada do Usuário
+- Sanitizar toda entrada de texto (descrições de projetos, campos livres de formulário).
+- Nunca confiar cegamente em prompts do usuário final — usar templates e contexto controlado.
+- Validar tipo de dado e comprimento antes de enviar para LLM.
+
+### 📋 Transparência e Rastreabilidade
+- Documentar qual LLM, versão de modelo e temperatura foram usados.
+- Cada artefato gerado deve ter metadados: `generated_by`, `model`, `timestamp`, `prompt_hash`.
+- Manter histórico de versões para relatórios e propostas.
+
+### ⚖️ Compliance, Viés e Responsabilidade Social
+- Auditar outputs para viés, manipulação ou mensagens enganosas.
+- Garantir que recomendações de investimento respeitem ODS e mandato organizacional.
+- Em crowdfunding e captação: honestidade total. IA não deve produzir conteúdo que distorça capacidade financeira ou impacto.
+- Revisar compliance fiscal/legal com advogado antes de publicar cálculos de incentivo ou estrutura de doação.
+
+### 🎯 Caso de Uso: O que Usar IA Para (e o que NÃO)
+
+| Use IA | Não Use IA |
+|--------|------------|
+| Resumir relatórios e consolidar dados | Análise financeira ou fiscal como fonte única |
+| Sugerir estrutura de proposta | Decisão final de risco ou aprovação |
+| Traduzir ou refinar texto | Valores, percentuais ou KPIs |
+| Gerar drafts de comunicação | Recomendações legais ou fiscais |
+| Organizar documentos jurídicos | Decisão de matching de investimento |
+| Auxiliar brainstorm de narrativa de impacto | Assinatura ou autorização de contrato |
+
+---
+
 ## Documentação
 
 - [`One-Page-ONGanizator.md`](One-Page-ONGanizator.md) — pitch executivo para investidores
