@@ -156,7 +156,7 @@ export default async function PropostePage({
         {/* Organização */}
         {org && (
           <div className="mt-4 text-brand-100 text-sm">
-            📍 {org.razaoSocial} · {org.cnpj} · {org.cidade}, {org.estado}
+            📍 {org.dataSocIAl} · {org.cnpj} · {org.cidade}, {org.estado}
           </div>
         )}
       </div>
@@ -385,7 +385,7 @@ export default async function PropostePage({
         <p className="font-semibold text-gray-800">Contato para parceria</p>
         {org && (
           <>
-            <p>{org.razaoSocial} · CNPJ {org.cnpj}</p>
+            <p>{org.dataSocIAl} · CNPJ {org.cnpj}</p>
             <p>📍 {org.cidade}, {org.estado} · Área: {org.areaAtuacao}</p>
           </>
         )}

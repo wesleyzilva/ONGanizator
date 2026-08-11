@@ -22,7 +22,7 @@ export default function EditarOrgForm({ id }: { id: string }) {
 
   const [saved, setSaved] = useState(false);
   const [form, setForm] = useState({
-    razaoSocial: existing?.razaoSocial ?? '',
+    dataSocIAl: existing?.dataSocIAl ?? existing?.razaoSocial ?? '',
     nomeFantasia: existing?.nomeFantasia ?? '',
     cnpj: existing?.cnpj ?? '',
     tipo: existing?.tipo ?? 'ong',
@@ -66,7 +66,7 @@ export default function EditarOrgForm({ id }: { id: string }) {
         <h2 className="text-base font-semibold text-gray-900 border-b pb-3">📋 Dados Legais</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Field label="Razão Social" required>
-            <input className={inputCls} value={form.razaoSocial} onChange={e => setForm(f => ({ ...f, razaoSocial: e.target.value }))} placeholder="Instituto Pantanal Vivo" />
+            <input className={inputCls} value={form.dataSocIAl} onChange={e => setForm(f => ({ ...f, dataSocIAl: e.target.value }))} placeholder="Instituto Pantanal Vivo" />
           </Field>
           <Field label="Nome Fantasia" required>
             <input className={inputCls} value={form.nomeFantasia} onChange={e => setForm(f => ({ ...f, nomeFantasia: e.target.value }))} placeholder="Pantanal Vivo" />

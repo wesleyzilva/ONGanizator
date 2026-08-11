@@ -133,7 +133,8 @@ export interface CRMLead {
 
 export interface Organization {
   id: string;
-  razaoSocial: string;
+  dataSocIAl: string;
+  razaoSocial?: string;
   nomeFantasia: string;
   cnpj: string;
   tipo: OrgType;
@@ -204,4 +205,3 @@ export interface BeneficioFiscal {
   IR_TOTAL: number;
   mecanismo: MecanismoCaptacao;
 }
-

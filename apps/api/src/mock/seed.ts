@@ -8,7 +8,7 @@ import {
 export const MOCK_ORGANIZATIONS: Organization[] = [
   {
     id: "org-001",
-    razaoSocial: "Instituto Pantanal Vivo",
+    dataSocIAl: "Instituto Pantanal Vivo",
     nomeFantasia: "Pantanal Vivo",
     cnpj: "00.000.001/0001-01",
     tipo: "ong",
@@ -23,7 +23,7 @@ export const MOCK_ORGANIZATIONS: Organization[] = [
   },
   {
     id: "org-002",
-    razaoSocial: "Cooperativa Sementes do Cerrado",
+    dataSocIAl: "Cooperativa Sementes do Cerrado",
     nomeFantasia: "Semente.org",
     cnpj: "00.000.002/0001-02",
     tipo: "cooperativa",
@@ -38,7 +38,7 @@ export const MOCK_ORGANIZATIONS: Organization[] = [
   },
   {
     id: "org-003",
-    razaoSocial: "Social Tech Impacto LTDA",
+    dataSocIAl: "Social Tech Impacto LTDA",
     nomeFantasia: "SocialTech",
     cnpj: "00.000.003/0001-03",
     tipo: "negocio_social",
@@ -53,7 +53,7 @@ export const MOCK_ORGANIZATIONS: Organization[] = [
   },
   {
     id: "org-004",
-    razaoSocial: "Associação Brigadas do Pantanal",
+    dataSocIAl: "Associação Brigadas do Pantanal",
     nomeFantasia: "Brigadas Pantanal",
     cnpj: "00.000.004/0001-04",
     tipo: "ong",
@@ -68,7 +68,7 @@ export const MOCK_ORGANIZATIONS: Organization[] = [
   },
   {
     id: "org-005",
-    razaoSocial: "Cooperativa Reciclagem Solidária",
+    dataSocIAl: "Cooperativa Reciclagem Solidária",
     nomeFantasia: "Recicla Solidária",
     cnpj: "00.000.005/0001-05",
     tipo: "cooperativa",
@@ -83,7 +83,7 @@ export const MOCK_ORGANIZATIONS: Organization[] = [
   },
   {
     id: "org-006",
-    razaoSocial: "ONG Raízes Comunitárias",
+    dataSocIAl: "ONG Raízes Comunitárias",
     nomeFantasia: "Raízes",
     cnpj: "00.000.006/0001-06",
     tipo: "ong",
@@ -98,7 +98,7 @@ export const MOCK_ORGANIZATIONS: Organization[] = [
   },
   {
     id: "org-007",
-    razaoSocial: "Instituto Água Limpa",
+    dataSocIAl: "Instituto Água Limpa",
     nomeFantasia: "Água Limpa",
     cnpj: "00.000.007/0001-07",
     tipo: "ong",
@@ -113,7 +113,7 @@ export const MOCK_ORGANIZATIONS: Organization[] = [
   },
   {
     id: "org-008",
-    razaoSocial: "EduImpacto Social",
+    dataSocIAl: "EduImpacto Social",
     nomeFantasia: "EduImpacto",
     cnpj: "00.000.008/0001-08",
     tipo: "negocio_social",

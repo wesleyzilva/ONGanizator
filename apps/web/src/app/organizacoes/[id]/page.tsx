@@ -31,7 +31,7 @@ export default async function OrgDetalhe({ params }: { params: Promise<{ id: str
             <h1 className="text-2xl font-bold text-gray-900">{org.nomeFantasia}</h1>
             <Link href={`/organizacoes/${id}/editar`} className="px-3 py-1 border border-gray-200 text-xs text-gray-600 rounded-lg hover:bg-gray-50">✏️ Editar</Link>
           </div>
-          <p className="text-sm text-gray-500">{org.razaoSocial} · CNPJ {org.cnpj}</p>
+          <p className="text-sm text-gray-500">{org.dataSocIAl} · CNPJ {org.cnpj}</p>
           <div className="flex gap-2 mt-2">
             <span className="badge bg-gray-100 text-gray-600">{tipoLabel[org.tipo]}</span>
             <StatusBadge status={org.nivel} />

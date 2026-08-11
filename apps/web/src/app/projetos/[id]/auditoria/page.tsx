@@ -136,7 +136,7 @@ export default async function AuditoriaPage({ params: paramsPromise }: PageProps
         <div className="p-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
           {[
             { l: 'ID do Projeto', v: projeto.id },
-            { l: 'Organização', v: org?.razaoSocial ?? projeto.organizacaoNome },
+            { l: 'Organização', v: org?.dataSocIAl ?? projeto.organizacaoNome },
             { l: 'CNPJ', v: org?.cnpj ?? '—' },
             { l: 'Status', v: projeto.status },
             { l: 'Início', v: fmtDate(projeto.dataInicio) },

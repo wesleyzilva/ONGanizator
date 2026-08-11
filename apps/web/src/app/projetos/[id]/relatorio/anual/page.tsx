@@ -54,7 +54,7 @@ export default async function RelatorioAnualPage({
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-brand-200 mb-2">Relatório Anual Consolidado</p>
             <h1 className="text-2xl font-bold leading-tight">{projeto.titulo}</h1>
-            <p className="text-brand-200 text-sm mt-1">{org?.razaoSocial ?? 'Organização'}</p>
+            <p className="text-brand-200 text-sm mt-1">{org?.dataSocIAl ?? 'Organização'}</p>
             <p className="text-brand-300 text-xs mt-2">{periodoLabel}</p>
           </div>
           {seloS && (
@@ -97,7 +97,7 @@ export default async function RelatorioAnualPage({
         <h2 className="text-lg font-bold text-gray-900 border-b border-gray-200 pb-2 mb-4">1. Identificação</h2>
         <div className="grid md:grid-cols-2 gap-4 text-sm">
           {[
-            ['ONG / Organização', org?.razaoSocial ?? '—'],
+            ['ONG / Organização', org?.dataSocIAl ?? '—'],
             ['CNPJ', org?.cnpj ?? '—'],
             ['Financiador associado', 'Fundação Horizonte Verde'],
             ['Mecanismo de captação', 'Doação Direta + Edital'],
