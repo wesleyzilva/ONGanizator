@@ -22,7 +22,7 @@ export default function EditarOrgForm({ id }: { id: string }) {
 
   const [saved, setSaved] = useState(false);
   const [form, setForm] = useState({
-    dataSocIAl: existing?.dataSocIAl ?? existing?.razaoSocial ?? '',
+    dataSocIAl: existing?.dataSocIAl ?? '',
     nomeFantasia: existing?.nomeFantasia ?? '',
     cnpj: existing?.cnpj ?? '',
     tipo: existing?.tipo ?? 'ong',
