@@ -216,57 +216,84 @@ Não é parecer jurídico nem avaliação de PCI. O credenciador, um avaliador d
 
 ## 6. Editais e captação
 
-Conferido nas fontes em 14/12/2026. Prazo e regra mudam: a palavra final é do edital. Quase todos pedem três coisas: empresa constituída como sociedade com fins lucrativos, endereço físico e um desafio técnico com risco de dar errado.
+Conferido nas fontes em 14/12/2026. Prazo e regra mudam: a palavra final é do edital. O mesmo projeto serve a todos: um piloto da plataforma com organizações sociais, medido. O que muda é quem assina a proposta e o que o dinheiro paga.
 
-### Subvenção: dinheiro que não se devolve
+### Quem assina a proposta
 
-| Edital | Quem | Onde | Valor | Prazo | Situação |
-|---|---|---|---|---|---|
-| **PIPE Jornada Tecnológica, 2ª rodada** | FAPESP | SP | Até R$ 500 mil por projeto | 26/01/2027 (pré-proposta) e 29/03/2027 (proposta completa) | Aberto |
-| **PIPE Fase 1** | FAPESP | SP | Até R$ 300 mil, em até 9 meses | Sem data | Fluxo contínuo |
-| **Tecnova, 4ª rodada** | Finep, com as fundações estaduais | SP e PR | Na última edição paulista, de R$ 470 mil a R$ 702 mil por empresa, com contrapartida de 2,5% a 10% | Sem data | Aguardando edital |
-| **COOPERAMAIS Brasil Tecnologias, Empresas** | Finep e MCTI | Nacional | Não conferido | 30/04/2027 | Aberto |
-| **Acelera Oeste, inovação aberta** | Itaipu Parquetec | PR | R$ 75 mil por startup, para até duas | 10/01/2027 | Aberto |
+| Quem assina | O que acessa | Cuidado |
+|---|---|---|
+| **Empresa** | Subvenção e aceleração: Paraná Anjo Inovador, Tecnova, Finep e, com unidade em São Paulo, o PIPE. | Tem de ser sociedade com fins lucrativos, e alguns editais pedem que a empresa já exista meses antes do prazo. Constituir cedo. |
+| **Organização social parceira** | Fundos sociais e investimento social privado: Itaipu, cooperativas de crédito, fundações. | Edital social paga o fortalecimento da gestão da organização, com a plataforma como ferramenta; não paga produto de empresa. O código segue aberto, e o acordo entre a organização e a empresa é escrito e revisto por advogado. |
+| **Universidade** | Fundação Araucária, bolsas para alunos e extensão. Quem propõe é um professor. | Propriedade intelectual e publicação entram no convênio antes de começar. |
+| **Pessoa física** | Incubação: a incubadora de Pato Branco seleciona pessoa física, sozinha ou em grupo. | Não recebe subvenção. É o passo anterior à empresa. |
+
+### Pato Branco e Sudoeste do Paraná
+
+| Edital | Quem | Onde | Quem assina | Valor | Prazo | Situação |
+|---|---|---|---|---|---|---|
+| **Incubadora Tecnológica de Pato Branco** | Prefeitura de Pato Branco, no Parque Tecnológico | PR | Pessoa física, Empresa | Incubação, sem aporte | Sem data | Confirmar na fonte |
+| **Fundo Social da Sicredi Parque das Araucárias** | Cooperativa Sicredi que atua em Pato Branco | PR | Organização social | Em 2024, mais de R$ 750 mil no total; nos exemplos de Pato Branco, de R$ 7 mil a R$ 9 mil por projeto | Sem data | Aguardando edital |
+| **Fundo Social da Cresol** | Cooperativas Cresol, com um edital por cooperativa | PR | Organização social | Em 2026, o edital de uma das cooperativas somou R$ 1,5 milhão, com pedido mínimo de R$ 1 mil | Sem data | Confirmar na fonte |
+
+- **Incubadora Tecnológica de Pato Branco.** A página da prefeitura lista um edital de seleção em fluxo contínuo; a última chamada com data, para não residentes, fechou em 25/05/2026. Seleciona pessoa física, sozinha ou em grupo, com projeto de base tecnológica. A modalidade não residente dispensa ocupar sala, o que serve a quem mora fora. Confirmar a vaga com a incubadora. Fonte: [Prefeitura de Pato Branco](https://patobranco.pr.gov.br/licitacao/edital-de-selecao-e-chamadas-itecpb-incubadoras/), conferido em 14/12/2026.
+- **Fundo Social da Sicredi Parque das Araucárias.** Para entidade da área da cooperativa. Em 2024 o cadastro de projetos foi até 15 de outubro. O valor é pequeno: paga uma etapa do piloto dentro de uma organização, não a plataforma. Fonte: [Sicredi](https://www.sicredi.com.br/coop/soma/noticias/projetos-sociais/sicredi-entrega-recursos-do-fundo-social-para-entidades-de-pato-branco/), conferido em 14/12/2026.
+- **Fundo Social da Cresol.** Pede entidade com CNPJ ativo. Conferir qual cooperativa atende o município da organização parceira e quando abre o edital de 2027. Fonte: [Cresol](https://cresol.com.br/wp-content/uploads/2026/02/Edital-Fundo-Social-Cresol-Pioneira-2026-Assinado.pdf), conferido em 14/12/2026.
+
+### Paraná
+
+| Edital | Quem | Onde | Quem assina | Valor | Prazo | Situação |
+|---|---|---|---|---|---|---|
+| **Hub GovTech Paraná, 2º edital de aceleração** | Governo do Paraná, operado pelo Parque Tecnológico de São José dos Campos | PR | Empresa | Sem informação de aporte | 26/02/2027 | Aberto |
+| **Acelera Oeste, inovação aberta** | Itaipu Parquetec | PR | Empresa | R$ 75 mil por startup, para até duas | 10/01/2027 | Aberto |
+| **Paraná Anjo Inovador** | Secretaria da Inovação e Inteligência Artificial do Paraná | PR | Empresa | Até R$ 250 mil por startup, sem devolução | Sem data | Aguardando edital |
+| **Tecnova Paraná** | Finep e Fundação Araucária | PR | Empresa | Não conferido para a nova rodada | Sem data | Aguardando edital |
+| **Edital da Itaipu para organizações sociais** | Itaipu Binacional | PR | Organização social | R$ 100 milhões no edital de 2026, para o Paraná e o sul de Mato Grosso do Sul | Sem data | Aguardando edital |
+| **Chamadas da Fundação Araucária** | Fundação Araucária | PR | Universidade | Varia por chamada | Sem data | Confirmar na fonte |
+| **Parques e incubadoras credenciados no Separtec** | Secretaria da Ciência, Tecnologia e Ensino Superior do Paraná | PR | Parque ou incubadora | R$ 25 milhões do Programa Arandu para 489 ambientes em 64 municípios | Sem data | Aguardando edital |
+
+- **Hub GovTech Paraná, 2º edital de aceleração.** Aberto a startups de todo o Brasil com solução para a gestão pública. O primeiro ciclo durou quatro meses, com turmas presenciais e on-line. Em 2026 o Hub fez uma jornada com seis municípios do Sudoeste, com final em Pato Branco. O encaixe possível é a prestação de contas de parcerias entre prefeituras e organizações. Fonte: [Consecti](https://consecti.org.br/hub-govtech-parana-gradua-57-startups-no-primeiro-ciclo-do-seu-programa-de-aceleracao/), conferido em 14/12/2026.
+- **Acelera Oeste, inovação aberta.** Dois desafios fechados: gestão de manutenção e acompanhamento de indicadores de startups. Exige residência em Marechal Cândido Rondon durante o projeto. Só vale se um dos desafios interessar como serviço. Fonte: [TI Inside](https://tiinside.com.br/11/12/2026/edital-do-itaipu-parquetec-oferece-ate-r-75-mil-para-startups-desenvolverem-solucoes-tecnologicas-no-oeste-do-parana/), conferido em 14/12/2026.
+- **Paraná Anjo Inovador.** A terceira edição saiu em maio de 2026 e o resultado, com 40 startups, em 26/11/2026. A quarta ainda não tem data. Só para startup do Paraná. A primeira edição aprovou projetos de Pato Branco, Francisco Beltrão e Dois Vizinhos. Fonte: [Diário do Sudoeste](https://diariodosudoeste.com.br/parana-anjo-inovador-seleciona-40-startups-em-nova-edicao/), conferido em 14/12/2026.
+- **Tecnova Paraná.** A rodada nacional saiu em junho de 2026; o edital do Paraná ainda não tem data. Na edição anterior, a empresa precisava ter sede no Paraná, faturar até R$ 16 milhões e estar registrada nove meses antes do prazo. É o motivo para constituir a empresa cedo. Fonte: [Fundação CERTI](https://insights.certi.org.br/tecnova-parana/), conferido em 14/12/2026.
+- **Edital da Itaipu para organizações sociais.** O edital de 2026 recebeu propostas até 20 de fevereiro. Não há data para 2027: olhar em janeiro. Organização contemplada no edital anterior ficou de fora da chamada seguinte. Fonte: [Revista Especiais](https://revistaespeciais.com.br/noticia/5813/itaipu-abre-novo-edital-para-apoiar-projetos-de-organizacoes-sociais), conferido em 14/12/2026.
+- **Chamadas da Fundação Araucária.** Quem propõe precisa ter vínculo de emprego com instituição de ensino ou pesquisa sem fins lucrativos do Paraná. O caminho é um professor parceiro. Em dezembro de 2026 a página não listava chamada aberta para startups nem para organizações sociais. Fonte: [Fundação Araucária](https://www.fappr.pr.gov.br/Programas-Abertos), conferido em 14/12/2026.
+- **Parques e incubadoras credenciados no Separtec.** O dinheiro vai para os parques e incubadoras, não para a empresa. É o sinal para perguntar ao parque da região pelo edital de incubação ou residência de 2027 e pelas bolsas para alunos. Fonte: [Brasil Inovador](https://brasilinovador.com.br/parana-celebra-uma-decada-de-separtec-e-anuncia-aporte-de-r-25-mi-para-ambientes-de-inovacao/), conferido em 14/12/2026.
+
+### Nacionais
+
+| Edital | Quem | Onde | Quem assina | Valor | Prazo | Situação |
+|---|---|---|---|---|---|---|
+| **COOPERAMAIS Brasil Tecnologias, Empresas** | Finep e MCTI | Nacional | Empresa | Não conferido | 30/04/2027 | Aberto |
+| **Pequenos negócios e startups em unidade EMBRAPII** | EMBRAPII e Sebrae | Nacional | Empresa | EMBRAPII entra com até 50% do projeto; o Sebrae cobre até 70% da parte da empresa | Sem data | Fluxo contínuo |
+| **Programa de Apoio a Projetos Sociais** | Fundação Salvador Arena | Nacional | Organização social | Até R$ 380 mil por projeto, na edição de 2027 | Sem data | Aguardando edital |
+| **Edital Impactarte** | Instituto Impactarte | Nacional | Organização social | Não conferido | Sem data | Confirmar na fonte |
+| **BNDES Garagem, Negócios de Impacto** | BNDES, com execução do Quintessa | Nacional | Empresa | Aceleração | Sem data | Aguardando edital |
+| **AWS Activate, Google for Startups e Microsoft for Startups** | Fornecedores de nuvem | Nacional | Empresa | Créditos de uso, não dinheiro | Sem data | Fluxo contínuo |
+
+- **COOPERAMAIS Brasil Tecnologias, Empresas.** Aberto até 30/04/2027. O enquadramento do projeto ainda não foi conferido no edital. Fonte: [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos), conferido em 14/12/2026.
+- **Pequenos negócios e startups em unidade EMBRAPII.** O projeto é executado por uma unidade credenciada, em geral um laboratório de universidade, com pesquisadores e alunos. O dinheiro fica na unidade; a empresa não recebe repasse. Vale para empresa com atividade de tecnologia da informação. Percentuais de notícias de 2023: conferir com a unidade. Fonte: [Agência Sebrae](https://agenciasebrae.com.br/inovacao-e-tecnologia/sebrae-e-embrapii-garantem-r-116-milhoes-para-pequenas-empresas-e-startups-desenvolverem-projetos-de-inovacao), conferido em 14/12/2026.
+- **Programa de Apoio a Projetos Sociais.** Para organizações de todo o país, em assistência social, educação, saúde e acesso a direitos. A edição de 2027 recebeu inscrições de 15/06 a 13/07/2026 e teve 671 propostas. Se o calendário se repetir, a próxima abre em junho de 2027. Fonte: [Fundação Salvador Arena](https://www.papsfsa.com.br/), conferido em 14/12/2026.
+- **Edital Impactarte.** Fluxo contínuo ao longo de 2026, para apoios em 2026 e 2027. Conferir se segue aberto em 2027. Fonte: [Capta, da ABCR](https://capta.org.br/fontes-de-financiamento/oportunidades/), conferido em 14/12/2026.
+- **BNDES Garagem, Negócios de Impacto.** O ciclo 3 de 2026 já recebeu inscrições. Acompanhar a abertura do próximo ciclo. Fonte: [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos), conferido em 14/12/2026.
+- **AWS Activate, Google for Startups e Microsoft for Startups.** Para o banco de dados e a hospedagem da fase de dados de verdade. Elegibilidade a conferir em cada programa; a escolha de nuvem não pode prender o produto a um fornecedor. Fonte: [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos), conferido em 14/12/2026.
+
+### São Paulo
+
+| Edital | Quem | Onde | Quem assina | Valor | Prazo | Situação |
+|---|---|---|---|---|---|---|
+| **PIPE Jornada Tecnológica, 2ª rodada** | FAPESP | SP | Empresa | Até R$ 500 mil por projeto | 26/01/2027 (pré-proposta) e 29/03/2027 (proposta completa) | Aberto |
+| **PIPE Fase 1** | FAPESP | SP | Empresa | Até R$ 300 mil, em até 9 meses | Sem data | Fluxo contínuo |
+| **Tecnova São Paulo** | Finep e FAPESP | SP | Empresa | Na última edição paulista, de R$ 470 mil a R$ 702 mil por empresa, com contrapartida de 2,5% a 10% | Sem data | Aguardando edital |
+| **Incubadora USP/IPEN, 5ª chamada do Programa DNA** | Cietec, com a FIESP | SP | Empresa, Pessoa física | Incubação, sem aporte | 20/01/2027 | Aberto |
+| **Parque Tecnológico Santana de Parnaíba** | Prefeitura, com gestão do Parque Tecnológico de São José dos Campos | SP | Pessoa física, Empresa | 20 vagas de incubação gratuita e 10 de residência paga; sem aporte | 16/12/2026 | Fecha nesta semana |
+| **Vai Tec** | Ade Sampa, Prefeitura de São Paulo | SP | Pessoa física, Empresa | Na 11ª edição, de 2026: R$ 52 mil e seis meses de aceleração para 25 negócios | Sem data | Aguardando edital |
 
 - **PIPE Jornada Tecnológica, 2ª rodada.** Todas as áreas. Empresa com fins lucrativos, até 250 empregados, com sede ou unidade de pesquisa no estado de São Paulo e endereço físico. MEI e empresário individual não entram; empresa ainda a constituir é aceita. O responsável é sócio e mora em SP. Quem detém o conhecimento técnico dedica pelo menos 24 horas por semana. Resultado a partir de junho de 2027. Fonte: [Alora Tecnologia](https://aloratecnologia.com.br/pipe-jornada-tecnologica-2a-rodada), conferido em 14/12/2026.
 - **PIPE Fase 1.** Mesmas exigências de empresa, sem data de corte. É a alternativa se o prazo de janeiro não der. Paga pesquisa com incerteza técnica, não a construção do produto. Fonte: [FAPESP](https://fapesp.br/pipe/normas/), conferido em 14/12/2026.
-- **Tecnova, 4ª rodada.** Rodada nacional lançada em junho de 2026 para empresas com faturamento de até R$ 16 milhões. Os editais estaduais ainda não têm data. Fonte: [Dino, no Terra (conteúdo comercial)](https://www.terra.com.br/noticias/governo-libera-r-33-bilhoes-a-fundo-perdido-para-empresas,a5977e47165d47991061bbaac910c4bcqt8kbz6d.html), conferido em 14/12/2026.
-- **COOPERAMAIS Brasil Tecnologias, Empresas.** Aberto até 30/04/2027. O enquadramento do projeto ainda não foi conferido no edital. Fonte: [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos), conferido em 14/12/2026.
-- **Acelera Oeste, inovação aberta.** Dois desafios fechados: gestão de manutenção e acompanhamento de indicadores de startups. Exige residência em Marechal Cândido Rondon durante o projeto. Só vale se um dos desafios interessar como serviço. Fonte: [TI Inside](https://tiinside.com.br/11/12/2026/edital-do-itaipu-parquetec-oferece-ate-r-75-mil-para-startups-desenvolverem-solucoes-tecnologicas-no-oeste-do-parana/), conferido em 14/12/2026.
-
-### Universidades e parques tecnológicos: endereço, alunos e laboratório
-
-| Edital | Quem | Onde | Valor | Prazo | Situação |
-|---|---|---|---|---|---|
-| **Incubadora USP/IPEN, 5ª chamada do Programa DNA** | Cietec, com a FIESP | SP | Incubação, sem aporte | 20/01/2027 | Aberto |
-| **Parque Tecnológico Santana de Parnaíba** | Prefeitura, com gestão do Parque Tecnológico de São José dos Campos | SP | 20 vagas de incubação gratuita e 10 de residência paga; sem aporte | 16/12/2026 | Fecha nesta semana |
-| **Pequenos negócios e startups em unidade EMBRAPII** | EMBRAPII e Sebrae | Nacional | EMBRAPII entra com até 50% do projeto; o Sebrae cobre até 70% da parte da empresa | Sem data | Fluxo contínuo |
-| **Parques e incubadoras credenciados no Separtec** | Secretaria da Ciência, Tecnologia e Ensino Superior do Paraná | PR | R$ 25 milhões do Programa Arandu para 489 ambientes em 64 municípios | Sem data | Aguardando edital |
-
+- **Tecnova São Paulo.** Rodada nacional lançada em junho de 2026 para empresas com faturamento de até R$ 16 milhões. O edital paulista ainda não tem data. Fonte: [Dino, no Terra (conteúdo comercial)](https://www.terra.com.br/noticias/governo-libera-r-33-bilhoes-a-fundo-perdido-para-empresas,a5977e47165d47991061bbaac910c4bcqt8kbz6d.html), conferido em 14/12/2026.
 - **Incubadora USP/IPEN, 5ª chamada do Programa DNA.** Sem limite de vagas, para projetos e empresas nascentes de base científica e tecnológica. Há também um edital de fluxo contínuo, para residentes e não residentes. Dá endereço na Cidade Universitária e acesso a alunos. Fonte: [Nidde Digital](https://niddedigital.com/incubadora-usp-ipen-abre-chamada-para-apoiar-novas-deep-techs-inscricoes-ate-20-de-janeiro/), conferido em 14/12/2026.
 - **Parque Tecnológico Santana de Parnaíba.** A incubação não pede CNPJ e dura seis meses. Resultado em 25/02/2027 e início em 08/03/2027. Fonte: [Visão Oeste](https://visaooeste.com.br/parque-tecnologico-santana-de-parnaiba-abre-edital-com-ate-30-vagas-para-startups/), conferido em 14/12/2026.
-- **Pequenos negócios e startups em unidade EMBRAPII.** O projeto é executado por uma unidade credenciada, em geral um laboratório de universidade, com pesquisadores e alunos. O dinheiro fica na unidade; a empresa não recebe repasse. Vale para empresa com atividade de tecnologia da informação. Percentuais de notícias de 2023: conferir com a unidade. Fonte: [Agência Sebrae](https://agenciasebrae.com.br/inovacao-e-tecnologia/sebrae-e-embrapii-garantem-r-116-milhoes-para-pequenas-empresas-e-startups-desenvolverem-projetos-de-inovacao), conferido em 14/12/2026.
-- **Parques e incubadoras credenciados no Separtec.** O dinheiro vai para os parques e incubadoras, não para a empresa. É o sinal para procurar o parque da região do piloto e perguntar pelo edital de incubação ou residência de 2027 e pelas bolsas para alunos. Fonte: [Brasil Inovador](https://brasilinovador.com.br/parana-celebra-uma-decada-de-separtec-e-anuncia-aporte-de-r-25-mi-para-ambientes-de-inovacao/), conferido em 14/12/2026.
-
-### Aceleração: método, rede e vitrine
-
-| Edital | Quem | Onde | Valor | Prazo | Situação |
-|---|---|---|---|---|---|
-| **Hub GovTech Paraná, 2º edital de aceleração** | Governo do Paraná, operado pelo Parque Tecnológico de São José dos Campos | PR | Sem informação de aporte | 26/02/2027 | Aberto |
-| **Vai Tec** | Ade Sampa, Prefeitura de São Paulo | SP | Na 11ª edição, de 2026: R$ 52 mil e seis meses de aceleração para 25 negócios | Sem data | Aguardando edital |
-| **BNDES Garagem, Negócios de Impacto** | BNDES, com execução do Quintessa | Nacional | Aceleração | Sem data | Aguardando edital |
-
-- **Hub GovTech Paraná, 2º edital de aceleração.** Aberto a startups de todo o Brasil com solução para a gestão pública. O primeiro ciclo durou quatro meses, com turmas presenciais e on-line. O encaixe possível é a prestação de contas de parcerias entre prefeituras e organizações. Fonte: [Consecti](https://consecti.org.br/hub-govtech-parana-gradua-57-startups-no-primeiro-ciclo-do-seu-programa-de-aceleracao/), conferido em 14/12/2026.
 - **Vai Tec.** As duas últimas edições abriram inscrição em janeiro. O programa pede dupla de empreendedores e é voltado a jovens de baixa renda da cidade: conferir se o perfil se enquadra antes de contar com ele. Fonte: [Prefeitura de São Paulo](https://prefeitura.sp.gov.br/w/prefeitura-abre-inscri%C3%A7%C3%B5es-para-programa-de-acelera%C3%A7%C3%A3o-que-destina-r-52-mil-e-suporte-t%C3%A9cnico-a-neg%C3%B3cios-de-tecnologia), conferido em 14/12/2026.
-- **BNDES Garagem, Negócios de Impacto.** O ciclo 3 de 2026 já recebeu inscrições. Acompanhar a abertura do próximo ciclo. Fonte: [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos), conferido em 14/12/2026.
-
-### Créditos de nuvem: pagam a infraestrutura, não a equipe
-
-| Edital | Quem | Onde | Valor | Prazo | Situação |
-|---|---|---|---|---|---|
-| **AWS Activate, Google for Startups e Microsoft for Startups** | Fornecedores de nuvem | Nacional | Créditos de uso | Sem data | Fluxo contínuo |
-
-- **AWS Activate, Google for Startups e Microsoft for Startups.** Para o banco de dados e a hospedagem da fase de dados de verdade. Elegibilidade a conferir em cada programa; a escolha de nuvem não pode prender o produto a um fornecedor. Fonte: [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos), conferido em 14/12/2026.
 
 ### Três formas de ter alunos no projeto
 
@@ -274,11 +301,34 @@ Conferido nas fontes em 14/12/2026. Prazo e regra mudam: a palavra final é do e
 2. **Projeto executado por laboratório de universidade.** Pelo modelo EMBRAPII com o Sebrae, a unidade credenciada executa a pesquisa com a equipe e os alunos dela, e a empresa paga uma parte pequena. Fonte: [Agência Sebrae](https://agenciasebrae.com.br/inovacao-e-tecnologia/sebrae-e-embrapii-garantem-r-116-milhoes-para-pequenas-empresas-e-startups-desenvolverem-projetos-de-inovacao).
 3. **Extensão universitária.** Os cursos de graduação têm de cumprir ao menos 10% da carga horária em extensão (Resolução CNE/CES nº 7/2018). Um projeto em que alunos ajudam organizações sociais a pôr a casa em ordem com a plataforma serve à universidade, à organização e ao piloto. Não traz dinheiro; traz gente e uso real. A conversa é com a pró-reitoria de extensão.
 
-Ordem sugerida: primeiro a incubadora ou o parque, que dá o endereço físico exigido pelo PIPE e a porta de entrada para os alunos; depois o edital. A taxa de incubação pode ser paga com a parcela de infraestrutura do próprio PIPE.
+Ordem sugerida: primeiro a incubadora ou o parque, que dá endereço, rede e a porta de entrada para os alunos; depois o edital. No Paraná, o ponto de partida é a incubadora de Pato Branco. Em São Paulo, o endereço físico é exigência do PIPE, e a taxa de incubação pode ser paga com a parcela de infraestrutura do próprio projeto.
 
-**Onde procurar toda semana:** [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos) e [Capitaai](https://capitaai.com.br/editais-abertos/para-startup).
+**Onde procurar toda semana:** [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos) e [Capitaai, para startups](https://capitaai.com.br/editais-abertos/para-startup) e [Capitaai, para organizações sociais](https://capitaai.com.br/editais-abertos/para-ong) e [Capta, da ABCR](https://capta.org.br/fontes-de-financiamento/oportunidades/).
 
-## 7. Orçamento
+## 7. Eventos para fazer rede
+
+Onde encontrar quem decide: o ecossistema do Sudoeste do Paraná, as prefeituras, quem cuida de organizações sociais e quem as financia. Datas conferidas em 14/12/2026; evento sem data anunciada aparece pelo mês da última edição.
+
+| Quando | Evento | Onde | Por que ir |
+|---|---|---|---|
+| 01 a 05/02/2027 | **Show Rural Coopavel** | Cascavel, PR | A feira das cooperativas do Oeste, com 430 mil visitantes em 2026. É onde estão as cooperativas de crédito que mantêm fundos sociais. ([fonte](https://inovasimples.com.br/materia/evento-show-rural-coopavel-2027)) |
+| mar/2027, data não anunciada | **Startup Day do Sebrae** | Pato Branco e Realeza, PR | O encontro de startups do Sudoeste. Em 2026 foi em 17 e 21 de março e reuniu mais de 120 pessoas de várias cidades da região. ([fonte](https://jornaldebeltrao.com.br/geral/pato-branco-e-realeza-sediam-evento-de-empreendedorismo-e-inovacao/)) |
+| 17 a 19/03/2027 | **Smart City Expo Curitiba** | Curitiba, PR | Prefeituras e fornecedores de tecnologia para governo: o público do encaixe com prestação de contas de parcerias. ([fonte](https://smartcityexpocuritiba.com/)) |
+| 13 a 16/04/2027 | **FIFE, Fórum Interamericano de Filantropia Estratégica** | Gramado, RS | O principal encontro de gestão do terceiro setor, com cerca de 2 mil gestores de organizações: o cliente do produto. ([fonte](https://fife.org.br/)) |
+| 08 a 10/06/2027 | **Congresso GIFE** | Salvador, BA | Institutos, fundações e empresas que financiam o setor: quem paga pela transparência. ([fonte](https://gife.org.br/14-congresso-gife-2027-salvador-ba-inscricoes-abertas/)) |
+| 28 a 29/06/2027 | **Festival ABCR** | São Paulo, SP | Captadores de recursos de organizações de todo o país. Inscrição de R$ 800 a R$ 880 na pré-venda. Outra fonte fala em 26 a 29 de junho: conferir. ([fonte](https://relacionamento.captadores.org.br/inscreva-se-no-festival-abcr-2027)) |
+| 16 a 22/10/2027 | **Semana de Inovação do Paraná** | Paraná, com eventos no interior | Semana anual do governo do estado, pela regra de 16 a 22 de outubro. Em 2026 foi adiada para novembro por causa da eleição. ([fonte](https://www.semanadeinovacao.pr.gov.br/)) |
+| nov/2027, data não anunciada | **Inventum** | Pato Branco, PR | A feira de ciência, tecnologia e inovação da cidade. Em 2026 foi de 4 a 8 de novembro, com entrada gratuita, prêmio de inovação e a final regional da jornada do Hub GovTech. É onde está todo o ecossistema do Sudoeste. ([fonte](https://inventum.org.br/)) |
+
+### Com quem falar primeiro no Sudoeste
+
+- Secretaria de Ciência, Tecnologia e Inovação de Pato Branco: cuida da incubadora, do parque tecnológico e da Inventum.
+- UTFPR de Pato Branco: alunos, professores para propor à Fundação Araucária e extensão.
+- Sebrae do Paraná na região: Startup Day e o sistema regional de inovação.
+- Hub GovTech Paraná: já trabalha com seis municípios do Sudoeste.
+- Cooperativas de crédito da região: fundos sociais para as organizações parceiras.
+
+## 8. Orçamento
 
 Nenhum valor desta seção é cotação. Os tetos vêm dos editais. As linhas de custo estão como "a cotar" de propósito: entram com orçamento real antes de qualquer proposta.
 
@@ -304,7 +354,7 @@ Nenhum valor desta seção é cotação. Os tetos vêm dos editais. As linhas de
 | Dedicação do founder | 3 | Founder | A cotar | Bolsa de Pesquisa em Pequena Empresa do PIPE, que exige dedicação exclusiva |
 | Primeiro papel ocupado por gente contratada | 5 | Founder | A cotar | Rodada |
 
-## 8. Próximos passos
+## 9. Próximos passos
 
 ### Esperando decisão do founder
 
@@ -312,7 +362,8 @@ Nenhum valor desta seção é cotação. Os tetos vêm dos editais. As linhas de
 |---|---|---|
 | Publicar esta entrega na main | Founder | Pendente |
 | Empresa: constituir uma sociedade, ou usar uma que já exista, para disputar edital | Founder | Pendente |
-| Escolher a incubadora ou o parque em São Paulo e o parque no Paraná | Founder | Pendente |
+| Escolher onde o projeto se instala: incubadora de Pato Branco, incubadora ou parque em São Paulo, ou os dois | Founder | Pendente |
+| Escolher a organização social do Sudoeste que assina o projeto social, se esse for o caminho | Founder | Pendente |
 | Escolher o edital alvo: PIPE Jornada Tecnológica, com prazo em janeiro, ou PIPE Fase 1, sem prazo | Founder | Pendente |
 | Aprovar o desenho de pagamentos e a via da taxa: cobrança separada ou repasse dividido no provedor | Founder | Pendente |
 | Revisar a carta do founder e os textos da identidade, que foram ao ar como rascunho | Founder | Pendente |
@@ -323,7 +374,9 @@ Nenhum valor desta seção é cotação. Os tetos vêm dos editais. As linhas de
 |---|---|---|
 | Decidir se vale a inscrição no Parque Tecnológico Santana de Parnaíba | Founder | 16/12/2026 |
 | Escrever o desafio técnico em uma página: a pergunta, o risco e como saber se deu certo | Arquiteto | 05/01/2027 |
+| Falar com a incubadora de Pato Branco sobre vaga para não residente | Founder | 15/01/2027 |
 | Inscrição na Incubadora USP/IPEN | Founder | 20/01/2027 |
+| Olhar se a Itaipu abriu o edital de 2027 para organizações sociais | Dados | 20/01/2027 |
 | Pedir o cadastro da empresa na FAPESP, que precisa de dois dias úteis de antecedência | Founder | 21/01/2027 |
 | Pré-proposta do PIPE Jornada Tecnológica | Founder | 26/01/2027 |
 | Atualizar a dependência com alerta de segurança | SRE | 15/01/2027 |
@@ -341,7 +394,7 @@ Nenhum valor desta seção é cotação. Os tetos vêm dos editais. As linhas de
 | Primeira doação por maquininha conciliada | Dados | 30/09/2027 |
 | Sala de dados e rodada | Founder | 17/12/2027 |
 
-## 9. O que pode mudar este plano
+## 10. O que pode mudar este plano
 
 | Se acontecer | O que muda |
 |---|---|
@@ -352,10 +405,11 @@ Nenhum valor desta seção é cotação. Os tetos vêm dos editais. As linhas de
 | O Banco Central mudar a regra dos intermediários de pagamento | O desenho sem dinheiro na plataforma continua valendo; revisa-se a via do repasse dividido |
 | Entrar subvenção ou aluno antes do piloto | A fase de dados de verdade começa antes de a fundação terminar |
 
-## 10. Decisões que são do founder
+## 11. Decisões que são do founder
 
 - A empresa: quando constituir, com que tipo e em que cidade.
 - O edital a disputar e a dedicação de horas que ele exige.
+- Quem assina cada proposta: a empresa, uma organização social parceira ou uma universidade.
 - A incubadora ou o parque, em São Paulo e no Paraná.
 - Quais organizações entram no piloto.
 - O provedor de pagamento e a via da taxa.

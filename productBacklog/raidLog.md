@@ -4326,3 +4326,32 @@ Reportagens
 | P-28 | Valores do orçamento estão como "a cotar": faltam cotações reais | Produto | Aberta |
 | P-29 | Editais: decidir empresa, incubadora ou parque e edital alvo antes de 26/01/2027 | Decisão | Aberta |
 | P-30 | Detalhes não conferidos no texto dos editais: COOPERAMAIS (enquadramento), Tecnova (data do edital estadual), Vai Tec (perfil exigido) e percentuais EMBRAPII e Sebrae (notícias de 2023) | Pesquisa | Aberta |
+
+---
+
+## 2026-12-14 — Editais do Paraná e de Pato Branco, eventos e correção do painel
+
+### Decisões arquiteturais
+
+| # | Decisão | Justificativa |
+|---|---|---|
+| D-38 | Os editais passam a ser agrupados por região (Pato Branco e Sudoeste, Paraná, nacionais, São Paulo) e cada um diz quem pode assinar a proposta: empresa, organização social, universidade ou pessoa física | Pedido do founder: o mesmo projeto pode ser construído dentro de uma organização social, de uma incubadora ou de uma empresa. Muda quem assina e o que o dinheiro paga |
+| D-39 | Eventos para fazer rede entram no roadmap (chave `eventos`) e ganham uma aba no painel | Pedido do founder. Evento sem data anunciada aparece pelo mês da última edição, com o aviso |
+
+### Validações executadas
+
+| Data | Item | Resultado |
+|---|---|---|
+| 2026-12-14 | Erro relatado pelo founder na prévia do painel | Reproduzido: dentro de uma moldura isolada, cada troca de aba gerava um erro de segurança ao gravar a aba no endereço (7 erros em 7 cliques; a aba trocava mesmo assim). Corrigido; o mesmo roteiro agora dá 0 erros em 8 abas |
+| 2026-12-14 | `npm test` | 179 testes, 0 falhas |
+| 2026-12-14 | `npm run build --workspace=apps/web` | Sem erros; 107 arquivos HTML, com `painel.html` na saída |
+| 2026-12-14 | Painel no navegador | Oito abas, nos dois idiomas, a 1280 px e a 390 px, sem erro de console e sem sobra horizontal |
+
+### Pendências abertas
+
+| # | Item | Tipo | Status |
+|---|---|---|---|
+| P-31 | Telas do produto em português e em inglês: pedido do founder em 14/12/2026; só a medição foi feita (52 arquivos de tela, 9.260 linhas, 47 formatações de data e número presas ao português) | Produto | Aberta; é a próxima entrega |
+| P-32 | O painel ainda não está no site publicado: vai ao ar quando a branch for para a `main` | Publicação | Aguardando o founder |
+| P-33 | Incubadora de Pato Branco: a página lista edital de fluxo contínuo, mas não há chamada aberta confirmada; falar com a incubadora | Pesquisa | Aberta |
+| P-34 | Projeto dentro de organização social: o acordo entre a organização e a empresa (quem é dono do quê, quem presta contas) precisa de advogado antes de qualquer proposta | Decisão | Aberta |

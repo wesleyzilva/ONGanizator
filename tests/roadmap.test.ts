@@ -99,7 +99,26 @@ describe('roadmap gerado de uma fonte só', () => {
     }
   });
 
-  it('o painel traz as sete abas e os dois idiomas em quantidades iguais', () => {
+  it('todo edital diz quem pode assinar a proposta', () => {
+    for (const grupo of dados.editais.grupos) {
+      for (const item of grupo.itens) {
+        assert.ok(item.proponente.length > 0, `${item.nome}: falta quem assina`);
+        for (const p of item.proponente) assert.ok(p in ROTULOS.proponente, `${item.nome}: proponente ${p}`);
+      }
+    }
+  });
+
+  it('todo evento tem fonte e data, ou o mês previsto quando a data não foi anunciada', () => {
+    for (const evento of dados.eventos.itens) {
+      assert.match(evento.fonte.url, /^https:\/\//, `${evento.nome}: fonte`);
+      const comData = Boolean(evento.inicio && evento.fim);
+      assert.ok(comData !== Boolean(evento.previsao), `${evento.nome}: ou a data, ou a previsão`);
+      if (comData) assert.ok(evento.inicio <= evento.fim && evento.inicio >= dados.atualizado_em, `${evento.nome}: datas`);
+      else assert.match(evento.previsao, /^\d{4}-\d{2}$/, `${evento.nome}: previsão`);
+    }
+  });
+
+  it('o painel traz todas as abas e os dois idiomas em quantidades iguais', () => {
     const painel = saidas().find((saida) => saida.caminho.endsWith('painel.html'))!.conteudo;
     for (const aba of Object.keys(ROTULOS.aba)) assert.ok(painel.includes(`id="aba-${aba}"`), `aba ${aba}`);
     const conta = (idioma: string) => painel.split(`<span lang="${idioma}">`).length - 1;

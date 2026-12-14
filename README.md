@@ -109,12 +109,13 @@ NEXT_PUBLIC_IDENTIDADE=grace npm run dev:web
 npm test
 ```
 
-Os testes cobrem quatro coisas:
+Os testes cobrem cinco coisas:
 
 - **As regras de negócio** em `packages/shared/src/regras/`: match entre investidor e projeto, maturidade e selos, estimativa de benefício fiscal.
 - **A identidade e o design:** todo tema tem todos os tokens, as cores usadas pelas telas têm contraste de leitura, as fontes estão instaladas, e o nome do produto só é escrito em `brand.ts`.
 - **A estrutura das telas:** o menu e o acesso de cada perfil, a regra de que toda página pertence a um módulo, e a contagem do que ainda é escrito à mão.
 - **Os documentos em dois idiomas:** README e roadmap mantêm as mesmas seções em português e em inglês.
+- **A squad e o roadmap:** toda ficha de papel existe e está completa, o roadmap gerado está em dia com a fonte, todo texto tem os dois idiomas, e todo edital e todo evento têm fonte e data de conferência.
 
 ---
 
@@ -134,7 +135,7 @@ Se `npm test` falhar, a publicação para antes do build e o site fica como esta
 |---|---|
 | No ar | Site estático no GitHub Pages, com dados de exemplo |
 | Tamanho | 37 páginas, 21 funções no menu, 6 perfis |
-| Testes | 157, rodando antes de cada publicação |
+| Testes | 179, rodando antes de cada publicação |
 | Ainda não tem | Banco de dados, login de verdade e backend em produção |
 | Espera revisão profissional | A estimativa de incentivo fiscal. Os percentuais e as bases de cálculo precisam passar por contador ou advogado, com a fonte legal |
 | Em aberto | A pesquisa de marca no INPI e a de domínio para o nome SinergIA |

@@ -96,6 +96,30 @@ export function periodo(fase: { inicio: string; fim: string }, idioma: Idioma): 
   return `${fmtMes(fase.inicio, idioma)}${meio}${fmtMes(fase.fim, idioma)}`;
 }
 
+/** Do dia 13 ao 16 de abril: 13 a 16/04/2027 em português, 13–16 Apr 2027 em inglês. */
+export function fmtIntervalo(inicio: string, fim: string, idioma: Idioma): string {
+  const [anoI, mesI, diaI] = inicio.split('-');
+  const [anoF, mesF, diaF] = fim.split('-');
+  if (inicio === fim) return fmtData(inicio, idioma);
+  if (anoI === anoF && mesI === mesF) {
+    return idioma === 'pt' ? `${diaI} a ${diaF}/${mesF}/${anoF}` : `${Number(diaI)}–${Number(diaF)} ${MESES.en[Number(mesF) - 1]} ${anoF}`;
+  }
+  return idioma === 'pt' ? `${fmtDiaMes(inicio, 'pt')} a ${fmtData(fim, 'pt')}` : `${fmtDiaMes(inicio, 'en')} – ${fmtData(fim, 'en')}`;
+}
+
+/** Evento com data: o intervalo. Sem data anunciada: o mês previsto e o aviso. */
+export function quandoDoEvento(evento: { inicio?: string; fim?: string; previsao?: string }, idioma: Idioma): string {
+  if (evento.inicio && evento.fim) return fmtIntervalo(evento.inicio, evento.fim, idioma);
+  if (!evento.previsao) throw new Error('Evento sem data e sem previsão');
+  return `${fmtMes(evento.previsao, idioma)}, ${ROTULOS.dataNaoAnunciada[idioma]}`;
+}
+
+/** Eventos em ordem de data; o que só tem previsão entra pelo começo do mês. */
+export function eventosEmOrdem(dados: Dados): Dados[] {
+  const chave = (evento: Dados) => evento.inicio ?? `${evento.previsao}-01`;
+  return [...dados.eventos.itens].sort((a: Dados, b: Dados) => chave(a).localeCompare(chave(b)));
+}
+
 export function diasEntre(deIso: string, ateIso: string): number {
   return Math.round((Date.parse(`${ateIso}T00:00:00Z`) - Date.parse(`${deIso}T00:00:00Z`)) / 86_400_000);
 }
@@ -131,6 +155,7 @@ export const ROTULOS = {
     fases: { pt: 'Fases de execução e portas', en: 'Execution phases and gates' },
     pagamentos: { pt: 'Pagamentos e PCI', en: 'Payments and PCI' },
     editais: { pt: 'Editais e captação', en: 'Grant calls and fundraising' },
+    eventos: { pt: 'Eventos para fazer rede', en: 'Events for networking' },
     orcamento: { pt: 'Orçamento', en: 'Budget' },
     passos: { pt: 'Próximos passos', en: 'Next steps' },
     mudar: { pt: 'O que pode mudar este plano', en: 'What can change this plan' },
@@ -141,6 +166,7 @@ export const ROTULOS = {
     okrs: { pt: 'OKRs', en: 'OKRs' },
     squad: { pt: 'Squad', en: 'Squad' },
     editais: { pt: 'Editais', en: 'Grant calls' },
+    eventos: { pt: 'Eventos', en: 'Events' },
     pagamentos: { pt: 'Pagamentos e PCI', en: 'Payments and PCI' },
     orcamento: { pt: 'Orçamento', en: 'Budget' },
     passos: { pt: 'Próximos passos', en: 'Next steps' },
@@ -157,6 +183,14 @@ export const ROTULOS = {
     aguardando: { pt: 'Aguardando edital', en: 'Awaiting the call' },
     fechando: { pt: 'Fecha nesta semana', en: 'Closes this week' },
     encerrado: { pt: 'Encerrado', en: 'Closed' },
+    confirmar: { pt: 'Confirmar na fonte', en: 'Confirm at the source' },
+  },
+  proponente: {
+    empresa: { pt: 'Empresa', en: 'Company' },
+    osc: { pt: 'Organização social', en: 'Social organisation' },
+    universidade: { pt: 'Universidade', en: 'University' },
+    pessoa: { pt: 'Pessoa física', en: 'Individual' },
+    ambiente: { pt: 'Parque ou incubadora', en: 'Park or incubator' },
   },
   situacaoPasso: {
     pendente: { pt: 'Pendente', en: 'Pending' },
@@ -212,6 +246,14 @@ export const ROTULOS = {
   se: { pt: 'Se acontecer', en: 'If this happens' },
   muda: { pt: 'O que muda', en: 'What changes' },
   founder: { pt: 'Founder', en: 'Founder' },
+  quemAssina: { pt: 'Quem assina', en: 'Who signs' },
+  veiculos: { pt: 'Quem assina a proposta', en: 'Who signs the proposal' },
+  acessa: { pt: 'O que acessa', en: 'What it can access' },
+  cuidado: { pt: 'Cuidado', en: 'Watch out' },
+  quandoEvento: { pt: 'Quando', en: 'When' },
+  evento: { pt: 'Evento', en: 'Event' },
+  porQue: { pt: 'Por que ir', en: 'Why go' },
+  dataNaoAnunciada: { pt: 'data não anunciada', en: 'date not announced' },
   prazos: { pt: 'Prazos', en: 'Deadlines' },
   hoje: { pt: 'Atualizado', en: 'Updated' },
   atual: { pt: 'Atual', en: 'Current' },

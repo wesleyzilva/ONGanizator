@@ -78,7 +78,7 @@ Push na `main` publica o site (GitHub Actions, depois GitHub Pages). O deploy ro
 - O roadmap não se edita à mão. A fonte é `roadmap/roadmap.json`, com cada texto em `pt` e `en`; `npm run roadmap` grava `ROADMAP.md`, `ROADMAP.en.md` e o painel `apps/web/public/painel.html`. O teste `tests/roadmap.test.ts` acusa saída fora de dia, texto sem tradução e edital sem fonte.
 - Data, prazo e valor de edital entram com a fonte e a data da conferência. Não invente; o que não foi conferido fica escrito como não conferido.
 - O português é a fonte. O inglês traduz o sentido, não palavra por palavra, e mantém a voz do founder em primeira pessoa.
-- Os demais documentos e as telas ainda são só em português. Levar as telas para o inglês é a primeira fase do `ROADMAP.md`; não comece sem pedido.
+- Os demais documentos e as telas ainda são só em português. O founder pediu as telas nos dois idiomas em 14/12/2026: é a primeira entrega da fase atual do roadmap, com o desenho aprovado antes de começar.
 
 ## IA no produto
 

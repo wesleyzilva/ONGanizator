@@ -377,18 +377,305 @@
 
   "editais": {
     "intro": {
-      "pt": "Conferido nas fontes em 14/12/2026. Prazo e regra mudam: a palavra final é do edital. Quase todos pedem três coisas: empresa constituída como sociedade com fins lucrativos, endereço físico e um desafio técnico com risco de dar errado.",
-      "en": "Checked against the sources on 14 Dec 2026. Deadlines and rules change: the call text has the final word. Almost all of them ask for three things: a for-profit company, a physical address and a technical challenge that can fail."
+      "pt": "Conferido nas fontes em 14/12/2026. Prazo e regra mudam: a palavra final é do edital. O mesmo projeto serve a todos: um piloto da plataforma com organizações sociais, medido. O que muda é quem assina a proposta e o que o dinheiro paga.",
+      "en": "Checked against the sources on 14 Dec 2026. Deadlines and rules change: the call text has the final word. The same project fits all of them: a measured pilot of the platform with social organisations. What changes is who signs the proposal and what the money pays for."
     },
+    "veiculos": [
+      {
+        "quem": { "pt": "Empresa", "en": "Company" },
+        "acessa": { "pt": "Subvenção e aceleração: Paraná Anjo Inovador, Tecnova, Finep e, com unidade em São Paulo, o PIPE.", "en": "Grants and acceleration: Paraná Anjo Inovador, Tecnova, Finep and, with a unit in São Paulo, PIPE." },
+        "cuidado": { "pt": "Tem de ser sociedade com fins lucrativos, e alguns editais pedem que a empresa já exista meses antes do prazo. Constituir cedo.", "en": "It has to be a for-profit company, and some calls require it to exist months before the deadline. Set it up early." }
+      },
+      {
+        "quem": { "pt": "Organização social parceira", "en": "Partner social organisation" },
+        "acessa": { "pt": "Fundos sociais e investimento social privado: Itaipu, cooperativas de crédito, fundações.", "en": "Social funds and private social investment: Itaipu, credit unions, foundations." },
+        "cuidado": { "pt": "Edital social paga o fortalecimento da gestão da organização, com a plataforma como ferramenta; não paga produto de empresa. O código segue aberto, e o acordo entre a organização e a empresa é escrito e revisto por advogado.", "en": "A social call pays for strengthening the organisation's management, with the platform as the tool; it does not pay for a company's product. The code stays open, and the agreement between the organisation and the company is written down and reviewed by a lawyer." }
+      },
+      {
+        "quem": { "pt": "Universidade", "en": "University" },
+        "acessa": { "pt": "Fundação Araucária, bolsas para alunos e extensão. Quem propõe é um professor.", "en": "Fundação Araucária, student grants and outreach. A professor is the applicant." },
+        "cuidado": { "pt": "Propriedade intelectual e publicação entram no convênio antes de começar.", "en": "Intellectual property and publication go into the agreement before starting." }
+      },
+      {
+        "quem": { "pt": "Pessoa física", "en": "Individual" },
+        "acessa": { "pt": "Incubação: a incubadora de Pato Branco seleciona pessoa física, sozinha ou em grupo.", "en": "Incubation: the Pato Branco incubator selects individuals, alone or in a group." },
+        "cuidado": { "pt": "Não recebe subvenção. É o passo anterior à empresa.", "en": "It receives no grant. It is the step before the company." }
+      }
+    ],
     "grupos": [
       {
-        "id": "subvencao",
-        "nome": { "pt": "Subvenção: dinheiro que não se devolve", "en": "Grants: money that is not paid back" },
+        "id": "pato-branco",
+        "nome": { "pt": "Pato Branco e Sudoeste do Paraná", "en": "Pato Branco and southwest Paraná" },
+        "itens": [
+          {
+            "nome": "Incubadora Tecnológica de Pato Branco",
+            "orgao": "Prefeitura de Pato Branco, no Parque Tecnológico",
+            "uf": "PR",
+            "proponente": ["pessoa", "empresa"],
+            "valor": { "pt": "Incubação, sem aporte", "en": "Incubation, no cash" },
+            "prazos": [],
+            "situacao": "confirmar",
+            "nota": {
+              "pt": "A página da prefeitura lista um edital de seleção em fluxo contínuo; a última chamada com data, para não residentes, fechou em 25/05/2026. Seleciona pessoa física, sozinha ou em grupo, com projeto de base tecnológica. A modalidade não residente dispensa ocupar sala, o que serve a quem mora fora. Confirmar a vaga com a incubadora.",
+              "en": "The city's page lists a rolling selection call; the last dated call, for non-residents, closed on 25 May 2026. It selects individuals, alone or in a group, with a technology-based project. The non-resident track does not require taking a room, which suits someone living elsewhere. Confirm the place with the incubator."
+            },
+            "fonte": { "rotulo": "Prefeitura de Pato Branco", "url": "https://patobranco.pr.gov.br/licitacao/edital-de-selecao-e-chamadas-itecpb-incubadoras/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Fundo Social da Sicredi Parque das Araucárias",
+            "orgao": "Cooperativa Sicredi que atua em Pato Branco",
+            "uf": "PR",
+            "proponente": ["osc"],
+            "valor": { "pt": "Em 2024, mais de R$ 750 mil no total; nos exemplos de Pato Branco, de R$ 7 mil a R$ 9 mil por projeto", "en": "In 2024, more than R$ 750,000 in total; in the Pato Branco examples, R$ 7,000 to R$ 9,000 per project" },
+            "prazos": [],
+            "situacao": "aguardando",
+            "nota": {
+              "pt": "Para entidade da área da cooperativa. Em 2024 o cadastro de projetos foi até 15 de outubro. O valor é pequeno: paga uma etapa do piloto dentro de uma organização, não a plataforma.",
+              "en": "For organisations in the credit union's area. In 2024 projects could be registered until 15 October. The amount is small: it pays for one stage of the pilot inside an organisation, not for the platform."
+            },
+            "fonte": { "rotulo": "Sicredi", "url": "https://www.sicredi.com.br/coop/soma/noticias/projetos-sociais/sicredi-entrega-recursos-do-fundo-social-para-entidades-de-pato-branco/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Fundo Social da Cresol",
+            "orgao": "Cooperativas Cresol, com um edital por cooperativa",
+            "uf": "PR",
+            "proponente": ["osc"],
+            "valor": { "pt": "Em 2026, o edital de uma das cooperativas somou R$ 1,5 milhão, com pedido mínimo de R$ 1 mil", "en": "In 2026, one credit union's call totalled R$ 1.5 million, with a minimum request of R$ 1,000" },
+            "prazos": [],
+            "situacao": "confirmar",
+            "nota": {
+              "pt": "Pede entidade com CNPJ ativo. Conferir qual cooperativa atende o município da organização parceira e quando abre o edital de 2027.",
+              "en": "Requires an organisation with an active registration. Check which credit union serves the partner organisation's town and when the 2027 call opens."
+            },
+            "fonte": { "rotulo": "Cresol", "url": "https://cresol.com.br/wp-content/uploads/2026/02/Edital-Fundo-Social-Cresol-Pioneira-2026-Assinado.pdf" },
+            "conferido_em": "2026-12-14"
+          }
+        ]
+      },
+      {
+        "id": "parana",
+        "nome": { "pt": "Paraná", "en": "Paraná state" },
+        "itens": [
+          {
+            "nome": "Hub GovTech Paraná, 2º edital de aceleração",
+            "orgao": "Governo do Paraná, operado pelo Parque Tecnológico de São José dos Campos",
+            "uf": "PR",
+            "proponente": ["empresa"],
+            "valor": { "pt": "Sem informação de aporte", "en": "No information on cash" },
+            "prazos": [
+              { "data": "2027-02-26", "rotulo": { "pt": "Hub GovTech Paraná", "en": "Hub GovTech Paraná" } }
+            ],
+            "situacao": "aberto",
+            "nota": {
+              "pt": "Aberto a startups de todo o Brasil com solução para a gestão pública. O primeiro ciclo durou quatro meses, com turmas presenciais e on-line. Em 2026 o Hub fez uma jornada com seis municípios do Sudoeste, com final em Pato Branco. O encaixe possível é a prestação de contas de parcerias entre prefeituras e organizações.",
+              "en": "Open to startups from all over Brazil with solutions for public administration. The first cycle lasted four months, with in-person and online classes. In 2026 the Hub ran a programme with six towns in the southwest, with the final in Pato Branco. The possible fit is accountability for partnerships between city governments and organisations."
+            },
+            "fonte": { "rotulo": "Consecti", "url": "https://consecti.org.br/hub-govtech-parana-gradua-57-startups-no-primeiro-ciclo-do-seu-programa-de-aceleracao/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Acelera Oeste, inovação aberta",
+            "orgao": "Itaipu Parquetec",
+            "uf": "PR",
+            "proponente": ["empresa"],
+            "valor": { "pt": "R$ 75 mil por startup, para até duas", "en": "R$ 75,000 per startup, for up to two" },
+            "prazos": [
+              { "data": "2027-01-10", "rotulo": { "pt": "Itaipu Parquetec", "en": "Itaipu Parquetec" } }
+            ],
+            "situacao": "aberto",
+            "nota": {
+              "pt": "Dois desafios fechados: gestão de manutenção e acompanhamento de indicadores de startups. Exige residência em Marechal Cândido Rondon durante o projeto. Só vale se um dos desafios interessar como serviço.",
+              "en": "Two fixed challenges: maintenance management and tracking startup indicators. Requires residency in Marechal Cândido Rondon during the project. Only worth it if one of the challenges is of interest as a service."
+            },
+            "fonte": { "rotulo": "TI Inside", "url": "https://tiinside.com.br/11/12/2026/edital-do-itaipu-parquetec-oferece-ate-r-75-mil-para-startups-desenvolverem-solucoes-tecnologicas-no-oeste-do-parana/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Paraná Anjo Inovador",
+            "orgao": "Secretaria da Inovação e Inteligência Artificial do Paraná",
+            "uf": "PR",
+            "proponente": ["empresa"],
+            "valor": { "pt": "Até R$ 250 mil por startup, sem devolução", "en": "Up to R$ 250,000 per startup, not paid back" },
+            "prazos": [],
+            "situacao": "aguardando",
+            "nota": {
+              "pt": "A terceira edição saiu em maio de 2026 e o resultado, com 40 startups, em 26/11/2026. A quarta ainda não tem data. Só para startup do Paraná. A primeira edição aprovou projetos de Pato Branco, Francisco Beltrão e Dois Vizinhos.",
+              "en": "The third edition came out in May 2026 and the result, with 40 startups, on 26 Nov 2026. The fourth has no date yet. Only for startups from Paraná. The first edition approved projects from Pato Branco, Francisco Beltrão and Dois Vizinhos."
+            },
+            "fonte": { "rotulo": "Diário do Sudoeste", "url": "https://diariodosudoeste.com.br/parana-anjo-inovador-seleciona-40-startups-em-nova-edicao/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Tecnova Paraná",
+            "orgao": "Finep e Fundação Araucária",
+            "uf": "PR",
+            "proponente": ["empresa"],
+            "valor": { "pt": "Não conferido para a nova rodada", "en": "Not checked for the new round" },
+            "prazos": [],
+            "situacao": "aguardando",
+            "nota": {
+              "pt": "A rodada nacional saiu em junho de 2026; o edital do Paraná ainda não tem data. Na edição anterior, a empresa precisava ter sede no Paraná, faturar até R$ 16 milhões e estar registrada nove meses antes do prazo. É o motivo para constituir a empresa cedo.",
+              "en": "The national round came out in June 2026; the Paraná call has no date yet. In the previous edition, the company had to be based in Paraná, have revenue up to R$ 16 million and be registered nine months before the deadline. That is the reason to set the company up early."
+            },
+            "fonte": { "rotulo": "Fundação CERTI", "url": "https://insights.certi.org.br/tecnova-parana/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Edital da Itaipu para organizações sociais",
+            "orgao": "Itaipu Binacional",
+            "uf": "PR",
+            "proponente": ["osc"],
+            "valor": { "pt": "R$ 100 milhões no edital de 2026, para o Paraná e o sul de Mato Grosso do Sul", "en": "R$ 100 million in the 2026 call, for Paraná and southern Mato Grosso do Sul" },
+            "prazos": [],
+            "situacao": "aguardando",
+            "nota": {
+              "pt": "O edital de 2026 recebeu propostas até 20 de fevereiro. Não há data para 2027: olhar em janeiro. Organização contemplada no edital anterior ficou de fora da chamada seguinte.",
+              "en": "The 2026 call took proposals until 20 February. There is no date for 2027: look in January. Organisations funded in the previous call were excluded from the next one."
+            },
+            "fonte": { "rotulo": "Revista Especiais", "url": "https://revistaespeciais.com.br/noticia/5813/itaipu-abre-novo-edital-para-apoiar-projetos-de-organizacoes-sociais" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Chamadas da Fundação Araucária",
+            "orgao": "Fundação Araucária",
+            "uf": "PR",
+            "proponente": ["universidade"],
+            "valor": { "pt": "Varia por chamada", "en": "Varies by call" },
+            "prazos": [],
+            "situacao": "confirmar",
+            "nota": {
+              "pt": "Quem propõe precisa ter vínculo de emprego com instituição de ensino ou pesquisa sem fins lucrativos do Paraná. O caminho é um professor parceiro. Em dezembro de 2026 a página não listava chamada aberta para startups nem para organizações sociais.",
+              "en": "The applicant must be employed by a non-profit teaching or research institution in Paraná. The way in is a partner professor. In December 2026 the page listed no open call for startups or for social organisations."
+            },
+            "fonte": { "rotulo": "Fundação Araucária", "url": "https://www.fappr.pr.gov.br/Programas-Abertos" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Parques e incubadoras credenciados no Separtec",
+            "orgao": "Secretaria da Ciência, Tecnologia e Ensino Superior do Paraná",
+            "uf": "PR",
+            "proponente": ["ambiente"],
+            "valor": { "pt": "R$ 25 milhões do Programa Arandu para 489 ambientes em 64 municípios", "en": "R$ 25 million from the Arandu programme for 489 environments in 64 municipalities" },
+            "prazos": [],
+            "situacao": "aguardando",
+            "nota": {
+              "pt": "O dinheiro vai para os parques e incubadoras, não para a empresa. É o sinal para perguntar ao parque da região pelo edital de incubação ou residência de 2027 e pelas bolsas para alunos.",
+              "en": "The money goes to the parks and incubators, not to the company. It is the cue to ask the regional park about the 2027 incubation or residency call and about student grants."
+            },
+            "fonte": { "rotulo": "Brasil Inovador", "url": "https://brasilinovador.com.br/parana-celebra-uma-decada-de-separtec-e-anuncia-aporte-de-r-25-mi-para-ambientes-de-inovacao/" },
+            "conferido_em": "2026-12-14"
+          }
+        ]
+      },
+      {
+        "id": "nacional",
+        "nome": { "pt": "Nacionais", "en": "National" },
+        "itens": [
+          {
+            "nome": "COOPERAMAIS Brasil Tecnologias, Empresas",
+            "orgao": "Finep e MCTI",
+            "uf": "BR",
+            "proponente": ["empresa"],
+            "valor": { "pt": "Não conferido", "en": "Not checked" },
+            "prazos": [
+              { "data": "2027-04-30", "rotulo": { "pt": "Finep COOPERAMAIS", "en": "Finep COOPERAMAIS" } }
+            ],
+            "situacao": "aberto",
+            "nota": {
+              "pt": "Aberto até 30/04/2027. O enquadramento do projeto ainda não foi conferido no edital.",
+              "en": "Open until 30 Apr 2027. Whether the project fits has not yet been checked against the call."
+            },
+            "fonte": { "rotulo": "Atlas do Fomento", "url": "https://www.atlasdofomento.com.br/editais-abertos" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Pequenos negócios e startups em unidade EMBRAPII",
+            "orgao": "EMBRAPII e Sebrae",
+            "uf": "BR",
+            "proponente": ["empresa"],
+            "valor": { "pt": "EMBRAPII entra com até 50% do projeto; o Sebrae cobre até 70% da parte da empresa", "en": "EMBRAPII funds up to 50% of the project; Sebrae covers up to 70% of the company's share" },
+            "prazos": [],
+            "situacao": "continuo",
+            "nota": {
+              "pt": "O projeto é executado por uma unidade credenciada, em geral um laboratório de universidade, com pesquisadores e alunos. O dinheiro fica na unidade; a empresa não recebe repasse. Vale para empresa com atividade de tecnologia da informação. Percentuais de notícias de 2023: conferir com a unidade.",
+              "en": "The project is carried out by an accredited unit, usually a university lab, with researchers and students. The money stays with the unit; the company receives no transfer. Open to companies with an IT activity code. Percentages come from 2023 reports: confirm with the unit."
+            },
+            "fonte": { "rotulo": "Agência Sebrae", "url": "https://agenciasebrae.com.br/inovacao-e-tecnologia/sebrae-e-embrapii-garantem-r-116-milhoes-para-pequenas-empresas-e-startups-desenvolverem-projetos-de-inovacao" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Programa de Apoio a Projetos Sociais",
+            "orgao": "Fundação Salvador Arena",
+            "uf": "BR",
+            "proponente": ["osc"],
+            "valor": { "pt": "Até R$ 380 mil por projeto, na edição de 2027", "en": "Up to R$ 380,000 per project, in the 2027 edition" },
+            "prazos": [],
+            "situacao": "aguardando",
+            "nota": {
+              "pt": "Para organizações de todo o país, em assistência social, educação, saúde e acesso a direitos. A edição de 2027 recebeu inscrições de 15/06 a 13/07/2026 e teve 671 propostas. Se o calendário se repetir, a próxima abre em junho de 2027.",
+              "en": "For organisations across the country, in social assistance, education, health and access to rights. The 2027 edition took applications from 15 Jun to 13 Jul 2026 and received 671 proposals. If the calendar repeats, the next one opens in June 2027."
+            },
+            "fonte": { "rotulo": "Fundação Salvador Arena", "url": "https://www.papsfsa.com.br/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Edital Impactarte",
+            "orgao": "Instituto Impactarte",
+            "uf": "BR",
+            "proponente": ["osc"],
+            "valor": { "pt": "Não conferido", "en": "Not checked" },
+            "prazos": [],
+            "situacao": "confirmar",
+            "nota": {
+              "pt": "Fluxo contínuo ao longo de 2026, para apoios em 2026 e 2027. Conferir se segue aberto em 2027.",
+              "en": "Rolling throughout 2026, for support in 2026 and 2027. Check whether it stays open in 2027."
+            },
+            "fonte": { "rotulo": "Capta, da ABCR", "url": "https://capta.org.br/fontes-de-financiamento/oportunidades/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "BNDES Garagem, Negócios de Impacto",
+            "orgao": "BNDES, com execução do Quintessa",
+            "uf": "BR",
+            "proponente": ["empresa"],
+            "valor": { "pt": "Aceleração", "en": "Acceleration" },
+            "prazos": [],
+            "situacao": "aguardando",
+            "nota": {
+              "pt": "O ciclo 3 de 2026 já recebeu inscrições. Acompanhar a abertura do próximo ciclo.",
+              "en": "Cycle 3 of 2026 has already taken applications. Watch for the next cycle to open."
+            },
+            "fonte": { "rotulo": "Atlas do Fomento", "url": "https://www.atlasdofomento.com.br/editais-abertos" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "AWS Activate, Google for Startups e Microsoft for Startups",
+            "orgao": "Fornecedores de nuvem",
+            "uf": "BR",
+            "proponente": ["empresa"],
+            "valor": { "pt": "Créditos de uso, não dinheiro", "en": "Usage credits, not cash" },
+            "prazos": [],
+            "situacao": "continuo",
+            "nota": {
+              "pt": "Para o banco de dados e a hospedagem da fase de dados de verdade. Elegibilidade a conferir em cada programa; a escolha de nuvem não pode prender o produto a um fornecedor.",
+              "en": "For the database and hosting in the real-data phase. Eligibility to be checked per programme; the cloud choice must not lock the product into one vendor."
+            },
+            "fonte": { "rotulo": "Atlas do Fomento", "url": "https://www.atlasdofomento.com.br/editais-abertos" },
+            "conferido_em": "2026-12-14"
+          }
+        ]
+      },
+      {
+        "id": "sao-paulo",
+        "nome": { "pt": "São Paulo", "en": "São Paulo state" },
         "itens": [
           {
             "nome": "PIPE Jornada Tecnológica, 2ª rodada",
             "orgao": "FAPESP",
             "uf": "SP",
+            "proponente": ["empresa"],
             "valor": { "pt": "Até R$ 500 mil por projeto", "en": "Up to R$ 500,000 per project" },
             "prazos": [
               { "data": "2027-01-26", "rotulo": { "pt": "PIPE: pré-proposta", "en": "PIPE: pre-proposal" }, "etapa": { "pt": "pré-proposta", "en": "pre-proposal" } },
@@ -406,6 +693,7 @@
             "nome": "PIPE Fase 1",
             "orgao": "FAPESP",
             "uf": "SP",
+            "proponente": ["empresa"],
             "valor": { "pt": "Até R$ 300 mil, em até 9 meses", "en": "Up to R$ 300,000, over up to 9 months" },
             "prazos": [],
             "situacao": "continuo",
@@ -417,61 +705,25 @@
             "conferido_em": "2026-12-14"
           },
           {
-            "nome": "Tecnova, 4ª rodada",
-            "orgao": "Finep, com as fundações estaduais",
-            "uf": "SP e PR",
+            "nome": "Tecnova São Paulo",
+            "orgao": "Finep e FAPESP",
+            "uf": "SP",
+            "proponente": ["empresa"],
             "valor": { "pt": "Na última edição paulista, de R$ 470 mil a R$ 702 mil por empresa, com contrapartida de 2,5% a 10%", "en": "In the latest São Paulo edition, R$ 470,000 to R$ 702,000 per company, with a 2.5% to 10% match" },
             "prazos": [],
             "situacao": "aguardando",
             "nota": {
-              "pt": "Rodada nacional lançada em junho de 2026 para empresas com faturamento de até R$ 16 milhões. Os editais estaduais ainda não têm data.",
-              "en": "National round launched in June 2026 for companies with revenue up to R$ 16 million. The state calls have no date yet."
+              "pt": "Rodada nacional lançada em junho de 2026 para empresas com faturamento de até R$ 16 milhões. O edital paulista ainda não tem data.",
+              "en": "National round launched in June 2026 for companies with revenue up to R$ 16 million. The São Paulo call has no date yet."
             },
             "fonte": { "rotulo": "Dino, no Terra (conteúdo comercial)", "url": "https://www.terra.com.br/noticias/governo-libera-r-33-bilhoes-a-fundo-perdido-para-empresas,a5977e47165d47991061bbaac910c4bcqt8kbz6d.html" },
             "conferido_em": "2026-12-14"
           },
           {
-            "nome": "COOPERAMAIS Brasil Tecnologias, Empresas",
-            "orgao": "Finep e MCTI",
-            "uf": "BR",
-            "valor": { "pt": "Não conferido", "en": "Not checked" },
-            "prazos": [
-              { "data": "2027-04-30", "rotulo": { "pt": "Finep COOPERAMAIS", "en": "Finep COOPERAMAIS" } }
-            ],
-            "situacao": "aberto",
-            "nota": {
-              "pt": "Aberto até 30/04/2027. O enquadramento do projeto ainda não foi conferido no edital.",
-              "en": "Open until 30 Apr 2027. Whether the project fits has not yet been checked against the call."
-            },
-            "fonte": { "rotulo": "Atlas do Fomento", "url": "https://www.atlasdofomento.com.br/editais-abertos" },
-            "conferido_em": "2026-12-14"
-          },
-          {
-            "nome": "Acelera Oeste, inovação aberta",
-            "orgao": "Itaipu Parquetec",
-            "uf": "PR",
-            "valor": { "pt": "R$ 75 mil por startup, para até duas", "en": "R$ 75,000 per startup, for up to two" },
-            "prazos": [
-              { "data": "2027-01-10", "rotulo": { "pt": "Itaipu Parquetec", "en": "Itaipu Parquetec" } }
-            ],
-            "situacao": "aberto",
-            "nota": {
-              "pt": "Dois desafios fechados: gestão de manutenção e acompanhamento de indicadores de startups. Exige residência em Marechal Cândido Rondon durante o projeto. Só vale se um dos desafios interessar como serviço.",
-              "en": "Two fixed challenges: maintenance management and tracking startup indicators. Requires residency in Marechal Cândido Rondon during the project. Only worth it if one of the challenges is of interest as a service."
-            },
-            "fonte": { "rotulo": "TI Inside", "url": "https://tiinside.com.br/11/12/2026/edital-do-itaipu-parquetec-oferece-ate-r-75-mil-para-startups-desenvolverem-solucoes-tecnologicas-no-oeste-do-parana/" },
-            "conferido_em": "2026-12-14"
-          }
-        ]
-      },
-      {
-        "id": "universidades",
-        "nome": { "pt": "Universidades e parques tecnológicos: endereço, alunos e laboratório", "en": "Universities and tech parks: address, students and labs" },
-        "itens": [
-          {
             "nome": "Incubadora USP/IPEN, 5ª chamada do Programa DNA",
             "orgao": "Cietec, com a FIESP",
             "uf": "SP",
+            "proponente": ["empresa", "pessoa"],
             "valor": { "pt": "Incubação, sem aporte", "en": "Incubation, no cash" },
             "prazos": [
               { "data": "2027-01-20", "rotulo": { "pt": "Incubadora USP/IPEN", "en": "USP/IPEN incubator" } }
@@ -488,6 +740,7 @@
             "nome": "Parque Tecnológico Santana de Parnaíba",
             "orgao": "Prefeitura, com gestão do Parque Tecnológico de São José dos Campos",
             "uf": "SP",
+            "proponente": ["pessoa", "empresa"],
             "valor": { "pt": "20 vagas de incubação gratuita e 10 de residência paga; sem aporte", "en": "20 free incubation places and 10 paid residency places; no cash" },
             "prazos": [
               { "data": "2026-12-16", "rotulo": { "pt": "Parque de Santana de Parnaíba", "en": "Santana de Parnaíba park" } }
@@ -501,59 +754,10 @@
             "conferido_em": "2026-12-14"
           },
           {
-            "nome": "Pequenos negócios e startups em unidade EMBRAPII",
-            "orgao": "EMBRAPII e Sebrae",
-            "uf": "BR",
-            "valor": { "pt": "EMBRAPII entra com até 50% do projeto; o Sebrae cobre até 70% da parte da empresa", "en": "EMBRAPII funds up to 50% of the project; Sebrae covers up to 70% of the company's share" },
-            "prazos": [],
-            "situacao": "continuo",
-            "nota": {
-              "pt": "O projeto é executado por uma unidade credenciada, em geral um laboratório de universidade, com pesquisadores e alunos. O dinheiro fica na unidade; a empresa não recebe repasse. Vale para empresa com atividade de tecnologia da informação. Percentuais de notícias de 2023: conferir com a unidade.",
-              "en": "The project is carried out by an accredited unit, usually a university lab, with researchers and students. The money stays with the unit; the company receives no transfer. Open to companies with an IT activity code. Percentages come from 2023 reports: confirm with the unit."
-            },
-            "fonte": { "rotulo": "Agência Sebrae", "url": "https://agenciasebrae.com.br/inovacao-e-tecnologia/sebrae-e-embrapii-garantem-r-116-milhoes-para-pequenas-empresas-e-startups-desenvolverem-projetos-de-inovacao" },
-            "conferido_em": "2026-12-14"
-          },
-          {
-            "nome": "Parques e incubadoras credenciados no Separtec",
-            "orgao": "Secretaria da Ciência, Tecnologia e Ensino Superior do Paraná",
-            "uf": "PR",
-            "valor": { "pt": "R$ 25 milhões do Programa Arandu para 489 ambientes em 64 municípios", "en": "R$ 25 million from the Arandu programme for 489 environments in 64 municipalities" },
-            "prazos": [],
-            "situacao": "aguardando",
-            "nota": {
-              "pt": "O dinheiro vai para os parques e incubadoras, não para a empresa. É o sinal para procurar o parque da região do piloto e perguntar pelo edital de incubação ou residência de 2027 e pelas bolsas para alunos.",
-              "en": "The money goes to the parks and incubators, not to the company. It is the cue to approach the park in the pilot region and ask about the 2027 incubation or residency call and about student grants."
-            },
-            "fonte": { "rotulo": "Brasil Inovador", "url": "https://brasilinovador.com.br/parana-celebra-uma-decada-de-separtec-e-anuncia-aporte-de-r-25-mi-para-ambientes-de-inovacao/" },
-            "conferido_em": "2026-12-14"
-          }
-        ]
-      },
-      {
-        "id": "aceleracao",
-        "nome": { "pt": "Aceleração: método, rede e vitrine", "en": "Acceleration: method, network and visibility" },
-        "itens": [
-          {
-            "nome": "Hub GovTech Paraná, 2º edital de aceleração",
-            "orgao": "Governo do Paraná, operado pelo Parque Tecnológico de São José dos Campos",
-            "uf": "PR",
-            "valor": { "pt": "Sem informação de aporte", "en": "No information on cash" },
-            "prazos": [
-              { "data": "2027-02-26", "rotulo": { "pt": "Hub GovTech Paraná", "en": "Hub GovTech Paraná" } }
-            ],
-            "situacao": "aberto",
-            "nota": {
-              "pt": "Aberto a startups de todo o Brasil com solução para a gestão pública. O primeiro ciclo durou quatro meses, com turmas presenciais e on-line. O encaixe possível é a prestação de contas de parcerias entre prefeituras e organizações.",
-              "en": "Open to startups from all over Brazil with solutions for public administration. The first cycle lasted four months, with in-person and online classes. The possible fit is accountability for partnerships between city governments and organisations."
-            },
-            "fonte": { "rotulo": "Consecti", "url": "https://consecti.org.br/hub-govtech-parana-gradua-57-startups-no-primeiro-ciclo-do-seu-programa-de-aceleracao/" },
-            "conferido_em": "2026-12-14"
-          },
-          {
             "nome": "Vai Tec",
             "orgao": "Ade Sampa, Prefeitura de São Paulo",
             "uf": "SP",
+            "proponente": ["pessoa", "empresa"],
             "valor": { "pt": "Na 11ª edição, de 2026: R$ 52 mil e seis meses de aceleração para 25 negócios", "en": "In the 11th edition, in 2026: R$ 52,000 and six months of acceleration for 25 businesses" },
             "prazos": [],
             "situacao": "aguardando",
@@ -562,40 +766,6 @@
               "en": "The last two editions opened applications in January. The programme asks for a pair of founders and targets low-income young people in the city: check whether the profile fits before counting on it."
             },
             "fonte": { "rotulo": "Prefeitura de São Paulo", "url": "https://prefeitura.sp.gov.br/w/prefeitura-abre-inscri%C3%A7%C3%B5es-para-programa-de-acelera%C3%A7%C3%A3o-que-destina-r-52-mil-e-suporte-t%C3%A9cnico-a-neg%C3%B3cios-de-tecnologia" },
-            "conferido_em": "2026-12-14"
-          },
-          {
-            "nome": "BNDES Garagem, Negócios de Impacto",
-            "orgao": "BNDES, com execução do Quintessa",
-            "uf": "BR",
-            "valor": { "pt": "Aceleração", "en": "Acceleration" },
-            "prazos": [],
-            "situacao": "aguardando",
-            "nota": {
-              "pt": "O ciclo 3 de 2026 já recebeu inscrições. Acompanhar a abertura do próximo ciclo.",
-              "en": "Cycle 3 of 2026 has already taken applications. Watch for the next cycle to open."
-            },
-            "fonte": { "rotulo": "Atlas do Fomento", "url": "https://www.atlasdofomento.com.br/editais-abertos" },
-            "conferido_em": "2026-12-14"
-          }
-        ]
-      },
-      {
-        "id": "creditos",
-        "nome": { "pt": "Créditos de nuvem: pagam a infraestrutura, não a equipe", "en": "Cloud credits: they pay for infrastructure, not for the team" },
-        "itens": [
-          {
-            "nome": "AWS Activate, Google for Startups e Microsoft for Startups",
-            "orgao": "Fornecedores de nuvem",
-            "uf": "BR",
-            "valor": { "pt": "Créditos de uso", "en": "Usage credits" },
-            "prazos": [],
-            "situacao": "continuo",
-            "nota": {
-              "pt": "Para o banco de dados e a hospedagem da fase de dados de verdade. Elegibilidade a conferir em cada programa; a escolha de nuvem não pode prender o produto a um fornecedor.",
-              "en": "For the database and hosting in the real-data phase. Eligibility to be checked per programme; the cloud choice must not lock the product into one vendor."
-            },
-            "fonte": { "rotulo": "Atlas do Fomento", "url": "https://www.atlasdofomento.com.br/editais-abertos" },
             "conferido_em": "2026-12-14"
           }
         ]
@@ -630,14 +800,97 @@
         }
       ],
       "ordem": {
-        "pt": "Ordem sugerida: primeiro a incubadora ou o parque, que dá o endereço físico exigido pelo PIPE e a porta de entrada para os alunos; depois o edital. A taxa de incubação pode ser paga com a parcela de infraestrutura do próprio PIPE.",
-        "en": "Suggested order: the incubator or park first, which gives the physical address PIPE requires and the way in to students; then the grant call. The incubation fee can be paid from the infrastructure portion of the PIPE grant itself."
+        "pt": "Ordem sugerida: primeiro a incubadora ou o parque, que dá endereço, rede e a porta de entrada para os alunos; depois o edital. No Paraná, o ponto de partida é a incubadora de Pato Branco. Em São Paulo, o endereço físico é exigência do PIPE, e a taxa de incubação pode ser paga com a parcela de infraestrutura do próprio projeto.",
+        "en": "Suggested order: the incubator or park first, which gives an address, a network and the way in to students; then the grant call. In Paraná, the starting point is the Pato Branco incubator. In São Paulo, a physical address is a PIPE requirement, and the incubation fee can be paid from the project's own infrastructure portion."
       }
     },
     "agregadores": [
       { "nome": "Atlas do Fomento", "url": "https://www.atlasdofomento.com.br/editais-abertos" },
-      { "nome": "Capitaai", "url": "https://capitaai.com.br/editais-abertos/para-startup" }
+      { "nome": "Capitaai, para startups", "url": "https://capitaai.com.br/editais-abertos/para-startup" },
+      { "nome": "Capitaai, para organizações sociais", "url": "https://capitaai.com.br/editais-abertos/para-ong" },
+      { "nome": "Capta, da ABCR", "url": "https://capta.org.br/fontes-de-financiamento/oportunidades/" }
     ]
+  },
+
+  "eventos": {
+    "intro": {
+      "pt": "Onde encontrar quem decide: o ecossistema do Sudoeste do Paraná, as prefeituras, quem cuida de organizações sociais e quem as financia. Datas conferidas em 14/12/2026; evento sem data anunciada aparece pelo mês da última edição.",
+      "en": "Where to meet the people who decide: the innovation community of southwest Paraná, city governments, those who run social organisations and those who fund them. Dates checked on 14 Dec 2026; events with no announced date are shown by the month of the last edition."
+    },
+    "itens": [
+      {
+        "nome": "Show Rural Coopavel",
+        "local": "Cascavel, PR",
+        "inicio": "2027-02-01",
+        "fim": "2027-02-05",
+        "por_que": { "pt": "A feira das cooperativas do Oeste, com 430 mil visitantes em 2026. É onde estão as cooperativas de crédito que mantêm fundos sociais.", "en": "The fair of the western co-operatives, with 430,000 visitors in 2026. It is where the credit unions that run social funds are." },
+        "fonte": { "rotulo": "Inova Simples", "url": "https://inovasimples.com.br/materia/evento-show-rural-coopavel-2027" }
+      },
+      {
+        "nome": "Startup Day do Sebrae",
+        "local": "Pato Branco e Realeza, PR",
+        "previsao": "2027-03",
+        "por_que": { "pt": "O encontro de startups do Sudoeste. Em 2026 foi em 17 e 21 de março e reuniu mais de 120 pessoas de várias cidades da região.", "en": "The startup meeting of the southwest. In 2026 it took place on 17 and 21 March and gathered more than 120 people from several towns in the region." },
+        "fonte": { "rotulo": "Jornal de Beltrão", "url": "https://jornaldebeltrao.com.br/geral/pato-branco-e-realeza-sediam-evento-de-empreendedorismo-e-inovacao/" }
+      },
+      {
+        "nome": "Smart City Expo Curitiba",
+        "local": "Curitiba, PR",
+        "inicio": "2027-03-17",
+        "fim": "2027-03-19",
+        "por_que": { "pt": "Prefeituras e fornecedores de tecnologia para governo: o público do encaixe com prestação de contas de parcerias.", "en": "City governments and government technology suppliers: the audience for the fit with partnership accountability." },
+        "fonte": { "rotulo": "Smart City Expo Curitiba", "url": "https://smartcityexpocuritiba.com/" }
+      },
+      {
+        "nome": "FIFE, Fórum Interamericano de Filantropia Estratégica",
+        "local": "Gramado, RS",
+        "inicio": "2027-04-13",
+        "fim": "2027-04-16",
+        "por_que": { "pt": "O principal encontro de gestão do terceiro setor, com cerca de 2 mil gestores de organizações: o cliente do produto.", "en": "The main third-sector management meeting, with about 2,000 organisation managers: the product's customer." },
+        "fonte": { "rotulo": "FIFE", "url": "https://fife.org.br/" }
+      },
+      {
+        "nome": "Congresso GIFE",
+        "local": "Salvador, BA",
+        "inicio": "2027-06-08",
+        "fim": "2027-06-10",
+        "por_que": { "pt": "Institutos, fundações e empresas que financiam o setor: quem paga pela transparência.", "en": "Institutes, foundations and companies that fund the sector: those who pay for transparency." },
+        "fonte": { "rotulo": "GIFE", "url": "https://gife.org.br/14-congresso-gife-2027-salvador-ba-inscricoes-abertas/" }
+      },
+      {
+        "nome": "Festival ABCR",
+        "local": "São Paulo, SP",
+        "inicio": "2027-06-28",
+        "fim": "2027-06-29",
+        "por_que": { "pt": "Captadores de recursos de organizações de todo o país. Inscrição de R$ 800 a R$ 880 na pré-venda. Outra fonte fala em 26 a 29 de junho: conferir.", "en": "Fundraisers from organisations across the country. Registration costs R$ 800 to R$ 880 in pre-sale. Another source gives 26 to 29 June: check." },
+        "fonte": { "rotulo": "ABCR", "url": "https://relacionamento.captadores.org.br/inscreva-se-no-festival-abcr-2027" }
+      },
+      {
+        "nome": "Semana de Inovação do Paraná",
+        "local": "Paraná, com eventos no interior",
+        "inicio": "2027-10-16",
+        "fim": "2027-10-22",
+        "por_que": { "pt": "Semana anual do governo do estado, pela regra de 16 a 22 de outubro. Em 2026 foi adiada para novembro por causa da eleição.", "en": "The state government's yearly week, by rule from 16 to 22 October. In 2026 it was moved to November because of the election." },
+        "fonte": { "rotulo": "Governo do Paraná", "url": "https://www.semanadeinovacao.pr.gov.br/" }
+      },
+      {
+        "nome": "Inventum",
+        "local": "Pato Branco, PR",
+        "previsao": "2027-11",
+        "por_que": { "pt": "A feira de ciência, tecnologia e inovação da cidade. Em 2026 foi de 4 a 8 de novembro, com entrada gratuita, prêmio de inovação e a final regional da jornada do Hub GovTech. É onde está todo o ecossistema do Sudoeste.", "en": "The city's science, technology and innovation fair. In 2026 it ran from 4 to 8 November, with free entry, an innovation award and the regional final of the Hub GovTech programme. It is where the whole southwest community is." },
+        "fonte": { "rotulo": "Inventum", "url": "https://inventum.org.br/" }
+      }
+    ],
+    "rede": {
+      "titulo": { "pt": "Com quem falar primeiro no Sudoeste", "en": "Who to talk to first in the southwest" },
+      "itens": [
+        { "pt": "Secretaria de Ciência, Tecnologia e Inovação de Pato Branco: cuida da incubadora, do parque tecnológico e da Inventum.", "en": "Pato Branco's Science, Technology and Innovation department: it runs the incubator, the tech park and Inventum." },
+        { "pt": "UTFPR de Pato Branco: alunos, professores para propor à Fundação Araucária e extensão.", "en": "UTFPR in Pato Branco: students, professors to apply to Fundação Araucária, and outreach." },
+        { "pt": "Sebrae do Paraná na região: Startup Day e o sistema regional de inovação.", "en": "Sebrae Paraná in the region: Startup Day and the regional innovation system." },
+        { "pt": "Hub GovTech Paraná: já trabalha com seis municípios do Sudoeste.", "en": "Hub GovTech Paraná: it already works with six towns in the southwest." },
+        { "pt": "Cooperativas de crédito da região: fundos sociais para as organizações parceiras.", "en": "The region's credit unions: social funds for partner organisations." }
+      ]
+    }
   },
 
   "orcamento": {
@@ -675,7 +928,8 @@
       "itens": [
         { "acao": { "pt": "Publicar esta entrega na main", "en": "Publish this delivery to main" }, "dono": "founder", "situacao": "pendente" },
         { "acao": { "pt": "Empresa: constituir uma sociedade, ou usar uma que já exista, para disputar edital", "en": "Company: set one up, or use an existing one, to apply for grant calls" }, "dono": "founder", "situacao": "pendente" },
-        { "acao": { "pt": "Escolher a incubadora ou o parque em São Paulo e o parque no Paraná", "en": "Choose the incubator or park in São Paulo and the park in Paraná" }, "dono": "founder", "situacao": "pendente" },
+        { "acao": { "pt": "Escolher onde o projeto se instala: incubadora de Pato Branco, incubadora ou parque em São Paulo, ou os dois", "en": "Choose where the project is based: the Pato Branco incubator, an incubator or park in São Paulo, or both" }, "dono": "founder", "situacao": "pendente" },
+        { "acao": { "pt": "Escolher a organização social do Sudoeste que assina o projeto social, se esse for o caminho", "en": "Choose the social organisation in the southwest that signs the social project, if that is the route" }, "dono": "founder", "situacao": "pendente" },
         { "acao": { "pt": "Escolher o edital alvo: PIPE Jornada Tecnológica, com prazo em janeiro, ou PIPE Fase 1, sem prazo", "en": "Choose the target call: PIPE Jornada Tecnológica, with a January deadline, or PIPE Fase 1, with none" }, "dono": "founder", "situacao": "pendente" },
         { "acao": { "pt": "Aprovar o desenho de pagamentos e a via da taxa: cobrança separada ou repasse dividido no provedor", "en": "Approve the payments design and the fee route: separate billing or split payout at the provider" }, "dono": "founder", "situacao": "pendente" },
         { "acao": { "pt": "Revisar a carta do founder e os textos da identidade, que foram ao ar como rascunho", "en": "Review the founder's note and the identity texts, which went live as drafts" }, "dono": "founder", "situacao": "pendente" }
@@ -688,7 +942,9 @@
       "itens": [
         { "acao": { "pt": "Decidir se vale a inscrição no Parque Tecnológico Santana de Parnaíba", "en": "Decide whether to apply to the Santana de Parnaíba tech park" }, "dono": "founder", "prazo": "2026-12-16" },
         { "acao": { "pt": "Escrever o desafio técnico em uma página: a pergunta, o risco e como saber se deu certo", "en": "Write the technical challenge on one page: the question, the risk and how to tell whether it worked" }, "dono": "arquiteto", "prazo": "2027-01-05" },
+        { "acao": { "pt": "Falar com a incubadora de Pato Branco sobre vaga para não residente", "en": "Talk to the Pato Branco incubator about a non-resident place" }, "dono": "founder", "prazo": "2027-01-15" },
         { "acao": { "pt": "Inscrição na Incubadora USP/IPEN", "en": "Application to the USP/IPEN incubator" }, "dono": "founder", "prazo": "2027-01-20" },
+        { "acao": { "pt": "Olhar se a Itaipu abriu o edital de 2027 para organizações sociais", "en": "Check whether Itaipu has opened its 2027 call for social organisations" }, "dono": "dados", "prazo": "2027-01-20" },
         { "acao": { "pt": "Pedir o cadastro da empresa na FAPESP, que precisa de dois dias úteis de antecedência", "en": "Request the company's registration with FAPESP, which needs two working days' notice" }, "dono": "founder", "prazo": "2027-01-21" },
         { "acao": { "pt": "Pré-proposta do PIPE Jornada Tecnológica", "en": "PIPE Jornada Tecnológica pre-proposal" }, "dono": "founder", "prazo": "2027-01-26" },
         { "acao": { "pt": "Atualizar a dependência com alerta de segurança", "en": "Update the dependency with a security alert" }, "dono": "sre", "prazo": "2027-01-15" },
@@ -723,6 +979,7 @@
   "decisoes_founder": [
     { "pt": "A empresa: quando constituir, com que tipo e em que cidade.", "en": "The company: when to set it up, what type and in which city." },
     { "pt": "O edital a disputar e a dedicação de horas que ele exige.", "en": "Which grant call to go for, and the weekly hours it requires." },
+    { "pt": "Quem assina cada proposta: a empresa, uma organização social parceira ou uma universidade.", "en": "Who signs each proposal: the company, a partner social organisation or a university." },
     { "pt": "A incubadora ou o parque, em São Paulo e no Paraná.", "en": "The incubator or park, in São Paulo and in Paraná." },
     { "pt": "Quais organizações entram no piloto.", "en": "Which organisations join the pilot." },
     { "pt": "O provedor de pagamento e a via da taxa.", "en": "The payment provider and the fee route." },

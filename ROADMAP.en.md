@@ -216,57 +216,84 @@ This is neither legal advice nor a PCI assessment. The acquirer, a security asse
 
 ## 6. Grant calls and fundraising
 
-Checked against the sources on 14 Dec 2026. Deadlines and rules change: the call text has the final word. Almost all of them ask for three things: a for-profit company, a physical address and a technical challenge that can fail.
+Checked against the sources on 14 Dec 2026. Deadlines and rules change: the call text has the final word. The same project fits all of them: a measured pilot of the platform with social organisations. What changes is who signs the proposal and what the money pays for.
 
-### Grants: money that is not paid back
+### Who signs the proposal
 
-| Call | Who | Where | Amount | Deadline | Status |
-|---|---|---|---|---|---|
-| **PIPE Jornada Tecnológica, 2ª rodada** | FAPESP | SP | Up to R$ 500,000 per project | 26 Jan 2027 (pre-proposal) and 29 Mar 2027 (full proposal) | Open |
-| **PIPE Fase 1** | FAPESP | SP | Up to R$ 300,000, over up to 9 months | No date | Rolling |
-| **Tecnova, 4ª rodada** | Finep, com as fundações estaduais | SP e PR | In the latest São Paulo edition, R$ 470,000 to R$ 702,000 per company, with a 2.5% to 10% match | No date | Awaiting the call |
-| **COOPERAMAIS Brasil Tecnologias, Empresas** | Finep e MCTI | National | Not checked | 30 Apr 2027 | Open |
-| **Acelera Oeste, inovação aberta** | Itaipu Parquetec | PR | R$ 75,000 per startup, for up to two | 10 Jan 2027 | Open |
+| Who signs | What it can access | Watch out |
+|---|---|---|
+| **Company** | Grants and acceleration: Paraná Anjo Inovador, Tecnova, Finep and, with a unit in São Paulo, PIPE. | It has to be a for-profit company, and some calls require it to exist months before the deadline. Set it up early. |
+| **Partner social organisation** | Social funds and private social investment: Itaipu, credit unions, foundations. | A social call pays for strengthening the organisation's management, with the platform as the tool; it does not pay for a company's product. The code stays open, and the agreement between the organisation and the company is written down and reviewed by a lawyer. |
+| **University** | Fundação Araucária, student grants and outreach. A professor is the applicant. | Intellectual property and publication go into the agreement before starting. |
+| **Individual** | Incubation: the Pato Branco incubator selects individuals, alone or in a group. | It receives no grant. It is the step before the company. |
+
+### Pato Branco and southwest Paraná
+
+| Call | Who | Where | Who signs | Amount | Deadline | Status |
+|---|---|---|---|---|---|---|
+| **Incubadora Tecnológica de Pato Branco** | Prefeitura de Pato Branco, no Parque Tecnológico | PR | Individual, Company | Incubation, no cash | No date | Confirm at the source |
+| **Fundo Social da Sicredi Parque das Araucárias** | Cooperativa Sicredi que atua em Pato Branco | PR | Social organisation | In 2024, more than R$ 750,000 in total; in the Pato Branco examples, R$ 7,000 to R$ 9,000 per project | No date | Awaiting the call |
+| **Fundo Social da Cresol** | Cooperativas Cresol, com um edital por cooperativa | PR | Social organisation | In 2026, one credit union's call totalled R$ 1.5 million, with a minimum request of R$ 1,000 | No date | Confirm at the source |
+
+- **Incubadora Tecnológica de Pato Branco.** The city's page lists a rolling selection call; the last dated call, for non-residents, closed on 25 May 2026. It selects individuals, alone or in a group, with a technology-based project. The non-resident track does not require taking a room, which suits someone living elsewhere. Confirm the place with the incubator. Source: [Prefeitura de Pato Branco](https://patobranco.pr.gov.br/licitacao/edital-de-selecao-e-chamadas-itecpb-incubadoras/), checked on 14 Dec 2026.
+- **Fundo Social da Sicredi Parque das Araucárias.** For organisations in the credit union's area. In 2024 projects could be registered until 15 October. The amount is small: it pays for one stage of the pilot inside an organisation, not for the platform. Source: [Sicredi](https://www.sicredi.com.br/coop/soma/noticias/projetos-sociais/sicredi-entrega-recursos-do-fundo-social-para-entidades-de-pato-branco/), checked on 14 Dec 2026.
+- **Fundo Social da Cresol.** Requires an organisation with an active registration. Check which credit union serves the partner organisation's town and when the 2027 call opens. Source: [Cresol](https://cresol.com.br/wp-content/uploads/2026/02/Edital-Fundo-Social-Cresol-Pioneira-2026-Assinado.pdf), checked on 14 Dec 2026.
+
+### Paraná state
+
+| Call | Who | Where | Who signs | Amount | Deadline | Status |
+|---|---|---|---|---|---|---|
+| **Hub GovTech Paraná, 2º edital de aceleração** | Governo do Paraná, operado pelo Parque Tecnológico de São José dos Campos | PR | Company | No information on cash | 26 Feb 2027 | Open |
+| **Acelera Oeste, inovação aberta** | Itaipu Parquetec | PR | Company | R$ 75,000 per startup, for up to two | 10 Jan 2027 | Open |
+| **Paraná Anjo Inovador** | Secretaria da Inovação e Inteligência Artificial do Paraná | PR | Company | Up to R$ 250,000 per startup, not paid back | No date | Awaiting the call |
+| **Tecnova Paraná** | Finep e Fundação Araucária | PR | Company | Not checked for the new round | No date | Awaiting the call |
+| **Edital da Itaipu para organizações sociais** | Itaipu Binacional | PR | Social organisation | R$ 100 million in the 2026 call, for Paraná and southern Mato Grosso do Sul | No date | Awaiting the call |
+| **Chamadas da Fundação Araucária** | Fundação Araucária | PR | University | Varies by call | No date | Confirm at the source |
+| **Parques e incubadoras credenciados no Separtec** | Secretaria da Ciência, Tecnologia e Ensino Superior do Paraná | PR | Park or incubator | R$ 25 million from the Arandu programme for 489 environments in 64 municipalities | No date | Awaiting the call |
+
+- **Hub GovTech Paraná, 2º edital de aceleração.** Open to startups from all over Brazil with solutions for public administration. The first cycle lasted four months, with in-person and online classes. In 2026 the Hub ran a programme with six towns in the southwest, with the final in Pato Branco. The possible fit is accountability for partnerships between city governments and organisations. Source: [Consecti](https://consecti.org.br/hub-govtech-parana-gradua-57-startups-no-primeiro-ciclo-do-seu-programa-de-aceleracao/), checked on 14 Dec 2026.
+- **Acelera Oeste, inovação aberta.** Two fixed challenges: maintenance management and tracking startup indicators. Requires residency in Marechal Cândido Rondon during the project. Only worth it if one of the challenges is of interest as a service. Source: [TI Inside](https://tiinside.com.br/11/12/2026/edital-do-itaipu-parquetec-oferece-ate-r-75-mil-para-startups-desenvolverem-solucoes-tecnologicas-no-oeste-do-parana/), checked on 14 Dec 2026.
+- **Paraná Anjo Inovador.** The third edition came out in May 2026 and the result, with 40 startups, on 26 Nov 2026. The fourth has no date yet. Only for startups from Paraná. The first edition approved projects from Pato Branco, Francisco Beltrão and Dois Vizinhos. Source: [Diário do Sudoeste](https://diariodosudoeste.com.br/parana-anjo-inovador-seleciona-40-startups-em-nova-edicao/), checked on 14 Dec 2026.
+- **Tecnova Paraná.** The national round came out in June 2026; the Paraná call has no date yet. In the previous edition, the company had to be based in Paraná, have revenue up to R$ 16 million and be registered nine months before the deadline. That is the reason to set the company up early. Source: [Fundação CERTI](https://insights.certi.org.br/tecnova-parana/), checked on 14 Dec 2026.
+- **Edital da Itaipu para organizações sociais.** The 2026 call took proposals until 20 February. There is no date for 2027: look in January. Organisations funded in the previous call were excluded from the next one. Source: [Revista Especiais](https://revistaespeciais.com.br/noticia/5813/itaipu-abre-novo-edital-para-apoiar-projetos-de-organizacoes-sociais), checked on 14 Dec 2026.
+- **Chamadas da Fundação Araucária.** The applicant must be employed by a non-profit teaching or research institution in Paraná. The way in is a partner professor. In December 2026 the page listed no open call for startups or for social organisations. Source: [Fundação Araucária](https://www.fappr.pr.gov.br/Programas-Abertos), checked on 14 Dec 2026.
+- **Parques e incubadoras credenciados no Separtec.** The money goes to the parks and incubators, not to the company. It is the cue to ask the regional park about the 2027 incubation or residency call and about student grants. Source: [Brasil Inovador](https://brasilinovador.com.br/parana-celebra-uma-decada-de-separtec-e-anuncia-aporte-de-r-25-mi-para-ambientes-de-inovacao/), checked on 14 Dec 2026.
+
+### National
+
+| Call | Who | Where | Who signs | Amount | Deadline | Status |
+|---|---|---|---|---|---|---|
+| **COOPERAMAIS Brasil Tecnologias, Empresas** | Finep e MCTI | National | Company | Not checked | 30 Apr 2027 | Open |
+| **Pequenos negócios e startups em unidade EMBRAPII** | EMBRAPII e Sebrae | National | Company | EMBRAPII funds up to 50% of the project; Sebrae covers up to 70% of the company's share | No date | Rolling |
+| **Programa de Apoio a Projetos Sociais** | Fundação Salvador Arena | National | Social organisation | Up to R$ 380,000 per project, in the 2027 edition | No date | Awaiting the call |
+| **Edital Impactarte** | Instituto Impactarte | National | Social organisation | Not checked | No date | Confirm at the source |
+| **BNDES Garagem, Negócios de Impacto** | BNDES, com execução do Quintessa | National | Company | Acceleration | No date | Awaiting the call |
+| **AWS Activate, Google for Startups e Microsoft for Startups** | Fornecedores de nuvem | National | Company | Usage credits, not cash | No date | Rolling |
+
+- **COOPERAMAIS Brasil Tecnologias, Empresas.** Open until 30 Apr 2027. Whether the project fits has not yet been checked against the call. Source: [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos), checked on 14 Dec 2026.
+- **Pequenos negócios e startups em unidade EMBRAPII.** The project is carried out by an accredited unit, usually a university lab, with researchers and students. The money stays with the unit; the company receives no transfer. Open to companies with an IT activity code. Percentages come from 2023 reports: confirm with the unit. Source: [Agência Sebrae](https://agenciasebrae.com.br/inovacao-e-tecnologia/sebrae-e-embrapii-garantem-r-116-milhoes-para-pequenas-empresas-e-startups-desenvolverem-projetos-de-inovacao), checked on 14 Dec 2026.
+- **Programa de Apoio a Projetos Sociais.** For organisations across the country, in social assistance, education, health and access to rights. The 2027 edition took applications from 15 Jun to 13 Jul 2026 and received 671 proposals. If the calendar repeats, the next one opens in June 2027. Source: [Fundação Salvador Arena](https://www.papsfsa.com.br/), checked on 14 Dec 2026.
+- **Edital Impactarte.** Rolling throughout 2026, for support in 2026 and 2027. Check whether it stays open in 2027. Source: [Capta, da ABCR](https://capta.org.br/fontes-de-financiamento/oportunidades/), checked on 14 Dec 2026.
+- **BNDES Garagem, Negócios de Impacto.** Cycle 3 of 2026 has already taken applications. Watch for the next cycle to open. Source: [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos), checked on 14 Dec 2026.
+- **AWS Activate, Google for Startups e Microsoft for Startups.** For the database and hosting in the real-data phase. Eligibility to be checked per programme; the cloud choice must not lock the product into one vendor. Source: [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos), checked on 14 Dec 2026.
+
+### São Paulo state
+
+| Call | Who | Where | Who signs | Amount | Deadline | Status |
+|---|---|---|---|---|---|---|
+| **PIPE Jornada Tecnológica, 2ª rodada** | FAPESP | SP | Company | Up to R$ 500,000 per project | 26 Jan 2027 (pre-proposal) and 29 Mar 2027 (full proposal) | Open |
+| **PIPE Fase 1** | FAPESP | SP | Company | Up to R$ 300,000, over up to 9 months | No date | Rolling |
+| **Tecnova São Paulo** | Finep e FAPESP | SP | Company | In the latest São Paulo edition, R$ 470,000 to R$ 702,000 per company, with a 2.5% to 10% match | No date | Awaiting the call |
+| **Incubadora USP/IPEN, 5ª chamada do Programa DNA** | Cietec, com a FIESP | SP | Company, Individual | Incubation, no cash | 20 Jan 2027 | Open |
+| **Parque Tecnológico Santana de Parnaíba** | Prefeitura, com gestão do Parque Tecnológico de São José dos Campos | SP | Individual, Company | 20 free incubation places and 10 paid residency places; no cash | 16 Dec 2026 | Closes this week |
+| **Vai Tec** | Ade Sampa, Prefeitura de São Paulo | SP | Individual, Company | In the 11th edition, in 2026: R$ 52,000 and six months of acceleration for 25 businesses | No date | Awaiting the call |
 
 - **PIPE Jornada Tecnológica, 2ª rodada.** All fields. For-profit company, up to 250 employees, with headquarters or a research unit in São Paulo state and a physical address. Sole traders are not eligible; a company still to be set up is accepted. The lead is a partner and lives in SP. Whoever holds the technical knowledge commits at least 24 hours a week. Results from June 2027. Source: [Alora Tecnologia](https://aloratecnologia.com.br/pipe-jornada-tecnologica-2a-rodada), checked on 14 Dec 2026.
 - **PIPE Fase 1.** Same company requirements, with no cut-off date. It is the alternative if the January deadline is too tight. It pays for research with technical uncertainty, not for building the product. Source: [FAPESP](https://fapesp.br/pipe/normas/), checked on 14 Dec 2026.
-- **Tecnova, 4ª rodada.** National round launched in June 2026 for companies with revenue up to R$ 16 million. The state calls have no date yet. Source: [Dino, no Terra (conteúdo comercial)](https://www.terra.com.br/noticias/governo-libera-r-33-bilhoes-a-fundo-perdido-para-empresas,a5977e47165d47991061bbaac910c4bcqt8kbz6d.html), checked on 14 Dec 2026.
-- **COOPERAMAIS Brasil Tecnologias, Empresas.** Open until 30 Apr 2027. Whether the project fits has not yet been checked against the call. Source: [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos), checked on 14 Dec 2026.
-- **Acelera Oeste, inovação aberta.** Two fixed challenges: maintenance management and tracking startup indicators. Requires residency in Marechal Cândido Rondon during the project. Only worth it if one of the challenges is of interest as a service. Source: [TI Inside](https://tiinside.com.br/11/12/2026/edital-do-itaipu-parquetec-oferece-ate-r-75-mil-para-startups-desenvolverem-solucoes-tecnologicas-no-oeste-do-parana/), checked on 14 Dec 2026.
-
-### Universities and tech parks: address, students and labs
-
-| Call | Who | Where | Amount | Deadline | Status |
-|---|---|---|---|---|---|
-| **Incubadora USP/IPEN, 5ª chamada do Programa DNA** | Cietec, com a FIESP | SP | Incubation, no cash | 20 Jan 2027 | Open |
-| **Parque Tecnológico Santana de Parnaíba** | Prefeitura, com gestão do Parque Tecnológico de São José dos Campos | SP | 20 free incubation places and 10 paid residency places; no cash | 16 Dec 2026 | Closes this week |
-| **Pequenos negócios e startups em unidade EMBRAPII** | EMBRAPII e Sebrae | National | EMBRAPII funds up to 50% of the project; Sebrae covers up to 70% of the company's share | No date | Rolling |
-| **Parques e incubadoras credenciados no Separtec** | Secretaria da Ciência, Tecnologia e Ensino Superior do Paraná | PR | R$ 25 million from the Arandu programme for 489 environments in 64 municipalities | No date | Awaiting the call |
-
+- **Tecnova São Paulo.** National round launched in June 2026 for companies with revenue up to R$ 16 million. The São Paulo call has no date yet. Source: [Dino, no Terra (conteúdo comercial)](https://www.terra.com.br/noticias/governo-libera-r-33-bilhoes-a-fundo-perdido-para-empresas,a5977e47165d47991061bbaac910c4bcqt8kbz6d.html), checked on 14 Dec 2026.
 - **Incubadora USP/IPEN, 5ª chamada do Programa DNA.** No cap on places, for science and technology based projects and young companies. There is also a rolling call, for resident and non-resident companies. It gives an address on the university campus and access to students. Source: [Nidde Digital](https://niddedigital.com/incubadora-usp-ipen-abre-chamada-para-apoiar-novas-deep-techs-inscricoes-ate-20-de-janeiro/), checked on 14 Dec 2026.
 - **Parque Tecnológico Santana de Parnaíba.** Incubation does not require a registered company and lasts six months. Result on 25 Feb 2027, start on 8 Mar 2027. Source: [Visão Oeste](https://visaooeste.com.br/parque-tecnologico-santana-de-parnaiba-abre-edital-com-ate-30-vagas-para-startups/), checked on 14 Dec 2026.
-- **Pequenos negócios e startups em unidade EMBRAPII.** The project is carried out by an accredited unit, usually a university lab, with researchers and students. The money stays with the unit; the company receives no transfer. Open to companies with an IT activity code. Percentages come from 2023 reports: confirm with the unit. Source: [Agência Sebrae](https://agenciasebrae.com.br/inovacao-e-tecnologia/sebrae-e-embrapii-garantem-r-116-milhoes-para-pequenas-empresas-e-startups-desenvolverem-projetos-de-inovacao), checked on 14 Dec 2026.
-- **Parques e incubadoras credenciados no Separtec.** The money goes to the parks and incubators, not to the company. It is the cue to approach the park in the pilot region and ask about the 2027 incubation or residency call and about student grants. Source: [Brasil Inovador](https://brasilinovador.com.br/parana-celebra-uma-decada-de-separtec-e-anuncia-aporte-de-r-25-mi-para-ambientes-de-inovacao/), checked on 14 Dec 2026.
-
-### Acceleration: method, network and visibility
-
-| Call | Who | Where | Amount | Deadline | Status |
-|---|---|---|---|---|---|
-| **Hub GovTech Paraná, 2º edital de aceleração** | Governo do Paraná, operado pelo Parque Tecnológico de São José dos Campos | PR | No information on cash | 26 Feb 2027 | Open |
-| **Vai Tec** | Ade Sampa, Prefeitura de São Paulo | SP | In the 11th edition, in 2026: R$ 52,000 and six months of acceleration for 25 businesses | No date | Awaiting the call |
-| **BNDES Garagem, Negócios de Impacto** | BNDES, com execução do Quintessa | National | Acceleration | No date | Awaiting the call |
-
-- **Hub GovTech Paraná, 2º edital de aceleração.** Open to startups from all over Brazil with solutions for public administration. The first cycle lasted four months, with in-person and online classes. The possible fit is accountability for partnerships between city governments and organisations. Source: [Consecti](https://consecti.org.br/hub-govtech-parana-gradua-57-startups-no-primeiro-ciclo-do-seu-programa-de-aceleracao/), checked on 14 Dec 2026.
 - **Vai Tec.** The last two editions opened applications in January. The programme asks for a pair of founders and targets low-income young people in the city: check whether the profile fits before counting on it. Source: [Prefeitura de São Paulo](https://prefeitura.sp.gov.br/w/prefeitura-abre-inscri%C3%A7%C3%B5es-para-programa-de-acelera%C3%A7%C3%A3o-que-destina-r-52-mil-e-suporte-t%C3%A9cnico-a-neg%C3%B3cios-de-tecnologia), checked on 14 Dec 2026.
-- **BNDES Garagem, Negócios de Impacto.** Cycle 3 of 2026 has already taken applications. Watch for the next cycle to open. Source: [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos), checked on 14 Dec 2026.
-
-### Cloud credits: they pay for infrastructure, not for the team
-
-| Call | Who | Where | Amount | Deadline | Status |
-|---|---|---|---|---|---|
-| **AWS Activate, Google for Startups e Microsoft for Startups** | Fornecedores de nuvem | National | Usage credits | No date | Rolling |
-
-- **AWS Activate, Google for Startups e Microsoft for Startups.** For the database and hosting in the real-data phase. Eligibility to be checked per programme; the cloud choice must not lock the product into one vendor. Source: [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos), checked on 14 Dec 2026.
 
 ### Three ways to have students on the project
 
@@ -274,11 +301,34 @@ Checked against the sources on 14 Dec 2026. Deadlines and rules change: the call
 2. **A project carried out by a university lab.** Under the EMBRAPII model with Sebrae, the accredited unit runs the research with its own team and students, and the company pays a small share. Source: [Agência Sebrae](https://agenciasebrae.com.br/inovacao-e-tecnologia/sebrae-e-embrapii-garantem-r-116-milhoes-para-pequenas-empresas-e-startups-desenvolverem-projetos-de-inovacao).
 3. **University outreach.** Undergraduate courses must devote at least 10% of their hours to outreach (CNE/CES Resolution 7/2018). A project in which students help social organisations get their house in order with the platform serves the university, the organisation and the pilot. It brings no money; it brings people and real use. The conversation is with the university's outreach office.
 
-Suggested order: the incubator or park first, which gives the physical address PIPE requires and the way in to students; then the grant call. The incubation fee can be paid from the infrastructure portion of the PIPE grant itself.
+Suggested order: the incubator or park first, which gives an address, a network and the way in to students; then the grant call. In Paraná, the starting point is the Pato Branco incubator. In São Paulo, a physical address is a PIPE requirement, and the incubation fee can be paid from the project's own infrastructure portion.
 
-**Where to look every week:** [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos) and [Capitaai](https://capitaai.com.br/editais-abertos/para-startup).
+**Where to look every week:** [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos) and [Capitaai, para startups](https://capitaai.com.br/editais-abertos/para-startup) and [Capitaai, para organizações sociais](https://capitaai.com.br/editais-abertos/para-ong) and [Capta, da ABCR](https://capta.org.br/fontes-de-financiamento/oportunidades/).
 
-## 7. Budget
+## 7. Events for networking
+
+Where to meet the people who decide: the innovation community of southwest Paraná, city governments, those who run social organisations and those who fund them. Dates checked on 14 Dec 2026; events with no announced date are shown by the month of the last edition.
+
+| When | Event | Where | Why go |
+|---|---|---|---|
+| 1–5 Feb 2027 | **Show Rural Coopavel** | Cascavel, PR | The fair of the western co-operatives, with 430,000 visitors in 2026. It is where the credit unions that run social funds are. ([source](https://inovasimples.com.br/materia/evento-show-rural-coopavel-2027)) |
+| Mar 2027, date not announced | **Startup Day do Sebrae** | Pato Branco e Realeza, PR | The startup meeting of the southwest. In 2026 it took place on 17 and 21 March and gathered more than 120 people from several towns in the region. ([source](https://jornaldebeltrao.com.br/geral/pato-branco-e-realeza-sediam-evento-de-empreendedorismo-e-inovacao/)) |
+| 17–19 Mar 2027 | **Smart City Expo Curitiba** | Curitiba, PR | City governments and government technology suppliers: the audience for the fit with partnership accountability. ([source](https://smartcityexpocuritiba.com/)) |
+| 13–16 Apr 2027 | **FIFE, Fórum Interamericano de Filantropia Estratégica** | Gramado, RS | The main third-sector management meeting, with about 2,000 organisation managers: the product's customer. ([source](https://fife.org.br/)) |
+| 8–10 Jun 2027 | **Congresso GIFE** | Salvador, BA | Institutes, foundations and companies that fund the sector: those who pay for transparency. ([source](https://gife.org.br/14-congresso-gife-2027-salvador-ba-inscricoes-abertas/)) |
+| 28–29 Jun 2027 | **Festival ABCR** | São Paulo, SP | Fundraisers from organisations across the country. Registration costs R$ 800 to R$ 880 in pre-sale. Another source gives 26 to 29 June: check. ([source](https://relacionamento.captadores.org.br/inscreva-se-no-festival-abcr-2027)) |
+| 16–22 Oct 2027 | **Semana de Inovação do Paraná** | Paraná, com eventos no interior | The state government's yearly week, by rule from 16 to 22 October. In 2026 it was moved to November because of the election. ([source](https://www.semanadeinovacao.pr.gov.br/)) |
+| Nov 2027, date not announced | **Inventum** | Pato Branco, PR | The city's science, technology and innovation fair. In 2026 it ran from 4 to 8 November, with free entry, an innovation award and the regional final of the Hub GovTech programme. It is where the whole southwest community is. ([source](https://inventum.org.br/)) |
+
+### Who to talk to first in the southwest
+
+- Pato Branco's Science, Technology and Innovation department: it runs the incubator, the tech park and Inventum.
+- UTFPR in Pato Branco: students, professors to apply to Fundação Araucária, and outreach.
+- Sebrae Paraná in the region: Startup Day and the regional innovation system.
+- Hub GovTech Paraná: it already works with six towns in the southwest.
+- The region's credit unions: social funds for partner organisations.
+
+## 8. Budget
 
 No figure in this section is a quote. The ceilings come from the grant calls. Cost lines are marked "to be quoted" on purpose: they get real quotes before any proposal.
 
@@ -304,7 +354,7 @@ No figure in this section is a quote. The ceilings come from the grant calls. Co
 | The founder's time | 3 | Founder | To be quoted | PIPE Small Business Research grant, which requires full-time commitment |
 | First role filled by a hire | 5 | Founder | To be quoted | Round |
 
-## 8. Next steps
+## 9. Next steps
 
 ### Waiting for the founder's decision
 
@@ -312,7 +362,8 @@ No figure in this section is a quote. The ceilings come from the grant calls. Co
 |---|---|---|
 | Publish this delivery to main | Founder | Pending |
 | Company: set one up, or use an existing one, to apply for grant calls | Founder | Pending |
-| Choose the incubator or park in São Paulo and the park in Paraná | Founder | Pending |
+| Choose where the project is based: the Pato Branco incubator, an incubator or park in São Paulo, or both | Founder | Pending |
+| Choose the social organisation in the southwest that signs the social project, if that is the route | Founder | Pending |
 | Choose the target call: PIPE Jornada Tecnológica, with a January deadline, or PIPE Fase 1, with none | Founder | Pending |
 | Approve the payments design and the fee route: separate billing or split payout at the provider | Founder | Pending |
 | Review the founder's note and the identity texts, which went live as drafts | Founder | Pending |
@@ -323,7 +374,9 @@ No figure in this section is a quote. The ceilings come from the grant calls. Co
 |---|---|---|
 | Decide whether to apply to the Santana de Parnaíba tech park | Founder | 16 Dec 2026 |
 | Write the technical challenge on one page: the question, the risk and how to tell whether it worked | Architect | 5 Jan 2027 |
+| Talk to the Pato Branco incubator about a non-resident place | Founder | 15 Jan 2027 |
 | Application to the USP/IPEN incubator | Founder | 20 Jan 2027 |
+| Check whether Itaipu has opened its 2027 call for social organisations | Data | 20 Jan 2027 |
 | Request the company's registration with FAPESP, which needs two working days' notice | Founder | 21 Jan 2027 |
 | PIPE Jornada Tecnológica pre-proposal | Founder | 26 Jan 2027 |
 | Update the dependency with a security alert | SRE | 15 Jan 2027 |
@@ -341,7 +394,7 @@ No figure in this section is a quote. The ceilings come from the grant calls. Co
 | First card-terminal donation reconciled | Data | 30 Sep 2027 |
 | Data room and round | Founder | 17 Dec 2027 |
 
-## 9. What can change this plan
+## 10. What can change this plan
 
 | If this happens | What changes |
 |---|---|
@@ -352,10 +405,11 @@ No figure in this section is a quote. The ceilings come from the grant calls. Co
 | The Central Bank changes the rules for payment intermediaries | The design with no money on the platform still holds; the split-payout route is reviewed |
 | A grant or students arrive before the pilot | The real-data phase starts before the foundation phase ends |
 
-## 10. Decisions that belong to the founder
+## 11. Decisions that belong to the founder
 
 - The company: when to set it up, what type and in which city.
 - Which grant call to go for, and the weekly hours it requires.
+- Who signs each proposal: the company, a partner social organisation or a university.
 - The incubator or park, in São Paulo and in Paraná.
 - Which organisations join the pilot.
 - The payment provider and the fee route.

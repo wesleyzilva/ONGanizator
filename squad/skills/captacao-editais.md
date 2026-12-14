@@ -5,7 +5,7 @@ description: Procedimento para acompanhar editais de fomento, conferir se a empr
 
 # Skill: captação e editais
 
-A lista de editais mora em `roadmap/roadmap.json` (chave `editais`) e aparece no `ROADMAP.md` e no painel. Não mantenha lista em outro lugar.
+A lista de editais mora em `roadmap/roadmap.json` (chave `editais`), e a de eventos para fazer rede, na chave `eventos`. As duas aparecem no `ROADMAP.md` e no painel. Não mantenha lista em outro lugar.
 
 ## Toda semana
 
@@ -18,6 +18,7 @@ A lista de editais mora em `roadmap/roadmap.json` (chave `editais`) e aparece no
 
 Conferir no texto do edital, não em notícia:
 
+- **Quem assina:** empresa, organização social, universidade ou pessoa física. O campo `proponente` de cada edital diz quais valem.
 - **Quem pode:** tipo de empresa, porte, faturamento, tempo de existência, sede.
 - **O que financia:** pesquisa com incerteza técnica, desenvolvimento, aceleração ou crédito.
 - **Contrapartida:** quanto a empresa põe do bolso.

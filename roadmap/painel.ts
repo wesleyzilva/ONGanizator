@@ -14,6 +14,7 @@ import {
   REPO,
   ROTULOS,
   conferenciaVencida,
+  eventosEmOrdem,
   fmtData,
   fmtDiaMes,
   indiceDaFase,
@@ -22,6 +23,7 @@ import {
   nomeDoMes,
   periodo,
   preencher,
+  quandoDoEvento,
 } from './base';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -148,7 +150,8 @@ ul.lista li,ol.lista li{margin:.25rem 0}
 .chip.andamento,.chip.fechando{background:var(--destaque-suave-2);color:var(--destaque-escura)}
 .chip.a_fazer,.chip.continuo,.chip.pendente{background:var(--cinza-1);color:var(--tinta-2)}
 .chip.founder{background:#fff;border-color:var(--destaque-forte);color:var(--destaque-escura)}
-.chip.aguardando,.chip.encerrado{background:#fff;border-color:var(--linha-forte);color:var(--tinta-2)}
+.chip.aguardando,.chip.encerrado,.chip.confirmar{background:#fff;border-color:var(--linha-forte);color:var(--tinta-2)}
+.chip.assina{background:var(--cinza-1);color:var(--tinta);font-weight:500}
 .chip.uf{background:#fff;border-color:var(--linha-forte);color:var(--tinta-2);font-weight:500}
 .chip.atual{background:var(--marca);color:#fff}
 
@@ -187,6 +190,7 @@ ul.lista li,ol.lista li{margin:.25rem 0}
 .edital{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:.3rem 1.5rem;padding:.9rem 0;border-top:1px solid var(--linha)}
 .edital h4{font-size:1.02rem}
 .edital .orgao{color:var(--tinta-2);font-size:.9rem;margin-top:.1rem}
+.edital .assinam{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem}
 .edital .valor{font-size:.95rem}
 .edital .quando{font-size:.95rem;display:flex;flex-direction:column;gap:.3rem;align-items:flex-start}
 .edital .quando time{font-weight:700;font-variant-numeric:tabular-nums}
@@ -270,11 +274,13 @@ const JS = `
     paineis.forEach(function(p){p.hidden=p.id!=='aba-'+id;});
     return true;
   }
+  // Dentro de uma prévia isolada (moldura sem endereço próprio) o navegador recusa mexer no endereço: a aba troca do mesmo jeito.
+  function guardarAba(id){try{history.replaceState(null,'','#'+id);}catch(e){}}
   html.classList.add('com-abas');
   botoes.forEach(function(b,i){
     b.addEventListener('click',function(){
       mostrar(b.getAttribute('data-aba'),false);
-      history.replaceState(null,'','#'+b.getAttribute('data-aba'));
+      guardarAba(b.getAttribute('data-aba'));
     });
     b.addEventListener('keydown',function(e){
       var passo=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
@@ -282,7 +288,7 @@ const JS = `
       e.preventDefault();
       var alvo=botoes[(i+passo+botoes.length)%botoes.length];
       mostrar(alvo.getAttribute('data-aba'),true);
-      history.replaceState(null,'','#'+alvo.getAttribute('data-aba'));
+      guardarAba(alvo.getAttribute('data-aba'));
     });
   });
   function daHash(){return mostrar(location.hash.replace('#',''),false);}
@@ -404,6 +410,8 @@ ${bloco.objetivos
   const abaEditais = `
 <h2>${bi(R.secao.editais)}</h2>
 <p>${bi(dados.editais.intro)}</p>
+<h3>${bi(R.veiculos)}</h3>
+${tabela('', [R.quemAssina, R.acessa, R.cuidado], dados.editais.veiculos.map((v: Dados) => `<tr><td><strong>${bi(v.quem)}</strong></td><td>${bi(v.acessa)}</td><td>${bi(v.cuidado)}</td></tr>`))}
 ${dados.editais.grupos
   .map(
     (grupo: Dados) => `<section class="grupo-editais"><h3>${bi(grupo.nome)}</h3>
@@ -415,7 +423,7 @@ ${grupo.itens
       ? item.prazos.map((p: Dados) => `<span><time datetime="${p.data}">${biFn((i) => fmtData(p.data, i))}</time>${p.etapa ? ` ${bi(p.etapa)}` : ''}</span>`).join('')
       : `<span>${bi(R.semData)}</span>`;
     return `<article class="edital">
-  <div><h4>${esc(item.nome)}</h4><p class="orgao">${esc(item.orgao)} <span class="chip uf">${uf}</span></p></div>
+  <div><h4>${esc(item.nome)}</h4><p class="orgao">${esc(item.orgao)} <span class="chip uf">${uf}</span></p><p class="assinam">${item.proponente.map((p: keyof typeof R.proponente) => chip('assina', R.proponente[p])).join('')}</p></div>
   <p class="valor">${bi(item.valor)}</p>
   <div class="quando">${prazos}${chip(item.situacao, R.situacaoEdital[item.situacao as keyof typeof R.situacaoEdital])}</div>
   <p class="obs">${bi(item.nota)} <span class="fonte">${bi(R.fonte)}: <a href="${esc(item.fonte.url)}">${esc(item.fonte.rotulo)}</a>,</span> ${bi(R.conferido)} ${biFn((i) => fmtData(item.conferido_em, i))}.${vencida}</p>
@@ -430,6 +438,20 @@ ${grupo.itens
     .join('')}</ol>
 <p class="aviso">${bi(dados.editais.alunos.ordem)}</p>
 <p class="nota">${bi(R.ondeProcurar)}: ${dados.editais.agregadores.map((a: Dados) => `<a href="${esc(a.url)}">${esc(a.nome)}</a>`).join(', ')}.</p>`;
+
+  // Aba: eventos
+  const abaEventos = `
+<h2>${bi(R.secao.eventos)}</h2>
+<p>${bi(dados.eventos.intro)}</p>
+${tabela(
+  '',
+  [R.quandoEvento, R.evento, R.onde, R.porQue],
+  eventosEmOrdem(dados).map(
+    (e: Dados) => `<tr><td class="data">${biFn((i) => quandoDoEvento(e, i))}</td><td><strong>${esc(e.nome)}</strong></td><td>${esc(e.local)}</td><td>${bi(e.por_que)} <a href="${esc(e.fonte.url)}">${bi(R.fonte)}</a></td></tr>`,
+  ),
+)}
+<h3>${bi(dados.eventos.rede.titulo)}</h3>
+<ul class="lista">${dados.eventos.rede.itens.map((item: Bi) => `<li>${bi(item)}</li>`).join('')}</ul>`;
 
   // Aba: pagamentos
   const abaPagamentos = `
@@ -496,6 +518,7 @@ ${tabela('', [R.se, R.muda], dados.pode_mudar.map((m: Dados) => `<tr><td>${bi(m.
     { id: 'okrs', html: abaOkrs },
     { id: 'squad', html: abaSquad },
     { id: 'editais', html: abaEditais },
+    { id: 'eventos', html: abaEventos },
     { id: 'pagamentos', html: abaPagamentos },
     { id: 'orcamento', html: abaOrcamento },
     { id: 'passos', html: abaPassos },

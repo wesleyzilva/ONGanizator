@@ -8,11 +8,13 @@ import {
   FONTE,
   ROTULOS,
   conferenciaVencida,
+  eventosEmOrdem,
   fmtData,
   indiceDaFase,
   nomeDoDono,
   periodo,
   preencher,
+  quandoDoEvento,
 } from './base';
 
 const ARQUIVO: Record<Idioma, string> = { pt: 'ROADMAP.md', en: 'ROADMAP.en.md' };
@@ -126,15 +128,23 @@ export function gerarMarkdown(dados: Dados, ctx: Contexto, idioma: Idioma): stri
   // 6. Editais
   secao(R.secao.editais);
   partes.push(t(dados.editais.intro));
+  partes.push(`### ${t(R.veiculos)}`);
+  partes.push(
+    tabela(
+      [t(R.quemAssina), t(R.acessa), t(R.cuidado)],
+      dados.editais.veiculos.map((v: Dados) => [`**${t(v.quem)}**`, t(v.acessa), t(v.cuidado)]),
+    ),
+  );
   for (const grupo of dados.editais.grupos) {
     partes.push(`### ${t(grupo.nome)}`);
     partes.push(
       tabela(
-        [t(R.edital), t(R.quem), t(R.onde), t(R.valor), t(R.prazo), t(R.situacao)],
+        [t(R.edital), t(R.quem), t(R.onde), t(R.quemAssina), t(R.valor), t(R.prazo), t(R.situacao)],
         grupo.itens.map((item: Dados) => [
           `**${item.nome}**`,
           item.orgao,
           item.uf in R.uf ? t(R.uf[item.uf as keyof typeof R.uf]) : item.uf,
+          item.proponente.map((p: keyof typeof R.proponente) => t(R.proponente[p])).join(', '),
           t(item.valor),
           item.prazos.length ? item.prazos.map((p: Dados) => `${data(p.data)}${p.etapa ? ` (${t(p.etapa)})` : ''}`).join(pt ? ' e ' : ' and ') : t(R.semData),
           t(R.situacaoEdital[item.situacao as keyof typeof R.situacaoEdital]),
@@ -162,7 +172,24 @@ export function gerarMarkdown(dados: Dados, ctx: Contexto, idioma: Idioma): stri
   partes.push(t(dados.editais.alunos.ordem));
   partes.push(`**${t(R.ondeProcurar)}:** ${dados.editais.agregadores.map((a: Dados) => `[${a.nome}](${a.url})`).join(pt ? ' e ' : ' and ')}.`);
 
-  // 7. Orçamento
+  // Eventos
+  secao(R.secao.eventos);
+  partes.push(t(dados.eventos.intro));
+  partes.push(
+    tabela(
+      [t(R.quandoEvento), t(R.evento), t(R.onde), t(R.porQue)],
+      eventosEmOrdem(dados).map((e: Dados) => [
+        quandoDoEvento(e, idioma),
+        `**${e.nome}**`,
+        e.local,
+        `${t(e.por_que)} ([${t(R.fonte).toLowerCase()}](${e.fonte.url}))`,
+      ]),
+    ),
+  );
+  partes.push(`### ${t(dados.eventos.rede.titulo)}`);
+  partes.push(dados.eventos.rede.itens.map((item: Bi) => `- ${t(item)}`).join('\n'));
+
+  // Orçamento
   secao(R.secao.orcamento);
   partes.push(t(dados.orcamento.nota));
   partes.push(

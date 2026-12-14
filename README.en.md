@@ -109,12 +109,13 @@ NEXT_PUBLIC_IDENTIDADE=grace npm run dev:web
 npm test
 ```
 
-The tests cover four things:
+The tests cover five things:
 
 - **The business rules** in `packages/shared/src/regras/`: investor-project matching, maturity and seals, tax-benefit estimate.
 - **Identity and design:** every theme has every token, the colors used on screen have reading contrast, the fonts are installed, and the product name is written only in `brand.ts`.
 - **The structure of the screens:** the menu and the access of each profile, the rule that every page belongs to a module, and the count of what is still written by hand.
 - **The documents in two languages:** README and roadmap keep the same sections in Portuguese and in English.
+- **The squad and the roadmap:** every role card exists and is complete, the generated roadmap is up to date with its source, every text has both languages, and every grant call and event has a source and a checked-on date.
 
 ---
 
@@ -134,7 +135,7 @@ If `npm test` fails, publishing stops before the build and the site stays as it 
 |---|---|
 | Live | Static site on GitHub Pages, on sample data |
 | Size | 37 pages, 21 features in the menu, 6 profiles |
-| Tests | 157, run before every publication |
+| Tests | 179, run before every publication |
 | Not there yet | Database, real login and a backend in production |
 | Awaiting professional review | The tax-incentive estimate. Rates and calculation bases must be reviewed by an accountant or a lawyer, with the legal source |
 | Open | Trademark search (INPI, Brazil) and domain search for the name SinergIA |
