@@ -1,4 +1,9 @@
-// Tipos compartilhados entre web e api
+// Tipos e regras de negócio compartilhados entre web e api
+
+// Regras de negócio (funções puras, com teste ao lado de cada arquivo)
+export * from "./regras/match";
+export * from "./regras/maturidade";
+export * from "./regras/fiscal";
 
 export type ODS =
   | 1

@@ -1,4 +1,5 @@
 import { INVESTORS, PROJECTS, ORGS } from '@/lib/mockData';
+import { contarOdsEmComum } from '@onganizator/shared';
 import Link from 'next/link';
 
 export function generateStaticParams() {
@@ -25,10 +26,6 @@ function fmt(n: number) {
   return n >= 1_000_000 ? `R$ ${(n / 1_000_000).toFixed(1)}M` : `R$ ${(n / 1_000).toFixed(0)}K`;
 }
 
-function odsMatch(inv: number[], proj: number[]) {
-  return proj.filter((o) => inv.includes(o)).length;
-}
-
 export default async function InvestidorDetalhePage({
   params,
 }: {
@@ -49,7 +46,7 @@ export default async function InvestidorDetalhePage({
   // Projetos com match de ODS
   const projComMatch = PROJECTS
     .filter((p) => p.status !== 'rascunho')
-    .map((p) => ({ projeto: p, match: odsMatch(inv.ods, p.ods) }))
+    .map((p) => ({ projeto: p, match: contarOdsEmComum(inv.ods, p.ods) }))
     .filter((x) => x.match > 0)
     .sort((a, b) => b.match - a.match);
 

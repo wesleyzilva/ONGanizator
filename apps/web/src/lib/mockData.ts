@@ -1,6 +1,8 @@
 // Dados mock embutidos — usados no build estático (GitHub Pages)
 // Espelha os dados do apps/api/src/mock/seed.ts e monitoramento.ts
 
+import { estimarBeneficioFiscal } from "@onganizator/shared";
+
 export const ORGS = [
   {
     id: "org-001",
@@ -2602,7 +2604,9 @@ export const MARCOS_LEGAIS = [
   },
 ];
 
-// Cálculo de benefício fiscal estimado
+// Cálculo de benefício fiscal estimado.
+// A conta fica em packages/shared/src/regras/fiscal.ts (estimarBeneficioFiscal);
+// aqui só se localiza o mecanismo na tabela MARCOS_LEGAIS.
 export function calcularBeneficioFiscal(
   marcoId: string,
   lucroAnual: number,
@@ -2610,34 +2614,10 @@ export function calcularBeneficioFiscal(
   valorDoacao: number,
 ) {
   const marco = MARCOS_LEGAIS.find((m) => m.id === marcoId);
-  if (!marco)
-    return { economiaEstimada: 0, valorEfetivo: 0, percentualDesconto: 0 };
-
-  const IR_ALIQUOTA = 0.15; // 15% CSLL + IR básico
-  const IR_ADICIONAL = lucroAnual > 240000 ? (lucroAnual - 240000) * 0.1 : 0;
-  const IR_TOTAL = lucroAnual * IR_ALIQUOTA + IR_ADICIONAL;
-
-  let economiaEstimada = 0;
-  let limiteDeducao = 0;
-
-  if (marco.deducaoTipo === "IR_devido") {
-    limiteDeducao = IR_TOTAL * (marco.deducaoLimite / 100);
-    economiaEstimada = Math.min(valorDoacao, limiteDeducao);
-  } else if (marco.deducaoTipo === "despesa_operacional") {
-    limiteDeducao = receitaOperacional * (marco.deducaoLimite / 100);
-    const doacaoValida = Math.min(valorDoacao, limiteDeducao);
-    economiaEstimada = doacaoValida * IR_ALIQUOTA; // economia pelo abatimento
-  }
-
-  const valorEfetivo = valorDoacao - economiaEstimada;
-  const percentualDesconto =
-    valorDoacao > 0 ? Math.round((economiaEstimada / valorDoacao) * 100) : 0;
-
-  return {
-    economiaEstimada,
-    valorEfetivo,
-    percentualDesconto,
-    limiteDeducao,
-    IR_TOTAL,
-  };
+  return estimarBeneficioFiscal(
+    marco,
+    lucroAnual,
+    receitaOperacional,
+    valorDoacao,
+  );
 }

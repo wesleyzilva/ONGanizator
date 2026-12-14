@@ -1,9 +1,18 @@
 'use client';
 import { useState } from 'react';
 import { DIAGNOSTICO_DIMENSOES, TRILHAS } from '@/lib/mockData';
+import { nivelPorScore, pontuarDiagnostico, pontuarDimensaoDiagnostico, type MaturityLevel } from '@onganizator/shared';
 import Link from 'next/link';
 
 type Respostas = Record<string, boolean | null>;
+
+// Texto e cor de cada nível. O corte de score de cada nível fica em packages/shared (nivelPorScore).
+const NIVEL_INFO: Record<MaturityLevel, { label: string; cor: string; mensagem: string }> = {
+  referencia: { label: 'Referência', cor: 'text-green-700 bg-green-100', mensagem: 'Parabéns! Sua organização é referência em governança.' },
+  consolidado: { label: 'Consolidado', cor: 'text-blue-700 bg-blue-100', mensagem: 'Ótimo progresso! Pequenos ajustes vão te levar ao nível Referência.' },
+  em_desenvolvimento: { label: 'Em Desenvolvimento', cor: 'text-yellow-700 bg-yellow-100', mensagem: 'Você está no caminho certo. Foque nas dimensões mais fracas.' },
+  iniciante: { label: 'Iniciante', cor: 'text-red-700 bg-red-100', mensagem: 'Há bastante espaço para evolução. Comece pela governança e compliance.' },
+};
 
 function ScoreBar({ score, max, label }: { score: number; max: number; label: string }) {
   const p = Math.round((score / max) * 100);
@@ -31,15 +40,13 @@ export default function DiagnosticoPage() {
   const totalPerguntas = DIAGNOSTICO_DIMENSOES.reduce((s, d) => s + d.perguntas.length, 0);
   const respondidas = Object.keys(respostas).length;
 
-  // calcular scores
-  const scores = DIAGNOSTICO_DIMENSOES.map((d) => {
-    const pts = d.perguntas.reduce((s, p) => s + (respostas[p.id] ? p.peso : 0), 0);
-    const max = d.perguntas.reduce((s, p) => s + p.peso, 0);
-    return { id: d.id, titulo: d.titulo, icone: d.icone, pts, max, pct: Math.round((pts / max) * 100) };
-  });
-  const scoreTotal = Math.round(scores.reduce((s, d) => s + d.pct, 0) / scores.length);
-  const nivel = scoreTotal >= 80 ? 'Referência' : scoreTotal >= 65 ? 'Consolidado' : scoreTotal >= 45 ? 'Em Desenvolvimento' : 'Iniciante';
-  const nivelColor = scoreTotal >= 80 ? 'text-green-700 bg-green-100' : scoreTotal >= 65 ? 'text-blue-700 bg-blue-100' : scoreTotal >= 45 ? 'text-yellow-700 bg-yellow-100' : 'text-red-700 bg-red-100';
+  // calcular scores (regra em packages/shared/src/regras/maturidade.ts)
+  const diagnostico = pontuarDiagnostico(DIAGNOSTICO_DIMENSOES, respostas);
+  const scores = diagnostico.porDimensao.map(({ dimensao: d, pts, max, pct }) => ({ id: d.id, titulo: d.titulo, icone: d.icone, pts, max, pct }));
+  const scoreTotal = diagnostico.scoreTotal;
+  const nivelInfo = NIVEL_INFO[nivelPorScore(scoreTotal)];
+  const nivel = nivelInfo.label;
+  const nivelColor = nivelInfo.cor;
 
   const dimFraca = [...scores].sort((a, b) => a.pct - b.pct)[0];
   const trilhaSugerida = TRILHAS.find((t) => t.dimensao === dimFraca?.id);
@@ -178,10 +185,7 @@ export default function DiagnosticoPage() {
         </div>
         <h2 className="text-xl font-bold text-gray-900 mt-4">Nível: {nivel}</h2>
         <p className="text-sm text-gray-500 mt-1">
-          {scoreTotal >= 80 ? 'Parabéns! Sua organização é referência em governança.' :
-           scoreTotal >= 65 ? 'Ótimo progresso! Pequenos ajustes vão te levar ao nível Referência.' :
-           scoreTotal >= 45 ? 'Você está no caminho certo. Foque nas dimensões mais fracas.' :
-           'Há bastante espaço para evolução. Comece pela governança e compliance.'}
+          {nivelInfo.mensagem}
         </p>
       </div>
 
@@ -198,8 +202,7 @@ export default function DiagnosticoPage() {
         <h2 className="text-base font-semibold text-gray-900">🎯 Plano de Ação Prioritário</h2>
         <div className="space-y-2">
           {DIAGNOSTICO_DIMENSOES.map((d) => {
-            const pts = d.perguntas.reduce((s, p) => s + (respostas[p.id] ? p.peso : 0), 0);
-            const max = d.perguntas.reduce((s, p) => s + p.peso, 0);
+            const { pts, max } = pontuarDimensaoDiagnostico(d, respostas);
             const nao = d.perguntas.filter((p) => respostas[p.id] === false);
             if (nao.length === 0) return null;
             return (

@@ -1,53 +1,12 @@
 import { INVESTORS, ORGS, PROJECTS } from '@/lib/mockData';
+import { calcularScoreMatch, FAIXAS_MATCH } from '@onganizator/shared';
 import Link from 'next/link';
 
 export function generateStaticParams() {
   return INVESTORS.map((i) => ({ id: i.id }));
 }
 
-// ── Motor de compatibilidade ──────────────────────────────────────────────────
-function calcScore(inv: any, projeto: any): { total: number; breakdown: Record<string, { score: number; max: number; label: string }> } {
-  const org = ORGS.find((o) => o.id === projeto.organizacaoId);
-
-  // ODS overlap (40 pts)
-  const odsMatch = projeto.ods.filter((o: number) => inv.ods.includes(o)).length;
-  const odsMax = Math.max(projeto.ods.length, inv.ods.length);
-  const odsScore = Math.round((odsMatch / odsMax) * 40);
-
-  // Geografia (20 pts)
-  const geoScore = inv.regioes.includes(projeto.estado) ? 20 : inv.regioes.length === 0 ? 10 : 0;
-
-  // Ticket (20 pts)
-  let ticketScore = 0;
-  const gap = projeto.valorMeta - inv.ticketMin;
-  const range = inv.ticketMax - inv.ticketMin;
-  if (projeto.valorMeta >= inv.ticketMin && projeto.valorMeta <= inv.ticketMax) {
-    // ideal quando meta está no centro do range do investidor
-    const pctRange = range > 0 ? 1 - Math.abs((gap - range / 2) / (range / 2)) : 1;
-    ticketScore = Math.round(pctRange * 20);
-  } else if (projeto.valorMeta > inv.ticketMax) {
-    // acima do ticket — pode co-investir
-    ticketScore = 5;
-  }
-
-  // Maturidade da ONG (10 pts)
-  const orgScore = org ? Math.round((org.score / 100) * 10) : 0;
-
-  // Tração do projeto (10 pts)
-  const tracScore = Math.round((projeto.valorCaptado / projeto.valorMeta) * 10);
-
-  const total = odsScore + geoScore + ticketScore + orgScore + tracScore;
-  return {
-    total,
-    breakdown: {
-      ods: { score: odsScore, max: 40, label: `${odsMatch}/${odsMax} ODS em comum` },
-      geografia: { score: geoScore, max: 20, label: inv.regioes.includes(projeto.estado) ? `${projeto.estado} dentro das regiões alvo` : 'Fora das regiões alvo' },
-      ticket: { score: ticketScore, max: 20, label: `Ticket do projeto dentro do range` },
-      maturidade: { score: orgScore, max: 10, label: `Score ONG: ${org?.score ?? 0}/100` },
-      tracao: { score: tracScore, max: 10, label: `${Math.round((projeto.valorCaptado / projeto.valorMeta) * 100)}% captado` },
-    },
-  };
-}
+// O motor de compatibilidade (calcularScoreMatch) fica em packages/shared/src/regras/match.ts.
 
 function MatchBar({ score, max }: { score: number; max: number }) {
   const p = Math.round((score / max) * 100);
@@ -86,12 +45,15 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
   // calcular score para todos os projetos ativos
   const projetosComScore = PROJECTS
     .filter((p) => p.status === 'ativo' || p.status === 'em_avaliacao')
-    .map((p) => ({ projeto: p, org: ORGS.find((o) => o.id === p.organizacaoId), ...calcScore(inv, p) }))
+    .map((p) => {
+      const org = ORGS.find((o) => o.id === p.organizacaoId);
+      return { projeto: p, org, ...calcularScoreMatch(inv, p, org?.score) };
+    })
     .sort((a, b) => b.total - a.total);
 
-  const excelentes = projetosComScore.filter((m) => m.total >= 70);
-  const bons = projetosComScore.filter((m) => m.total >= 45 && m.total < 70);
-  const fracos = projetosComScore.filter((m) => m.total < 45);
+  const excelentes = projetosComScore.filter((m) => m.total >= FAIXAS_MATCH.excelente);
+  const bons = projetosComScore.filter((m) => m.total >= FAIXAS_MATCH.bom && m.total < FAIXAS_MATCH.excelente);
+  const fracos = projetosComScore.filter((m) => m.total < FAIXAS_MATCH.bom);
 
   // match reverso: quais outros investidores têm interesse semelhante?
   const investidoresSimilares = INVESTORS

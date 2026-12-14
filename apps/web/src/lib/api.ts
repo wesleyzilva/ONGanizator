@@ -1,3 +1,4 @@
+import { filtrarProjetosElegiveis } from "@onganizator/shared";
 import {
   ORGS,
   PROJECTS,
@@ -39,14 +40,7 @@ export const api = {
   investidores: () => asPromise({ total: INVESTORS.length, data: INVESTORS }),
   matchInvestidor: (id: string) => {
     const inv = INVESTORS.find((i) => i.id === id)!;
-    const matches = PROJECTS.filter(
-      (p) =>
-        p.status === "ativo" &&
-        p.valorMeta >= inv.ticketMin &&
-        p.valorMeta <= inv.ticketMax &&
-        (inv.regioes.includes(p.estado) || inv.regioes.length === 0) &&
-        p.ods.some((o) => inv.ods.includes(o as any)),
-    );
+    const matches = filtrarProjetosElegiveis(inv, PROJECTS);
     return asPromise({
       investidorId: id,
       totalMatches: matches.length,

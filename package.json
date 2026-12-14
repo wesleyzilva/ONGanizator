@@ -11,9 +11,11 @@
     "dev:web": "npm run dev --workspace=apps/web",
     "dev:api": "npm run dev --workspace=apps/api",
     "build": "npm run build --workspace=apps/api && npm run build --workspace=apps/web",
+    "test": "tsx --test \"packages/shared/src/**/*.test.ts\"",
     "lint": "npm run lint --workspace=apps/web && npm run lint --workspace=apps/api"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "concurrently": "^9.1.2",
+    "tsx": "^4.23.16"
   }
 }

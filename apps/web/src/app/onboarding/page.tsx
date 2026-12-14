@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { DIAGNOSTICO_DIMENSOES } from '@/lib/mockData';
+import { pontuarDimensaoOnboarding, pontuarOnboarding, seloParaScore } from '@onganizator/shared';
 
 type Resposta = 'sim' | 'nao' | 'parcial' | null;
 
@@ -47,8 +48,8 @@ const SELO_INFO = {
   },
 } as const;
 
-// Peso por resposta
-const PESO: Record<NonNullable<Resposta>, number> = { sim: 1, parcial: 0.5, nao: 0 };
+// Peso por resposta, cálculo do índice e corte de cada selo ficam em
+// packages/shared/src/regras/maturidade.ts (pontuarOnboarding, seloParaScore).
 
 // Ações prioritárias por dimensão (chaveado pelo id da dimensão: gov, fin, comp, exec, imp)
 const ACOES_POR_DIMENSAO: Record<string, string[]> = {
@@ -83,28 +84,6 @@ const ACOES_POR_DIMENSAO: Record<string, string[]> = {
     'Elaborar plano de sustentabilidade financeira',
   ],
 };
-
-function calcularScore(respostas: Respostas) {
-  let totalPeso = 0;
-  let pontos = 0;
-  for (const dim of DIAGNOSTICO_DIMENSOES) {
-    for (const p of dim.perguntas) {
-      totalPeso += p.peso;
-      const r = respostas[p.id];
-      if (r && r !== 'nao') {
-        pontos += p.peso * PESO[r];
-      }
-    }
-  }
-  return totalPeso > 0 ? Math.round((pontos / totalPeso) * 100) : 0;
-}
-
-function seloParaScore(score: number): 'bronze' | 'prata' | 'ouro' | null {
-  if (score >= 85) return 'ouro';
-  if (score >= 65) return 'prata';
-  if (score >= 40) return 'bronze';
-  return null;
-}
 
 function ProgressBar({ current, total }: { current: number; total: number }) {
   const pct = Math.round((current / total) * 100);
@@ -308,33 +287,24 @@ export default function OnboardingPage() {
 
   // ── RESULTADO ──────────────────────────────────────────────────────────────
   if (etapa === 'resultado') {
-    const score = calcularScore(respostas);
+    const score = pontuarOnboarding(DIAGNOSTICO_DIMENSOES, respostas);
     const seloKey = seloParaScore(score);
     const selo = seloKey ? SELO_INFO[seloKey] : null;
 
     // score por dimensão
-    const scoresPorDim = DIAGNOSTICO_DIMENSOES.map((dim) => {
-      let totalPeso = 0;
-      let pontos = 0;
-      for (const p of dim.perguntas) {
-        totalPeso += p.peso;
-        const r = respostas[p.id];
-        if (r && r !== 'nao') pontos += p.peso * PESO[r];
-      }
-      return {
-        ...dim,
-        score: totalPeso > 0 ? Math.round((pontos / totalPeso) * 100) : 0,
-      };
-    });
+    const scoresPorDim = DIAGNOSTICO_DIMENSOES.map((dim) => ({
+      ...dim,
+      score: pontuarDimensaoOnboarding(dim, respostas),
+    }));
 
-    const scoreCor = score >= 85 ? 'text-yellow-600' : score >= 65 ? 'text-gray-500' : score >= 40 ? 'text-amber-600' : 'text-red-500';
+    const scoreCor = seloKey === 'ouro' ? 'text-yellow-600' : seloKey === 'prata' ? 'text-gray-500' : seloKey === 'bronze' ? 'text-amber-600' : 'text-red-500';
 
     return (
       <div className="p-6 max-w-2xl mx-auto space-y-8">
         {/* resultado principal */}
         <div className="text-center space-y-4">
           <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-brand-100 to-brand-200 text-5xl shadow-md">
-            {score >= 85 ? '🥇' : score >= 65 ? '🥈' : score >= 40 ? '🥉' : '📋'}
+            {seloKey === 'ouro' ? '🥇' : seloKey === 'prata' ? '🥈' : seloKey === 'bronze' ? '🥉' : '📋'}
           </div>
           <div>
             <p className="text-4xl font-black text-gray-900">
