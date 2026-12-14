@@ -4139,3 +4139,52 @@ Reportagens
 | P-12 | Revisão da tabela de mecanismos e da calculadora por contador ou advogado, com fonte legal, data e revisor. Exemplo: a doação direta usa 2% da receita operacional líquida; a Lei 9.249/95 (art. 13, § 2º, III) fala em 2% do lucro operacional | Jurídico/contábil | Aberta |
 | P-13 | Bordas do score de match: tração sem teto, textos de ticket e de geografia, "Excelente" a partir de 80 no anel e de 70 no grupo | Produto | Aberta |
 | P-14 | Cópias de regra na API local (`investidores.controller.ts` e `organizacoes.controller.ts`) | Técnico | Unificar quando a API for para produção |
+
+---
+
+## 2026-12-14 — Identidade e design em um lugar só, duas direções para avaliar (branch `claude/identidade-e-tokens`, ainda não publicada)
+
+### Riscos resolvidos
+
+| # | Risco | Resolução |
+|---|---|---|
+| R-15 | Trocar o nome do produto exigia editar 10 arquivos à mão (16 ocorrências), com o nome em dois gêneros | `apps/web/src/lib/brand.ts` guarda as identidades; as telas importam `MARCA`; um teste impede o nome escrito à mão |
+| R-16 | Cor, fonte e raio estavam fixos nas classes das páginas; mudar o visual era editar dezenas de páginas | Tokens em `apps/web/design/temas.json`, aplicados por variáveis CSS; o tema é o atributo `data-tema` |
+| R-17 | Tema novo podia sair ilegível ou incompleto sem ninguém notar | Testes de estrutura, de contraste (4,5 para 1) e de fontes; tema incompleto derruba também o build |
+| R-18 | Status "aprovado_para_prospeccao" aparecia cru no painel e na lista de projetos | Rótulo e cor adicionados ao `StatusBadge`, os mesmos da página do projeto |
+
+### Decisões arquiteturais
+
+| # | Decisão | Justificativa |
+|---|---|---|
+| D-15 | Identidade é escolhida no build (`IDENTIDADE_PADRAO`, ou `NEXT_PUBLIC_IDENTIDADE` para prévia) | O nome vira constante; nenhuma tela precisa de estado para saber como o produto se chama |
+| D-16 | Tema por variáveis CSS, e não por valores fixos no Tailwind | Nenhuma página muda quando o tema muda; é o mesmo mecanismo que um white-label de verdade vai usar |
+| D-17 | Tokens em JSON puro, com um conversor sem valores | Qualquer ferramenta lê; a regra fica no teste, não na cabeça de quem edita |
+| D-18 | Fontes pelo npm (`@fontsource-variable`), servidas pelo próprio site | Sem chamada a servidor de fontes de terceiros; o tema atual não baixa nenhuma |
+| D-19 | Ícone de interface é de traço (`lucide-react`, que já era dependência) | Emoji muda de desenho em cada aparelho; o menu e o painel já foram trocados |
+| D-20 | A identidade publicada continua "atual"; Sinergy e Grace só entram em prévia | Nome e direção são decisão do founder |
+
+### Validações executadas
+
+| Data | Item | Resultado |
+|---|---|---|
+| 2026-12-14 | `npm test` | 127 testes, 0 falhas (55 de regras de negócio, 72 de identidade e design) |
+| 2026-12-14 | Teste dos testes | 8 quebras propositais (nome escrito à mão, contraste baixo em duas cores, token removido, fonte não instalada, fonte sem uso, tema inexistente, cor em formato errado); todas derrubaram a suíte |
+| 2026-12-14 | Site antes × depois da troca para tokens, em navegador | 103 de 104 páginas idênticas pixel a pixel em 1280 px e em 390 px. A exceção é `/para-investidores`: "A/pela ONGanizator" passou a "O/pelo ONGanizator" |
+| 2026-12-14 | Conteúdo das páginas depois do redesenho da moldura | 99 de 102 páginas com menu sem mudança de conteúdo; mudaram o painel, `/projetos` e `/perfil`, como previsto |
+| 2026-12-14 | Build nas três identidades | `atual`, `sinergy` e `grace` sem erros; 106 arquivos HTML cada (os 105 de antes mais `/identidade`) |
+| 2026-12-14 | Identidade desconhecida | `NEXT_PUBLIC_IDENTIDADE=semente` para o build com a lista das identidades válidas |
+| 2026-12-14 | Clone limpo, como no deploy | Instalação sem alterar o repositório, testes e build sem erros |
+
+### Pendências abertas
+
+| # | Item | Tipo | Status |
+|---|---|---|---|
+| P-15 | Escolher o nome (com pesquisa no INPI e de domínio) e a direção visual | Produto | Aberta, decisão do founder |
+| P-16 | Revisar a nota do founder e os textos das identidades novas em `brand.ts` | Produto | Aberta |
+| P-17 | Cores de estado: 603 classes fixas em 14 famílias ainda não seguem o tema | Técnico | Aberta |
+| P-18 | Emoji como ícone: restam 436 em 31 arquivos | Técnico | Aberta |
+| P-19 | Componentes base (`Botao`, `Cartao`, `Etiqueta`, `Campo`) e um só mapa de status | Técnico | Aberta |
+| P-20 | Contraste do tema atual: 4 combinações abaixo de 4,5 para 1, listadas no teste como dívida conhecida | Técnico | Aberta; some se a direção escolhida for Sinergy ou Grace |
+| P-21 | Favicon e imagem de prévia do link não existem | Técnico | Aberta |
+| P-22 | Caminho do site (`/ONGanizator`) escrito em 3 lugares | Técnico | Tratar quando o nome for decidido |
