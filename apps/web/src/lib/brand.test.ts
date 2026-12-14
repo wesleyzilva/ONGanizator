@@ -9,7 +9,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 import temas from '../../design/temas.json';
-import { IDENTIDADES, IDENTIDADE_PADRAO, MARCA, montarMarca, resolverIdentidade, type Identidade } from './brand';
+import { CARTA_DO_FOUNDER, IDENTIDADES, IDENTIDADE_PADRAO, MARCA, montarMarca, resolverIdentidade, type Identidade } from './brand';
 
 const IDS = Object.keys(IDENTIDADES) as (keyof typeof IDENTIDADES)[];
 
@@ -21,7 +21,7 @@ describe('identidades', () => {
   for (const id of IDS) {
     it(`${id}: campos preenchidos e tema existente em design/temas.json`, () => {
       const i: Identidade = IDENTIDADES[id];
-      for (const campo of ['nome', 'sigla', 'tema', 'titulo', 'descricao', 'assinatura'] as const) {
+      for (const campo of ['nome', 'sigla', 'tema', 'titulo', 'descricao', 'assinatura', 'chamada', 'apresentacao'] as const) {
         assert.ok(i[campo].trim().length > 0, `${id}: "${campo}" vazio`);
         assert.equal(i[campo], i[campo].trim(), `${id}: "${campo}" com espaço sobrando`);
       }
@@ -30,8 +30,24 @@ describe('identidades', () => {
       assert.ok(Object.keys(temas).includes(i.tema), `${id}: o tema "${i.tema}" não existe em temas.json`);
       assert.ok(i.titulo.includes(i.nome), `${id}: o título da aba deve trazer o nome`);
       assert.ok(i.descricao.length <= 160, `${id}: descrição com mais de 160 caracteres é cortada pelos buscadores`);
+      assert.ok(i.chamada.length <= 50, `${id}: a chamada é a frase grande da entrada; com mais de 50 caracteres não cabe em três linhas`);
+      assert.ok(i.apresentacao.includes(i.nome), `${id}: a apresentação diz o nome do produto`);
     });
   }
+});
+
+describe('apresentação do founder', () => {
+  it('tem texto e assinatura', () => {
+    assert.ok(CARTA_DO_FOUNDER.paragrafos.length >= 1);
+    for (const p of CARTA_DO_FOUNDER.paragrafos) assert.ok(p.trim().length > 0);
+    assert.ok(CARTA_DO_FOUNDER.assinatura.trim().length > 0);
+    assert.ok(CARTA_DO_FOUNDER.papel.trim().length > 0);
+  });
+
+  it('não cita o nome do produto, para valer em qualquer identidade', () => {
+    const texto = CARTA_DO_FOUNDER.paragrafos.join(' ');
+    for (const id of IDS) assert.ok(!texto.includes(IDENTIDADES[id].nome), `a carta cita "${IDENTIDADES[id].nome}"`);
+  });
 });
 
 describe('escolha da identidade do build', () => {
@@ -58,7 +74,7 @@ describe('escolha da identidade do build', () => {
 });
 
 describe('nome com artigo e preposição', () => {
-  const base = { sigla: 'X', tema: 'atual', titulo: 't', descricao: 'd', assinatura: 'a' };
+  const base = { sigla: 'X', tema: 'atual', titulo: 't', descricao: 'd', assinatura: 'a', chamada: 'c', apresentacao: 'p' };
 
   it('nome masculino', () => {
     const m = montarMarca({ ...base, nome: 'ONGanizator', genero: 'm' });

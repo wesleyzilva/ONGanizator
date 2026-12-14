@@ -5,6 +5,11 @@ import { useRouter } from 'next/navigation';
 import { clearUser, getUser, getPerspective, setPerspective, UserProfile, Perspective, PERSPECTIVE_OPTIONS } from '@/lib/mockAuth';
 import { PERSPECTIVE_LABELS } from '@/lib/perspective';
 
+function PerfilIcone({ value }: { value: Perspective }) {
+  const Icone = PERSPECTIVE_LABELS[value].Icon;
+  return <Icone className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />;
+}
+
 const PERSPECTIVE_JOURNEYS: Record<Perspective, { title: string; steps: { phase: string; description: string }[] }> = {
   adm: {
     title: 'Visão Geral',
@@ -133,8 +138,10 @@ export default function ProfilePage() {
                           : 'border-gray-200 bg-gray-50 text-gray-700 hover:border-gray-300'
                       }`}
                     >
-                      <span className="text-base">{PERSPECTIVE_LABELS[value].icon}</span>
-                      <span className="ml-2 font-semibold">{PERSPECTIVE_LABELS[value].title}</span>
+                      <span className="flex items-center gap-2 font-semibold">
+                        <PerfilIcone value={value} />
+                        {PERSPECTIVE_LABELS[value].title}
+                      </span>
                     </button>
                   ))}
                 </div>

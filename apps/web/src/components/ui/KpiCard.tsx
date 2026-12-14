@@ -1,28 +1,22 @@
-import clsx from 'clsx';
+import type { LucideIcon } from 'lucide-react';
 
 interface Props {
   title: string;
   value: string | number;
   sub?: string;
-  color?: 'green' | 'blue' | 'amber' | 'violet';
-  icon?: string;
+  /** Ícone de traço (lucide-react), na cor da marca. */
+  Icon?: LucideIcon;
 }
 
-const colorMap = {
-  green: 'bg-green-50 text-green-700',
-  blue: 'bg-blue-50 text-blue-700',
-  amber: 'bg-amber-50 text-amber-700',
-  violet: 'bg-violet-50 text-violet-700',
-};
-
-export function KpiCard({ title, value, sub, color = 'green', icon }: Props) {
+/** Indicador do painel: o número é o destaque; o ícone só ajuda a achar o cartão. */
+export function KpiCard({ title, value, sub, Icon }: Props) {
   return (
     <div className="card flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <p className="text-sm text-gray-500 font-medium">{title}</p>
-        {icon && (
-          <span className={clsx('w-9 h-9 rounded-lg flex items-center justify-center text-lg', colorMap[color])}>
-            {icon}
+        {Icon && (
+          <span className="w-9 h-9 rounded-lg flex items-center justify-center bg-brand-50 text-brand-700">
+            <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
           </span>
         )}
       </div>

@@ -7,6 +7,7 @@ const STATUS_MAP: Record<string, { label: string; cls: string }> = {
   pausado:       { label: 'Pausado',       cls: 'bg-orange-100 text-orange-700' },
   encerrado:     { label: 'Encerrado',     cls: 'bg-red-100 text-red-600' },
   aprovado:      { label: 'Aprovado',      cls: 'bg-green-100 text-green-700' },
+  aprovado_para_prospeccao: { label: 'Aprovado p/ Prospecção', cls: 'bg-purple-100 text-purple-800' },
   pendente:      { label: 'Pendente',      cls: 'bg-yellow-100 text-yellow-700' },
   reprovado:     { label: 'Reprovado',     cls: 'bg-red-100 text-red-600' },
   referencia:    { label: 'Referência',    cls: 'bg-purple-100 text-purple-700' },

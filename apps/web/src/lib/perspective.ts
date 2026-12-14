@@ -1,10 +1,37 @@
 export type { Perspective } from './mockAuth';
 import type { Perspective } from './mockAuth';
+import {
+  Activity,
+  Briefcase,
+  Building2,
+  Calculator,
+  Clapperboard,
+  ClipboardCheck,
+  Gift,
+  GraduationCap,
+  HandCoins,
+  HeartHandshake,
+  KeyRound,
+  Landmark,
+  LayoutDashboard,
+  Leaf,
+  Megaphone,
+  Palette,
+  Scale,
+  Settings,
+  ShieldAlert,
+  Sprout,
+  Store,
+  Target,
+  User,
+  type LucideIcon,
+} from 'lucide-react';
 
 export interface NavItem {
   label: string;
   href: string;
-  icon: string;
+  /** Ícone de traço (lucide-react). Nada de emoji no menu: o desenho muda de aparelho para aparelho. */
+  Icon: LucideIcon;
 }
 
 export interface NavGroup {
@@ -12,64 +39,64 @@ export interface NavGroup {
   items: NavItem[];
 }
 
-export const PERSPECTIVE_LABELS: Record<Perspective, { title: string; subtitle: string; icon: string }> = {
-  adm:       { title: 'Administrador',       subtitle: 'Visão completa de governança e operação',                   icon: '⚙️' },
-  ong:       { title: 'ONG',                 subtitle: 'Projetos, selos, evidências e prestação de contas',         icon: '🌱' },
-  investidor:{ title: 'Investidor',          subtitle: 'Decisão de aporte com clareza, risco e contrapartida',      icon: '💼' },
-  advogado:  { title: 'Advogado',            subtitle: 'Prospecção de financiadores, compliance e contratos',       icon: '⚖️' },
-  contador:  { title: 'Contador',            subtitle: 'Validação financeira, comprovantes e prestação de contas',  icon: '📒' },
-  fundacao:  { title: 'Fundação / Instituto',subtitle: 'Grants, chamadas, avaliação de projetos e impacto social',  icon: '🏛️' },
+export const PERSPECTIVE_LABELS: Record<Perspective, { title: string; subtitle: string; Icon: LucideIcon }> = {
+  adm:       { title: 'Administrador',       subtitle: 'Visão completa de governança e operação',                   Icon: Settings },
+  ong:       { title: 'ONG',                 subtitle: 'Projetos, selos, evidências e prestação de contas',         Icon: HeartHandshake },
+  investidor:{ title: 'Investidor',          subtitle: 'Decisão de aporte com clareza, risco e contrapartida',      Icon: HandCoins },
+  advogado:  { title: 'Advogado',            subtitle: 'Prospecção de financiadores, compliance e contratos',       Icon: Scale },
+  contador:  { title: 'Contador',            subtitle: 'Validação financeira, comprovantes e prestação de contas',  Icon: Calculator },
+  fundacao:  { title: 'Fundação / Instituto',subtitle: 'Grants, chamadas, avaliação de projetos e impacto social',  Icon: Landmark },
 };
 
 const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Principal',
     items: [
-      { label: 'Dashboard',    href: '/',             icon: '⬛' },
-      { label: 'Organizações', href: '/organizacoes', icon: '🏢' },
-      { label: 'Projetos',     href: '/projetos',     icon: '🌱' },
-      { label: 'Financiadores',href: '/investidores', icon: '💼' },
+      { label: 'Dashboard',    href: '/',             Icon: LayoutDashboard },
+      { label: 'Organizações', href: '/organizacoes', Icon: Building2 },
+      { label: 'Projetos',     href: '/projetos',     Icon: Sprout },
+      { label: 'Financiadores',href: '/investidores', Icon: HandCoins },
     ],
   },
   {
     label: 'Captação',
     items: [
-      { label: 'Prospecção',   href: '/crm',          icon: '🎯' },
-      { label: 'Incentivos Fiscais', href: '/captacao', icon: '📊' },
-      { label: 'Marketplace',  href: '/marketplace',  icon: '🔍' },
-      { label: 'Crowdfunding', href: '/crowdfunding', icon: '🎁' },
+      { label: 'Prospecção',   href: '/crm',          Icon: Target },
+      { label: 'Incentivos Fiscais', href: '/captacao', Icon: Landmark },
+      { label: 'Marketplace',  href: '/marketplace',  Icon: Store },
+      { label: 'Crowdfunding', href: '/crowdfunding', Icon: Gift },
     ],
   },
   {
     label: 'Governança',
     items: [
-      { label: 'Diagnóstico',  href: '/diagnostico',  icon: '🩺' },
-      { label: 'Risco',        href: '/risco',        icon: '⚠️' },
-      { label: 'Contabilidade',href: '/contabilidade',icon: '📒' },
+      { label: 'Diagnóstico',  href: '/diagnostico',  Icon: ClipboardCheck },
+      { label: 'Risco',        href: '/risco',        Icon: ShieldAlert },
+      { label: 'Contabilidade',href: '/contabilidade',Icon: Calculator },
     ],
   },
   {
     label: 'Impacto',
     items: [
-      { label: 'Monitoramento',href: '/monitoramento',icon: '📡' },
-      { label: 'Impacto & ESG',href: '/impacto',      icon: '📊' },
-      { label: 'Mentoria',     href: '/mentoria',     icon: '🎓' },
+      { label: 'Monitoramento',href: '/monitoramento',Icon: Activity },
+      { label: 'Impacto & ESG',href: '/impacto',      Icon: Leaf },
+      { label: 'Mentoria',     href: '/mentoria',     Icon: GraduationCap },
     ],
   },
   {
     label: 'Institucional',
     items: [
-      { label: 'Para Investidores', href: '/para-investidores', icon: '🚀' },
-      { label: 'Para Profissionais', href: '/para-profissionais', icon: '🎓' },
+      { label: 'Para Investidores', href: '/para-investidores', Icon: Megaphone },
+      { label: 'Para Profissionais', href: '/para-profissionais', Icon: Briefcase },
     ],
   },
   {
     label: 'Configuração',
     items: [
-      { label: 'Usuários / Perfil', href: '/perfil', icon: '👤' },
-      { label: 'Permissões', href: '/permissoes', icon: '🔐' },
-      { label: 'White-label', href: '/configuracoes', icon: '🎨' },
-      { label: 'Demo', href: '/demo', icon: '🎬' },
+      { label: 'Usuários / Perfil', href: '/perfil', Icon: User },
+      { label: 'Permissões', href: '/permissoes', Icon: KeyRound },
+      { label: 'White-label', href: '/configuracoes', Icon: Palette },
+      { label: 'Demo', href: '/demo', Icon: Clapperboard },
     ],
   },
 ];

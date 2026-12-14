@@ -1,6 +1,7 @@
 import { api } from '@/lib/api';
 import { KpiCard } from '@/components/ui/KpiCard';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { Building2, HandCoins, Sprout, Users } from 'lucide-react';
 
 export default async function DashboardPage() {
   const data = await api.dashboard();
@@ -21,10 +22,10 @@ export default async function DashboardPage() {
 
       {/* KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard title="Organizações" value={data.totalOrganizacoes} sub="Ativamente cadastradas" color="green" icon="🏢" />
-        <KpiCard title="Projetos" value={data.totalProjetos} sub={`${data.projetosPorStatus?.ativo || 0} ativos`} color="blue" icon="🌱" />
-        <KpiCard title="Total Captado" value={fmt(data.totalCaptadoBRL)} sub={`${captadoPct}% da meta total`} color="amber" icon="💰" />
-        <KpiCard title="Beneficiários" value={data.totalBeneficiarios?.toLocaleString('pt-BR')} sub="Impacto direto estimado" color="violet" icon="👥" />
+        <KpiCard title="Organizações" value={data.totalOrganizacoes} sub="Ativamente cadastradas" Icon={Building2} />
+        <KpiCard title="Projetos" value={data.totalProjetos} sub={`${data.projetosPorStatus?.ativo || 0} ativos`} Icon={Sprout} />
+        <KpiCard title="Total Captado" value={fmt(data.totalCaptadoBRL)} sub={`${captadoPct}% da meta total`} Icon={HandCoins} />
+        <KpiCard title="Beneficiários" value={data.totalBeneficiarios?.toLocaleString('pt-BR')} sub="Impacto direto estimado" Icon={Users} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

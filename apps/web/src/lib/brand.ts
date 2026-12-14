@@ -19,8 +19,12 @@ export interface Identidade {
   titulo: string;
   /** Descrição para buscadores e para o compartilhamento do link. */
   descricao: string;
-  /** Linha pequena sob o nome, no menu lateral. */
+  /** Linha pequena sob o nome, no cabeçalho. */
   assinatura: string;
+  /** Frase grande da tela de entrada. Curta: cabe em três linhas. */
+  chamada: string;
+  /** Parágrafo da tela de entrada: o que é o produto, em palavras de gente. */
+  apresentacao: string;
 }
 
 /**
@@ -36,6 +40,9 @@ export const IDENTIDADES = {
     titulo: 'ONGanizator — Plataforma de Impacto Social',
     descricao: 'Governança, captação e monitoramento de projetos de impacto social',
     assinatura: 'Navegação operacional',
+    chamada: 'Impacto social com governança e transparência.',
+    apresentacao:
+      'O ONGanizator conecta organizações sociais, investidores e os profissionais que as apoiam, com projetos estruturados e prestação de contas auditável.',
   },
   sinergy: {
     nome: 'Sinergy',
@@ -46,6 +53,9 @@ export const IDENTIDADES = {
     descricao:
       'Organizações sociais, quem investe nelas e os profissionais que as apoiam, trabalhando com as mesmas informações.',
     assinatura: 'Feito em conjunto',
+    chamada: 'Ninguém faz o bem sozinho.',
+    apresentacao:
+      'A Sinergy põe na mesma mesa as organizações sociais, quem investe nelas e os profissionais que as apoiam. Todos trabalham com as mesmas informações, do diagnóstico à prestação de contas.',
   },
   grace: {
     nome: 'Grace',
@@ -56,10 +66,26 @@ export const IDENTIDADES = {
     descricao:
       'Um lugar para organizações sociais se organizarem, prestarem contas e encontrarem quem quer apoiar.',
     assinatura: 'Cuidar de quem cuida',
+    chamada: 'Quem cuida dos outros merece ser bem cuidado.',
+    apresentacao:
+      'A Grace ajuda organizações sociais a se organizar, prestar contas e encontrar quem quer apoiar, com contadores e advogados por perto e tudo às claras para quem investe.',
   },
 } satisfies Record<string, Identidade>;
 
 export type IdIdentidade = keyof typeof IDENTIDADES;
+
+/**
+ * Apresentação do founder na tela de entrada, em primeira pessoa. Vale para qualquer identidade.
+ * RASCUNHO: escrito a partir do que o founder contou sobre o projeto. Espera a revisão dele.
+ */
+export const CARTA_DO_FOUNDER = {
+  paragrafos: [
+    'Construo esta plataforma sozinho, com a IA como equipe.',
+    'Acredito que a mesma tecnologia que hoje preocupa tanta gente pode devolver tempo a quem cuida dos outros e abrir trabalho digno para os profissionais que queiram servir a essas organizações. Ninguém precisa ficar para trás.',
+  ],
+  assinatura: 'Wesley',
+  papel: 'founder',
+};
 
 /** Identidade publicada. Trocar o nome do produto é mudar esta linha. */
 export const IDENTIDADE_PADRAO: IdIdentidade = 'atual';

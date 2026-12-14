@@ -1,10 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
 import { DEMO_USERS, getUser, ROLE_TO_PERSPECTIVE, setUser, UserProfile, UserRole } from '@/lib/mockAuth';
-import { MARCA } from '@/lib/brand';
+import { PERSPECTIVE_LABELS } from '@/lib/perspective';
+import { CARTA_DO_FOUNDER, MARCA } from '@/lib/brand';
+import { MarcaSimbolo } from '@/components/ui/MarcaSimbolo';
 
 const ROLE_LABELS: Record<UserRole, string> = {
   administrador: 'Administrador',
@@ -14,6 +17,9 @@ const ROLE_LABELS: Record<UserRole, string> = {
   contador: 'Contador',
   fundacao: 'Fundação / Instituto',
 };
+
+const CAMPO =
+  'mt-1 w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/25';
 
 export default function LoginPage() {
   const [current, setCurrent] = useState<Partial<UserProfile>>({
@@ -25,7 +31,8 @@ export default function LoginPage() {
   const [isSwitching, setIsSwitching] = useState(false);
   const router = useRouter();
 
-  useEffect(() => {
+  // Antes da primeira pintura: quem já está dentro vê direto a troca de perfil, sem piscar a apresentação.
+  useLayoutEffect(() => {
     setIsSwitching(!!getUser());
   }, []);
 
@@ -57,99 +64,150 @@ export default function LoginPage() {
     router.push('/');
   }
 
-  return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-3xl space-y-8">
+  const entrada = (
+    <section aria-labelledby="entrada-titulo">
+      {isSwitching ? (
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-gray-900">
-              {isSwitching ? 'Trocar perfil' : `Entrar ${MARCA.noNome}`}
-            </h1>
-            <p className="mt-2 text-sm text-gray-600">
-              {isSwitching
-                ? 'Selecione outro perfil para mudar a jornada ativa. Seus dados de sessão serão atualizados.'
-                : 'Selecione o perfil com que deseja navegar. Cada perfil ativa menus e jornadas específicas.'}
+            <h1 id="entrada-titulo" className="text-2xl font-bold tracking-tight text-gray-900">Trocar perfil</h1>
+            <p className="mt-2 text-sm leading-relaxed text-gray-600">
+              Selecione outro perfil para mudar a jornada ativa. Seus dados de sessão serão atualizados.
             </p>
           </div>
-          {isSwitching && (
-            <button
-              onClick={() => router.back()}
-              className="shrink-0 text-sm text-gray-500 hover:text-gray-700 border border-gray-200 rounded-lg px-3 py-1.5"
-            >
-              ← Voltar
-            </button>
-          )}
+          <button
+            onClick={() => router.back()}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+          >
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            Voltar
+          </button>
         </div>
+      ) : (
+        <>
+          <h2 id="entrada-titulo" className="text-xl font-bold text-gray-900">Por onde você quer entrar?</h2>
+          <p className="mt-2 text-sm leading-relaxed text-gray-600">
+            Esta é uma demonstração com dados de exemplo. Cada perfil abre a plataforma do ponto de vista de quem a usa.
+          </p>
+        </>
+      )}
 
-        <div className="grid gap-4 lg:grid-cols-2">
-          <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-semibold text-gray-900">Entrar como usuário</h2>
-            <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700">Nome</label>
-                <input
-                  id="name"
-                  type="text"
-                  value={current.name}
-                  onChange={(event) => handleChange('name', event.target.value)}
-                  className="mt-1 w-full rounded-xl border-gray-300 bg-gray-50 px-4 py-3 focus:border-brand-500 focus:ring-brand-500"
-                />
-              </div>
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
-                <input
-                  id="email"
-                  type="email"
-                  value={current.email}
-                  onChange={(event) => handleChange('email', event.target.value)}
-                  className="mt-1 w-full rounded-xl border-gray-300 bg-gray-50 px-4 py-3 focus:border-brand-500 focus:ring-brand-500"
-                />
-              </div>
-              <div>
-                <label htmlFor="role" className="block text-sm font-medium text-gray-700">Perfil</label>
-                <select
-                  id="role"
-                  value={current.role}
-                  onChange={(event) => handleChange('role', event.target.value)}
-                  className="mt-1 w-full rounded-xl border-gray-300 bg-gray-50 px-4 py-3 focus:border-brand-500 focus:ring-brand-500"
-                >
-                  {Object.entries(ROLE_LABELS).map(([value, label]) => (
-                    <option key={value} value={value}>{label}</option>
-                  ))}
-                </select>
-              </div>
-              {message && <p className="text-sm text-red-600">{message}</p>}
+      <ul className="mt-5 space-y-2">
+        {DEMO_USERS.map((user) => {
+          const perfil = PERSPECTIVE_LABELS[user.perspective];
+          return (
+            <li key={user.email}>
               <button
-                type="submit"
-                className="w-full rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
+                type="button"
+                onClick={() => loginDemo(user)}
+                className="group flex w-full items-center gap-4 rounded-xl border border-gray-200 bg-white px-4 py-3 text-left transition-colors hover:border-brand-400 hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
               >
-                Entrar
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700 group-hover:bg-white">
+                  <perfil.Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-gray-900">{perfil.title}</span>
+                  <span className="block text-sm text-gray-500">{perfil.subtitle}</span>
+                </span>
               </button>
-            </form>
+            </li>
+          );
+        })}
+      </ul>
+
+      <details className="mt-4 rounded-xl border border-gray-200 bg-white">
+        <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-gray-700 hover:text-gray-900">
+          Entrar com meu nome e e-mail
+        </summary>
+        <form className="space-y-4 border-t border-gray-100 p-4" onSubmit={handleSubmit}>
+          <div>
+            <label htmlFor="name" className="block text-sm font-medium text-gray-700">Nome</label>
+            <input
+              id="name"
+              type="text"
+              value={current.name}
+              onChange={(event) => handleChange('name', event.target.value)}
+              className={CAMPO}
+            />
+          </div>
+          <div>
+            <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
+            <input
+              id="email"
+              type="email"
+              value={current.email}
+              onChange={(event) => handleChange('email', event.target.value)}
+              className={CAMPO}
+            />
+          </div>
+          <div>
+            <label htmlFor="role" className="block text-sm font-medium text-gray-700">Perfil</label>
+            <select
+              id="role"
+              value={current.role}
+              onChange={(event) => handleChange('role', event.target.value)}
+              className={CAMPO}
+            >
+              {Object.entries(ROLE_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
+            </select>
+          </div>
+          {message && <p className="text-sm text-red-600">{message}</p>}
+          <button
+            type="submit"
+            className="w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+          >
+            Entrar
+          </button>
+        </form>
+      </details>
+
+      <p className="mt-4 text-sm text-gray-600">
+        Ainda não tem perfil?{' '}
+        <Link href="/registro" className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800">
+          Criar novo perfil
+        </Link>
+      </p>
+    </section>
+  );
+
+  // Quem já está dentro só troca de perfil: sem apresentação no caminho.
+  if (isSwitching) {
+    return (
+      <div className="min-h-screen bg-gray-50 px-5 py-10 sm:px-8 lg:py-16">
+        <div className="mx-auto max-w-xl">{entrada}</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 px-5 py-10 sm:px-8 lg:py-16">
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20">
+        {/* Porta de entrada: o que é o produto e quem está por trás dele. Os textos vêm de lib/brand.ts. */}
+        <section>
+          <div className="flex items-center gap-2.5">
+            <MarcaSimbolo />
+            <span className="font-titulo text-lg font-bold text-gray-900">{MARCA.nome}</span>
           </div>
 
-          <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-semibold text-gray-900">Perfis de exemplo</h2>
-            <p className="mt-2 text-sm text-gray-600">Use um perfil pronto para simular rapidamente cada jornada do sistema.</p>
-            <div className="mt-5 space-y-3">
-              {DEMO_USERS.map((user) => (
-                <button
-                  key={user.email}
-                  type="button"
-                  onClick={() => loginDemo(user)}
-                  className="flex w-full items-center justify-between rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-left text-sm font-medium text-gray-800 hover:border-brand-300 hover:bg-white"
-                >
-                  <span>{user.name}</span>
-                  <span className="text-xs text-gray-500">{ROLE_LABELS[user.role]}</span>
-                </button>
+          <h1 className="mt-10 max-w-[16ch] text-4xl font-bold leading-[1.1] tracking-tight text-gray-900 sm:text-5xl sm:leading-[1.08]">
+            {MARCA.chamada}
+          </h1>
+          <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-gray-600">{MARCA.apresentacao}</p>
+
+          <figure className="mt-10 max-w-[34rem] border-l-2 border-accent-500 pl-5">
+            <blockquote className="space-y-3 leading-relaxed text-gray-700">
+              {CARTA_DO_FOUNDER.paragrafos.map((paragrafo) => (
+                <p key={paragrafo}>{paragrafo}</p>
               ))}
-            </div>
-            <p className="mt-4 text-xs text-gray-500">Se já tiver um perfil, acesse sua página de perfil depois do login.</p>
-            <Link href="/registro" className="mt-4 inline-flex rounded-xl border border-brand-600 bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-700 hover:bg-brand-100">
-              Criar novo perfil
-            </Link>
-          </div>
-        </div>
+            </blockquote>
+            <figcaption className="mt-3 text-sm text-gray-500">
+              <span className="font-semibold text-gray-900">{CARTA_DO_FOUNDER.assinatura}</span>, {CARTA_DO_FOUNDER.papel}
+            </figcaption>
+          </figure>
+        </section>
+
+        <div className="lg:pt-[4.5rem]">{entrada}</div>
       </div>
     </div>
   );
