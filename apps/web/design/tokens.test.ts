@@ -47,7 +47,7 @@ describe('estrutura dos temas', () => {
 
   it('tema com token que o padrão não tem é recusado', () => {
     const copia = structuredClone(temas) as Record<string, any>;
-    copia.sinergy.cores.brand['975'] = '#000000';
+    copia.sinergia.cores.brand['975'] = '#000000';
     assert.throws(() => validarTemas(copia), /cores\.brand\.975/);
   });
 
@@ -61,7 +61,7 @@ describe('estrutura dos temas', () => {
 
   it('tema sem descrição da ideia é recusado', () => {
     const copia = structuredClone(temas) as Record<string, any>;
-    copia.sinergy.ideia = '';
+    copia.sinergia.ideia = '';
     assert.throws(() => validarTemas(copia), /falta "ideia"/);
   });
 

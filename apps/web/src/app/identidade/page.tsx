@@ -52,7 +52,7 @@ export default function IdentidadePage() {
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Identidade visual</h1>
         <p className="mt-1 max-w-2xl text-sm leading-relaxed text-gray-600">
-          As identidades disponíveis, lado a lado. A publicada é {MARCA.nome}. Para trocar, mude IDENTIDADE_PADRAO em
+          As identidades disponíveis, lado a lado. A que está em uso é {MARCA.nome}. Para trocar, mude IDENTIDADE_PADRAO em
           lib/brand.ts; as cores, fontes e raios de cada tema ficam em design/temas.json.
         </p>
       </div>
@@ -60,7 +60,7 @@ export default function IdentidadePage() {
       {ids.map((id) => {
         const identidade = IDENTIDADES[id];
         const tema = temas[identidade.tema as keyof typeof temas];
-        const publicada = identidade.nome === MARCA.nome;
+        const emUso = identidade.nome === MARCA.nome;
 
         return (
           <section
@@ -76,8 +76,8 @@ export default function IdentidadePage() {
                     {identidade.sigla}
                   </span>
                   <span className="font-titulo text-lg font-bold">{identidade.nome}</span>
-                  {publicada && (
-                    <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-medium text-brand-700">publicada</span>
+                  {emUso && (
+                    <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-medium text-brand-700">em uso</span>
                   )}
                 </div>
 

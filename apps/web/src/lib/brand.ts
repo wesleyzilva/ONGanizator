@@ -28,8 +28,9 @@ export interface Identidade {
 }
 
 /**
- * Identidades disponíveis. "atual" é o que está publicado. As outras são propostas
- * para avaliar; os textos delas são sugestão e esperam a revisão do founder.
+ * Identidades disponíveis. "atual" é a que está no ar até a nova ser publicada.
+ * "sinergia" é o nome escolhido pelo founder em 14/12/2026 (falta a pesquisa de marca
+ * no INPI e a de domínio). Os textos das identidades novas são sugestão e esperam a revisão dele.
  */
 export const IDENTIDADES = {
   atual: {
@@ -44,18 +45,18 @@ export const IDENTIDADES = {
     apresentacao:
       'O ONGanizator conecta organizações sociais, investidores e os profissionais que as apoiam, com projetos estruturados e prestação de contas auditável.',
   },
-  sinergy: {
-    nome: 'Sinergy',
+  sinergia: {
+    nome: 'SinergIA',
     sigla: 'S',
     genero: 'f',
-    tema: 'sinergy',
-    titulo: 'Sinergy — impacto social feito em conjunto',
+    tema: 'sinergia',
+    titulo: 'SinergIA — impacto social feito em conjunto',
     descricao:
       'Organizações sociais, quem investe nelas e os profissionais que as apoiam, trabalhando com as mesmas informações.',
     assinatura: 'Feito em conjunto',
     chamada: 'Ninguém faz o bem sozinho.',
     apresentacao:
-      'A Sinergy põe na mesma mesa as organizações sociais, quem investe nelas e os profissionais que as apoiam. Todos trabalham com as mesmas informações, do diagnóstico à prestação de contas.',
+      'A SinergIA põe na mesma mesa as organizações sociais, quem investe nelas e os profissionais que as apoiam. Todos trabalham com as mesmas informações, do diagnóstico à prestação de contas.',
   },
   grace: {
     nome: 'Grace',
@@ -87,8 +88,8 @@ export const CARTA_DO_FOUNDER = {
   papel: 'founder',
 };
 
-/** Identidade publicada. Trocar o nome do produto é mudar esta linha. */
-export const IDENTIDADE_PADRAO: IdIdentidade = 'atual';
+/** Identidade do build. Trocar o nome do produto é mudar esta linha. */
+export const IDENTIDADE_PADRAO: IdIdentidade = 'sinergia';
 
 /**
  * Decide a identidade do build. A variável de ambiente NEXT_PUBLIC_IDENTIDADE serve

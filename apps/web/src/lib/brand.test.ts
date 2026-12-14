@@ -63,7 +63,7 @@ describe('escolha da identidade do build', () => {
   });
 
   it('identidade desconhecida derruba o build em vez de publicar a errada', () => {
-    assert.throws(() => resolverIdentidade('semente'), /Identidade desconhecida: "semente"\. Use uma destas: atual, sinergy, grace\./);
+    assert.throws(() => resolverIdentidade('semente'), /Identidade desconhecida: "semente"\. Use uma destas: atual, sinergia, grace\./);
     assert.throws(() => resolverIdentidade('Grace'), /Identidade desconhecida/);
     assert.throws(() => resolverIdentidade('toString'), /Identidade desconhecida/);
   });
@@ -93,8 +93,8 @@ describe('nome com artigo e preposição', () => {
   });
 
   it('mantém os campos da identidade', () => {
-    const m = montarMarca({ ...base, nome: 'Sinergy', genero: 'f' });
-    assert.equal(m.nome, 'Sinergy');
+    const m = montarMarca({ ...base, nome: 'SinergIA', genero: 'f' });
+    assert.equal(m.nome, 'SinergIA');
     assert.equal(m.sigla, 'X');
     assert.equal(m.tema, 'atual');
   });
