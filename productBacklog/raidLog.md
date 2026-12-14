@@ -4229,3 +4229,21 @@ Reportagens
 | P-15 | Nome: SinergIA escolhido. Falta a pesquisa de marca no INPI e a de domínio. Direção visual a confirmar | Produto | Em andamento |
 | P-19 | Blocos: faltam 30 páginas com menu, e os blocos `Campo` e `Tabela` | Técnico | Em andamento: 5 páginas convertidas |
 | P-23 | `/perfil` só abre para o Administrador; os outros perfis não chegam à própria tela de perfil. Comportamento mantido como estava | Produto | Aberta |
+
+---
+
+## 2026-12-14 — Publicação da identidade SinergIA na main
+
+### Decisões arquiteturais
+
+| # | Decisão | Justificativa |
+|---|---|---|
+| D-25 | Publicar na `main` tudo o que estava na branch `claude/identidade-e-tokens`, com a identidade SinergIA | Decisão do founder em 14/12/2026 |
+
+### Pendências abertas
+
+| # | Item | Tipo | Status |
+|---|---|---|---|
+| P-15 | Pesquisa de marca no INPI e de domínio para SinergIA, agora com o nome no ar | Produto | Aberta |
+| P-16 | A nota do founder e os textos da entrada foram ao ar como rascunho; revisar | Produto | Aberta |
+| P-24 | A identidade anterior (`atual`) e a direção Grace continuam no código para comparar ou voltar; apagar quando a troca estiver consolidada | Técnico | Aberta |

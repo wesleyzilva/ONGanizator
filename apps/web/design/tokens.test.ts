@@ -125,10 +125,10 @@ describe('conversão para CSS e Tailwind', () => {
   });
 });
 
-describe('o tema "atual" é o site publicado', () => {
-  // Enquanto "atual" for a identidade publicada, estes valores não mudam:
-  // é o que garante que a troca para tokens não alterou o site. Quando outro
-  // tema for publicado e "atual" sair de temas.json, este bloco sai junto.
+describe('o tema "atual" guarda o visual anterior', () => {
+  // "atual" é o visual que esteve no ar até a identidade nova ser publicada, em
+  // 14/12/2026. Fica congelado para comparar ou voltar: foi o que garantiu que a
+  // troca para tokens não alterou o site. Quando sair de temas.json, este bloco sai junto.
   const atual = temas.atual;
 
   it('verde da marca, cinzas e fonte do sistema', () => {
@@ -164,7 +164,7 @@ describe('contraste das combinações que as telas usam (WCAG AA)', () => {
     { uso: 'etiqueta de destaque', frente: 'accent.800', fundo: 'accent.100', minimo: 4.5 },
   ] as const;
 
-  // Combinações que o site publicado hoje não cumpre. Ficam listadas para a dívida
+  // Combinações que o tema anterior ("atual") não cumpre. Ficam listadas para a dívida
   // não crescer escondida: tema novo não entra aqui, e item corrigido sai da lista.
   const DIVIDA_CONHECIDA: Record<string, string[]> = {
     atual: [
@@ -195,7 +195,7 @@ describe('contraste das combinações que as telas usam (WCAG AA)', () => {
     }
   }
 
-  it('só o tema publicado hoje tem dívida de contraste', () => {
+  it('só o tema anterior tem dívida de contraste', () => {
     assert.deepEqual(Object.keys(DIVIDA_CONHECIDA), ['atual']);
     for (const uso of DIVIDA_CONHECIDA.atual) {
       assert.ok(PARES.some((p) => p.uso === uso), `dívida sem combinação correspondente: ${uso}`);

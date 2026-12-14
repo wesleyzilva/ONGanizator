@@ -28,9 +28,12 @@ export interface Identidade {
 }
 
 /**
- * Identidades disponíveis. "atual" é a que está no ar até a nova ser publicada.
- * "sinergia" é o nome escolhido pelo founder em 14/12/2026 (falta a pesquisa de marca
- * no INPI e a de domínio). Os textos das identidades novas são sugestão e esperam a revisão dele.
+ * Identidades disponíveis.
+ * - "sinergia" é a publicada: nome escolhido pelo founder em 14/12/2026. Falta a pesquisa
+ *   de marca no INPI e a de domínio.
+ * - "atual" guarda a identidade anterior, para comparar ou voltar.
+ * - "grace" é a outra direção avaliada.
+ * Os textos das identidades novas são sugestão e esperam a revisão do founder.
  */
 export const IDENTIDADES = {
   atual: {

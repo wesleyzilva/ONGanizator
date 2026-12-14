@@ -6,7 +6,9 @@ Este arquivo é a fonte única dessas instruções e vale para qualquer ferramen
 
 ## O que é
 
-ONGanizator é uma plataforma de governança, captação e monitoramento de impacto social. Hoje é um MVP de demonstração: site estático no GitHub Pages, dados mock, sem banco e sem backend em produção.
+SinergIA (antes ONGanizator) é uma plataforma de governança, captação e monitoramento de impacto social. Hoje é um MVP de demonstração: site estático no GitHub Pages, dados mock, sem banco e sem backend em produção.
+
+O produto se apresenta como SinergIA desde 14/12/2026. O repositório, o endereço do site (`/ONGanizator`), o pacote `@onganizator/shared` e a documentação antiga ainda levam o nome anterior; não os renomeie sem pedido.
 
 ## Comandos
 

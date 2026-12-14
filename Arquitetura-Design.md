@@ -26,7 +26,7 @@ Uma linha em `apps/web/src/lib/brand.ts`:
 export const IDENTIDADE_PADRAO: IdIdentidade = 'sinergia'; // 'atual' | 'sinergia' | 'grace'
 ```
 
-Nesta branch a identidade é SinergIA. Na `main`, que é o que está no ar, continua `atual`.
+A identidade publicada é SinergIA desde 14/12/2026. `atual` guarda a anterior (ONGanizator), para comparar ou voltar.
 
 Para ver outra identidade sem editar código:
 
@@ -102,18 +102,18 @@ Por que essas fontes. SinergIA junta uma letra de título com traço de coisa fe
 
 Os textos das direções novas (assinatura, chamada, apresentação) são sugestão. Estão em `lib/brand.ts` e esperam a sua revisão.
 
-## 4. O que já mudou nesta branch
+## 4. O que já mudou
 
-| Passo | O que mudou | Efeito no site com a identidade atual |
+| Passo | O que mudou | Efeito no site |
 |---|---|---|
-| 1 | Nome e tokens em um lugar só; entram Sinergy e Grace | Nenhum: 103 de 104 páginas idênticas pixel a pixel, no computador e no celular. A exceção é `/para-investidores`, onde "A/pela ONGanizator" virou "O/pelo ONGanizator" para o nome ter um gênero só |
+| 1 | Nome e tokens em um lugar só; entram Sinergy e Grace | Nenhum com a identidade anterior: 103 de 104 páginas idênticas pixel a pixel, no computador e no celular. A exceção é `/para-investidores`, onde "A/pela ONGanizator" virou "O/pelo ONGanizator" para o nome ter um gênero só |
 | 2 | Menu, cabeçalho e painel com ícones de traço; marca uma vez só; rótulos sem maiúsculas; tela de entrada com apresentação; rótulo do status "Aprovado p/ Prospecção" | Muda a moldura, a entrada, o painel, `/projetos` e `/perfil`. O conteúdo das outras 99 páginas com menu não mudou |
 | 3 | Guia visual em `/identidade` | Uma página nova no menu do Administrador |
-| 4 | Nome SinergIA como identidade da branch | Muda o nome, as cores e as fontes. Voltar é uma linha |
+| 4 | Nome SinergIA como identidade do site | Muda o nome, as cores e as fontes. Voltar é uma linha |
 | 5 | Lista única de módulos: o menu e a permissão de rota saem de `MODULOS` | Nenhum: o menu e o acesso dos 6 perfis são os mesmos, conferidos por teste |
 | 6 | Blocos `Pagina`, `Cartao`, `Botao` e `Etiqueta`; painel, organizações, projetos, financiadores e o guia montados com eles | No computador, nenhum nas quatro páginas convertidas, conferido pixel a pixel. No celular, o botão da página deixou de encostar no título e passa para a linha de baixo. O guia `/identidade` mudou porque passou a usar os blocos |
 
-Cada passo é um commit. Dá para levar só o passo 1 para a `main` sem mudar o que o visitante vê.
+Cada passo é um commit. Tudo foi publicado na `main` em 14/12/2026, por decisão do founder.
 
 ### O quanto as páginas já são feitas de blocos
 
@@ -207,11 +207,11 @@ O nome é independente do tema: qualquer nome pode usar qualquer direção de co
 
 ## 8. Ordem de trabalho
 
-Feito nesta branch: passos 1 a 6 da seção 4.
+Feito e publicado: passos 1 a 6 da seção 4.
 
 Próximos, cada um pequeno e conferível com `npm test`, build e comparação de telas:
 
-1. **Fechar o nome.** SinergIA está escolhido; falta INPI e domínio. Junto: revisar os textos da entrada e a nota do founder.
+1. **Fechar o nome.** SinergIA está no ar; falta a pesquisa no INPI e a de domínio. Junto: revisar os textos da entrada e a nota do founder, que foram ao ar como rascunho.
 2. **Páginas restantes nos blocos.** Converter as 30 páginas com menu para `Pagina`, `Cartao`, `Botao` e `Etiqueta`, e criar `Campo` e `Tabela`. Uma página por vez, com comparação de telas.
 3. **Cores de estado.** Criar `sucesso`, `alerta`, `erro` e `info` em `temas.json` e trocar as 603 classes fixas, uma família por vez.
 4. **Ícones.** Trocar emoji por traço, página a página, começando pelas mais vistas: projeto, onboarding, diagnóstico.
@@ -226,10 +226,10 @@ Próximos, cada um pequeno e conferível com `npm test`, build e comparação de
 
 | # | Decisão | Quem |
 |---|---|---|
-| 1 | Nome do produto: SinergIA, escolhido em 14/12/2026. Falta a pesquisa no INPI e a de domínio | Founder |
-| 2 | Direção visual: a branch usa verde-água e ocre com o nome SinergIA. Confirmar, ou trocar por Grace (uma linha) | Founder |
+| 1 | Nome do produto: SinergIA, escolhido e publicado em 14/12/2026. Falta a pesquisa no INPI e a de domínio | Founder |
+| 2 | Direção visual: o site usa verde-água e ocre. Trocar por Grace é uma linha | Founder |
 | 3 | Nota do founder na entrada: o texto, e se leva o seu nome | Founder |
 | 4 | Gênero do nome atual. Fixei masculino ("o ONGanizator"), como no login e no onboarding. É uma letra em `brand.ts` | Founder |
-| 5 | O guia `/identidade` mostra os nomes candidatos. Vai ao ar antes da decisão? | Founder |
+| 5 | A identidade anterior (`atual`) e a direção Grace continuam no código e aparecem no guia `/identidade`. Apagar quando a troca estiver consolidada? | Founder |
 | 6 | Emoji que é conteúdo (medalhas dos selos, bandeiras de risco): fica ou vira ícone? | Founder |
 | 7 | `/perfil` só abre para o Administrador; os outros perfis não chegam à própria tela de perfil. Foi mantido como estava. É assim que deve ser? | Founder |

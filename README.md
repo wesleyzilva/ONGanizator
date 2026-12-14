@@ -2,6 +2,8 @@
 
 **Plataforma de Governança, Captação e Monitoramento de Impacto Social**
 
+> O produto se apresenta como **SinergIA** desde 14/12/2026. O repositório, o endereço do site e a documentação anterior ainda usam o nome ONGanizator.
+
 > MVP Demo · Next.js 15 · NestJS 11 · Tailwind CSS · Dados Mock · GitHub Pages
 
 🌐 **[Demo ao vivo](https://wesleyzilva.github.io/ONGanizator/)**
