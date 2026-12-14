@@ -21,7 +21,7 @@ const SRC = join(__dirname, '..');
  */
 const TETO = {
   /** Textos de tela (em t() ou nos dados de exemplo) ainda sem inglês em en.json. */
-  semTraducao: 1754,
+  semTraducao: 0,
   /** Chamadas de t() com chave que não é texto fixo: o teste não consegue conferir a tradução. */
   chaveDinamica: 1,
 };
