@@ -4247,3 +4247,22 @@ Reportagens
 | P-15 | Pesquisa de marca no INPI e de domínio para SinergIA, agora com o nome no ar | Produto | Aberta |
 | P-16 | A nota do founder e os textos da entrada foram ao ar como rascunho; revisar | Produto | Aberta |
 | P-24 | A identidade anterior (`atual`) e a direção Grace continuam no código para comparar ou voltar; apagar quando a troca estiver consolidada | Técnico | Aberta |
+
+---
+
+## 2026-12-14 — Publicação conferida e README na voz do founder
+
+### Decisões arquiteturais
+
+| # | Decisão | Justificativa |
+|---|---|---|
+| D-26 | O README abre com o porquê do founder, em primeira pessoa, e com o jeito de construir; as tabelas de referência (rotas, perfis, API, regras de IA) continuam no arquivo, recolhidas | Pedido do founder em 14/12/2026. Quem chega ao repositório lê primeiro o motivo e as decisões; a referência não se perdeu |
+| D-27 | Os dois números de mercado do README levam fonte e data (Ipea, Mapa das OSCs; Receita Federal) | Regra de voz: número vem com fonte |
+
+### Validações executadas
+
+| Data | Item | Resultado |
+|---|---|---|
+| 2026-12-14 | Publicação da identidade SinergIA (commit `6cbb509`) | GitHub Actions: instalação, 153 testes, build e envio ao `gh-pages` sem erros; a etapa de publicação do GitHub Pages concluiu com sucesso |
+| 2026-12-14 | Conteúdo publicado | Branch `gh-pages` no commit de deploy de `6cbb509`: 106 páginas, `/login` com o tema `sinergia` e o título SinergIA. O endereço público não pôde ser aberto a partir do ambiente de trabalho (rede) |
+| 2026-12-14 | "O que cada perfil vê" no README | Tabela gerada da lista de módulos; a tabela anterior dava ao Advogado a Contabilidade, que ele não acessa |
