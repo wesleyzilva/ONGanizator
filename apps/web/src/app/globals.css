@@ -2,13 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --brand: #16a34a;
-  --brand-dark: #15803d;
-}
-
+/*
+ * Cores, fontes e raios vêm de design/temas.json (as variáveis --cor-*, --fonte-* e
+ * --raio-* são geradas pelo tailwind.config.js). Aqui não entra valor de cor nem de fonte.
+ */
 body {
   @apply bg-gray-50 text-gray-900 antialiased;
+  font-family: var(--fonte-texto);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
 }
 
 .card {

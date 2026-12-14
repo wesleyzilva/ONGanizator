@@ -1,4 +1,5 @@
 import { api } from '@/lib/api';
+import { MARCA } from '@/lib/brand';
 
 export default async function ParaInvestidoresPage() {
   const [dashboard, impacto, consolidado] = await Promise.all([
@@ -27,8 +28,7 @@ export default async function ParaInvestidoresPage() {
             Invista onde o impacto<br />é mensurável e auditável
           </h1>
           <p className="text-lg text-brand-100 max-w-2xl mx-auto">
-            A ONGanizator conecta investidores e patrocinadores a organizações validadas,
-            com governança comprovada, projetos estruturados e monitoramento em tempo real.
+            {`${MARCA.ONome} conecta investidores e patrocinadores a organizações validadas, com governança comprovada, projetos estruturados e monitoramento em tempo real.`}
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-2">
             <a href="/marketplace" className="bg-white text-brand-700 font-bold px-8 py-3 rounded-xl hover:bg-brand-50 transition-colors">
@@ -62,7 +62,7 @@ export default async function ParaInvestidoresPage() {
 
         {/* POR QUE INVESTIR */}
         <section>
-          <h2 className="text-3xl font-bold text-gray-900 text-center mb-10">Por que investir pela ONGanizator?</h2>
+          <h2 className="text-3xl font-bold text-gray-900 text-center mb-10">{`Por que investir ${MARCA.peloNome}?`}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {

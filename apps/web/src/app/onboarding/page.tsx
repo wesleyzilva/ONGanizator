@@ -6,6 +6,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { DIAGNOSTICO_DIMENSOES } from '@/lib/mockData';
 import { pontuarDimensaoOnboarding, pontuarOnboarding, seloParaScore } from '@onganizator/shared';
+import { MARCA } from '@/lib/brand';
 
 type Resposta = 'sim' | 'nao' | 'parcial' | null;
 
@@ -153,7 +154,7 @@ export default function OnboardingPage() {
 
           <div className="space-y-3">
             <h1 className="text-3xl font-bold text-gray-900">
-              Bem-vindo ao ONGanizator!
+              {`Bem-vindo ${MARCA.aoNome}!`}
             </h1>
             <p className="text-gray-500 text-base leading-relaxed">
               Vamos fazer um autodiagnóstico rápido para entender a maturidade da sua organização
@@ -389,7 +390,7 @@ export default function OnboardingPage() {
         {/* Caminho para o Diamante */}
         <div className="card p-5 space-y-3">
           <h2 className="font-bold text-gray-900">Seu caminho para o Diamante</h2>
-          <p className="text-xs text-gray-500">Os 4 níveis de certificação da plataforma ONGanizator</p>
+          <p className="text-xs text-gray-500">{`Os 4 níveis de certificação da plataforma ${MARCA.nome}`}</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {(['bronze', 'prata', 'ouro', 'diamante'] as const).map((s, idx) => {
               const ORDEM = ['bronze', 'prata', 'ouro', 'diamante'];

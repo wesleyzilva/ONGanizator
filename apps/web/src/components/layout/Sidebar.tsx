@@ -5,6 +5,8 @@ import { usePathname, useRouter } from 'next/navigation';
 import clsx from 'clsx';
 import { getMenuGroupsForPerspective, PERSPECTIVE_LABELS } from '@/lib/perspective';
 import { clearUser, getUser, type UserProfile, type Perspective } from '@/lib/mockAuth';
+import { MARCA } from '@/lib/brand';
+import { MarcaSimbolo } from '@/components/ui/MarcaSimbolo';
 
 interface SidebarProps {
   perspective: Perspective;
@@ -31,10 +33,10 @@ export function Sidebar({ perspective }: SidebarProps) {
     <aside className="w-72 h-full bg-white border-r border-gray-200 flex flex-col shrink-0">
       <div className="p-5 border-b border-gray-100 shrink-0">
         <div className="flex items-center gap-2">
-          <span className="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">O</span>
+          <MarcaSimbolo />
           <div>
-            <p className="font-bold text-gray-900 text-sm leading-tight">ONGanizator</p>
-            <p className="text-xs text-gray-400">Navegação operacional</p>
+            <p className="font-titulo font-bold text-gray-900 text-sm leading-tight">{MARCA.nome}</p>
+            <p className="text-xs text-gray-400">{MARCA.assinatura}</p>
           </div>
         </div>
       </div>

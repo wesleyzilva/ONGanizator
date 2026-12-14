@@ -1,5 +1,5 @@
 // PO-029/032 — Roteiro de Demo por Perfil (6 perfis)
-// Ferramenta interna para condução de apresentações e webinars ONGanizator
+// Ferramenta interna para condução de apresentações e webinars da plataforma
 
 import Link from 'next/link';
 

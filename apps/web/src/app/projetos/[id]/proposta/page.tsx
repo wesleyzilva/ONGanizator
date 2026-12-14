@@ -1,4 +1,5 @@
 import { PROJECTS, MARCOS_LEGAIS, SELO_CRITERIOS, getProjetoDetalhes } from '@/lib/mockData';
+import { MARCA } from '@/lib/brand';
 import Link from 'next/link';
 
 export function generateStaticParams() {
@@ -78,7 +79,7 @@ export default async function PropostePage({
     ...(mecanismo?.beneficiosEmpresa ?? []),
     `Menção em todos os relatórios públicos do projeto ${projeto.titulo}`,
     `Logo do patrocinador no material de comunicação do projeto`,
-    `Acesso a relatórios de impacto e indicadores em tempo real via ONGanizator`,
+    `Acesso a relatórios de impacto e indicadores em tempo real via ${MARCA.nome}`,
     selos ? `Projeto certificado com Selo ${selos.label} — auditável e verificável` : null,
   ].filter(Boolean) as string[];
 
@@ -365,7 +366,7 @@ export default async function PropostePage({
             { titulo: 'Due Diligence', desc: 'Verificar documentação e elegibilidade do projeto' },
             { titulo: 'Formalização', desc: 'Assinatura do Termo de Parceria / Patrocínio' },
             { titulo: 'Transferência', desc: 'Primeiro aporte conforme marco contratual' },
-            { titulo: 'Acompanhamento', desc: 'Relatórios periódicos via plataforma ONGanizator' },
+            { titulo: 'Acompanhamento', desc: `Relatórios periódicos via plataforma ${MARCA.nome}` },
           ]).map((etapa: any, i: number, arr: any[]) => (
             <div key={i} className={`flex items-start gap-4 p-4 ${i < arr.length - 1 ? 'border-b border-gray-100' : ''}`}>
               <div className="w-7 h-7 rounded-full bg-brand-100 text-brand-700 text-sm font-bold flex items-center justify-center shrink-0">
@@ -390,7 +391,7 @@ export default async function PropostePage({
           </>
         )}
         <p className="text-xs text-gray-400 pt-2 italic">
-          Proposta gerada via ONGanizator em {new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}.
+          {`Proposta gerada via ${MARCA.nome} em `}{new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}.
           As informações são verificáveis na plataforma e nos relatórios públicos do projeto.
         </p>
       </div>

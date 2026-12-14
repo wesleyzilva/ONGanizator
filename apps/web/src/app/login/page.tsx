@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { DEMO_USERS, getUser, ROLE_TO_PERSPECTIVE, setUser, UserProfile, UserRole } from '@/lib/mockAuth';
+import { MARCA } from '@/lib/brand';
 
 const ROLE_LABELS: Record<UserRole, string> = {
   administrador: 'Administrador',
@@ -62,7 +63,7 @@ export default function LoginPage() {
         <div className="flex items-start justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-gray-900">
-              {isSwitching ? 'Trocar perfil' : 'Entrar no ONGanizator'}
+              {isSwitching ? 'Trocar perfil' : `Entrar ${MARCA.noNome}`}
             </h1>
             <p className="mt-2 text-sm text-gray-600">
               {isSwitching

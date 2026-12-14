@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { type Perspective } from '@/lib/mockAuth';
 import { PERSPECTIVE_LABELS } from '@/lib/perspective';
+import { MARCA } from '@/lib/brand';
+import { MarcaSimbolo } from '@/components/ui/MarcaSimbolo';
 
 interface HeaderProps {
   perspective: Perspective;
@@ -25,8 +27,8 @@ export default function Header({ perspective, onToggleSidebar }: HeaderProps) {
 
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">O</span>
-          <span className="hidden font-bold text-gray-900 sm:block">ONGanizator</span>
+          <MarcaSimbolo />
+          <span className="hidden font-titulo font-bold text-gray-900 sm:block">{MARCA.nome}</span>
         </Link>
 
         {/* Perfil ativo — clique para trocar */}

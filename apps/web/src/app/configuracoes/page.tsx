@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { MARCA } from '@/lib/brand';
 
 const PRESET_CORES = [
   { label: 'Índigo (padrão)', primary: '#4f46e5', light: '#eef2ff' },
@@ -14,7 +15,7 @@ const PRESET_CORES = [
 const PRESET_FONTES = ['Inter', 'Roboto', 'Poppins', 'Open Sans', 'Nunito'];
 
 const PRESET_LOGOS = [
-  { label: 'ONGanizator (padrão)', sigla: 'O', nome: 'ONGanizator' },
+  { label: `${MARCA.nome} (padrão)`, sigla: MARCA.sigla, nome: MARCA.nome },
   { label: 'Rede Social BR',       sigla: 'R', nome: 'Rede Social BR' },
   { label: 'ImpactoHub',           sigla: 'I', nome: 'ImpactoHub' },
   { label: 'TerceiroSetor.app',    sigla: 'T', nome: 'TerceiroSetor.app' },
@@ -89,7 +90,7 @@ export default function ConfiguracoesPage() {
               {PRESET_LOGOS.map((l) => (
                 <button
                   key={l.label}
-                  onClick={() => { setLogo(l); if (l.label !== 'ONGanizator (padrão)') setNomeOrg(l.nome); }}
+                  onClick={() => { setLogo(l); if (l !== PRESET_LOGOS[0]) setNomeOrg(l.nome); }}
                   className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-sm font-medium transition ${logo.label === l.label ? 'border-indigo-400 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600 hover:border-indigo-200 hover:bg-slate-50'}`}
                 >
                   <span
