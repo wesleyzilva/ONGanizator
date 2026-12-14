@@ -24,7 +24,7 @@ interface DemoPerfil {
 const PERFIS: DemoPerfil[] = [
   {
     id: 'adm',
-    nome: 'Administrador',
+    nome: t('Administrador'),
     icon: '⚙️',
     badgeClass: 'bg-purple-100 text-purple-800 border border-purple-300',
     cardClass: 'border-purple-200',
@@ -59,7 +59,7 @@ const PERFIS: DemoPerfil[] = [
   },
   {
     id: 'ong',
-    nome: 'ONG',
+    nome: t('ONG'),
     icon: '🌱',
     badgeClass: 'bg-green-100 text-green-800 border border-green-300',
     cardClass: 'border-green-200',
@@ -106,7 +106,7 @@ const PERFIS: DemoPerfil[] = [
   },
   {
     id: 'investidor',
-    nome: 'Investidor',
+    nome: t('Investidor'),
     icon: '💼',
     badgeClass: 'bg-blue-100 text-blue-800 border border-blue-300',
     cardClass: 'border-blue-200',
@@ -153,7 +153,7 @@ const PERFIS: DemoPerfil[] = [
   },
   {
     id: 'advogado',
-    nome: 'Advogado',
+    nome: t('Advogado'),
     icon: '⚖️',
     badgeClass: 'bg-red-100 text-red-800 border border-red-300',
     cardClass: 'border-red-200',
@@ -200,7 +200,7 @@ const PERFIS: DemoPerfil[] = [
   },
   {
     id: 'contador',
-    nome: 'Contador',
+    nome: t('Contador'),
     icon: '📒',
     badgeClass: 'bg-orange-100 text-orange-800 border border-orange-300',
     cardClass: 'border-orange-200',
@@ -241,7 +241,7 @@ const PERFIS: DemoPerfil[] = [
   },
   {
     id: 'fundacao',
-    nome: 'Fundação',
+    nome: t('Fundação'),
     icon: '🏛️',
     badgeClass: 'bg-cyan-100 text-cyan-800 border border-cyan-300',
     cardClass: 'border-cyan-200',

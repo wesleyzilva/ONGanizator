@@ -13,7 +13,7 @@ import { t } from '@/i18n';
 
 const ROLE_LABELS: Record<UserRole, string> = {
   administrador: t('Administrador'),
-  ong: 'ONG',
+  ong: t('ONG'),
   investidor: t('Investidor'),
   advogado: t('Advogado'),
   contador: t('Contador'),

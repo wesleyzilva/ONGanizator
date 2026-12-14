@@ -2,6 +2,7 @@ import { api } from '@/lib/api';
 import { PROJECTS, SELO_CRITERIOS } from '@/lib/mockData';
 import Link from 'next/link';
 import { LOCALE, tr } from '@/i18n';
+import { rotuloDaFrequencia, rotuloDaSituacao, rotuloDoOds } from '@/lib/rotulos';
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ id: p.id }));
@@ -96,7 +97,7 @@ export default async function ProjetoDetalheePage({
             )}
             {projeto.ods.map((o: number) => (
               <span key={o} className="px-1.5 py-0.5 bg-green-50 text-green-700 text-xs rounded font-medium">
-                {tr('ODS')} {o}
+                {rotuloDoOds(o)}
               </span>
             ))}
           </div>
@@ -211,7 +212,7 @@ export default async function ProjetoDetalheePage({
                 <div className="flex flex-wrap gap-1">
                   {obj.ods.map((o: number) => (
                     <span key={o} className="px-1.5 py-0.5 bg-green-50 text-green-700 text-xs rounded font-medium">
-                      {tr('ODS')} {o}
+                      {rotuloDoOds(o)}
                     </span>
                   ))}
                 </div>
@@ -246,7 +247,7 @@ export default async function ProjetoDetalheePage({
                     <tr key={m.id} className="hover:bg-gray-50">
                       <td className="py-3 px-4">
                         <p className="font-medium text-gray-900">{m.descricao}</p>
-                        <p className="text-xs text-gray-400">{m.frequencia}</p>
+                        <p className="text-xs text-gray-400">{rotuloDaFrequencia(m.frequencia)}</p>
                       </td>
                       <td className="py-3 px-4 text-center text-gray-600">{m.linhaDeBase} {m.unidade}</td>
                       <td className="py-3 px-4 text-center font-medium text-gray-900">{m.alvo.toLocaleString(LOCALE)} {m.unidade}</td>
@@ -311,7 +312,7 @@ export default async function ProjetoDetalheePage({
                       <span className={`text-xs px-2 py-0.5 rounded-full ${
                         p.status === 'pago' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'
                       }`}>
-                        {p.status === 'pago' ? '✅ Pago' : '⏳ Pendente'}
+                        {p.status === 'pago' ? tr('✅ Pago') : tr('⏳ Pendente')}
                       </span>
                     </div>
                   </div>
@@ -380,7 +381,7 @@ export default async function ProjetoDetalheePage({
                     </p>
                   </div>
                   <span className="text-xs px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-medium">
-                    {rel.status}
+                    {rotuloDaSituacao(rel.status)}
                   </span>
                 </div>
 

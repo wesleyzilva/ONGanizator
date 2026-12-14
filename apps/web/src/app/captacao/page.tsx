@@ -127,7 +127,7 @@ export default function CaptacaoPage() {
           </div>
 
           <p className="text-xs text-gray-400">
-            {mecsFiltrados.length} {t('mecanismo')}{mecsFiltrados.length !== 1 ? 's' : ''} {t('encontrado')}{mecsFiltrados.length !== 1 ? 's' : ''}
+            {mecsFiltrados.length === 1 ? t('{0} mecanismo encontrado', mecsFiltrados.length) : t('{0} mecanismos encontrados', mecsFiltrados.length)}
           </p>
 
           {/* Grid de mecanismos */}
@@ -447,7 +447,7 @@ export default function CaptacaoPage() {
                     <p className="text-xs font-semibold text-gray-500 uppercase mb-2">{t('Documentos necessários')}</p>
                     <ul className="space-y-1">
                       {[
-                        marcoCalc?.tipoContrato && `${marcoCalc.tipoContrato} assinado`,
+                        marcoCalc?.tipoContrato && t('{0} assinado', marcoCalc.tipoContrato),
                         t('CNPJ e certidões negativas da ONG'),
                         marcoCalc?.orgaoAprovador !== t('Nenhum (declaração na DIPJ/ECF)')
                           ? t('Aprovação do {0}', marcoCalc?.orgaoAprovador)

@@ -8,7 +8,7 @@ import { t } from '@/i18n';
 
 const ROLE_LABELS: Record<UserRole, string> = {
   administrador: t('Administrador'),
-  ong: 'ONG',
+  ong: t('ONG'),
   investidor: t('Investidor'),
   advogado: t('Advogado'),
   contador: t('Contador'),
@@ -82,7 +82,7 @@ export default function RegisterPage() {
                 value={current.email}
                 onChange={(event) => handleChange('email', event.target.value)}
                 className="mt-1 w-full rounded-xl border-gray-300 bg-gray-50 px-4 py-3 focus:border-brand-500 focus:ring-brand-500"
-                placeholder="seu@email.com"
+                placeholder={t('seu@email.com')}
               />
             </div>
             <div>

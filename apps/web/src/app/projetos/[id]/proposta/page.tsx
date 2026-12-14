@@ -2,6 +2,7 @@ import { PROJECTS, MARCOS_LEGAIS, SELO_CRITERIOS, getProjetoDetalhes } from '@/l
 import { MARCA } from '@/lib/brand';
 import Link from 'next/link';
 import { LOCALE, t } from '@/i18n';
+import { rotuloDoOds } from '@/lib/rotulos';
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ id: p.id }));
@@ -150,7 +151,7 @@ export default async function PropostePage({
         <div className="mt-5 flex flex-wrap gap-2">
           {projeto.ods.map((o: number) => (
             <span key={o} className="px-2 py-1 bg-white/15 rounded-lg text-xs font-medium">
-              {t('ODS')} {o} — {ODS_NOME[o] ?? ''}
+              {rotuloDoOds(o)} — {ODS_NOME[o] ?? ''}
             </span>
           ))}
         </div>
@@ -186,7 +187,7 @@ export default async function PropostePage({
                     <div className="flex gap-1 mt-2">
                       {obj.ods?.map((o: number) => (
                         <span key={o} className="px-1.5 py-0.5 bg-green-50 text-green-700 text-xs rounded font-medium">
-                          {t('ODS')} {o}
+                          {rotuloDoOds(o)}
                         </span>
                       ))}
                     </div>

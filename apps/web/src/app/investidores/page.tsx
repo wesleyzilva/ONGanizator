@@ -5,6 +5,7 @@ import { Cartao } from '@/components/ui/Cartao';
 import { Botao } from '@/components/ui/Botao';
 import { Etiqueta } from '@/components/ui/Etiqueta';
 import { t } from '@/i18n';
+import { rotuloDoOds } from '@/lib/rotulos';
 
 export default async function InvestidoresPage() {
   const { data } = await api.investidores();
@@ -60,7 +61,7 @@ export default async function InvestidoresPage() {
               <p className="text-xs text-gray-400 mb-1.5">{t('ODS de interesse')}</p>
               <div className="flex flex-wrap gap-1">
                 {inv.ods.map((o: number) => (
-                  <Etiqueta key={o} tom="marca">{t('ODS')} {o}</Etiqueta>
+                  <Etiqueta key={o} tom="marca">{rotuloDoOds(o)}</Etiqueta>
                 ))}
               </div>
             </div>

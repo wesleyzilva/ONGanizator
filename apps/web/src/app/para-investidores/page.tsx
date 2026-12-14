@@ -1,6 +1,7 @@
 import { api } from '@/lib/api';
 import { MARCA } from '@/lib/brand';
 import { LOCALE, t } from '@/i18n';
+import { rotuloDoOds } from '@/lib/rotulos';
 
 export default async function ParaInvestidoresPage() {
   const [dashboard, impacto, consolidado] = await Promise.all([
@@ -119,8 +120,8 @@ export default async function ParaInvestidoresPage() {
           <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
             {odsTop.map(([ods, count]) => (
               <div key={ods} className="bg-brand-600 text-white rounded-xl p-4 text-center">
-                <p className="text-lg font-bold">{ods}</p>
-                <p className="text-xs text-brand-200 mt-1">{String(count)} {t('projetos')}</p>
+                <p className="text-lg font-bold">{rotuloDoOds(ods)}</p>
+                <p className="text-xs text-brand-200 mt-1">{Number(count) === 1 ? t('{0} projeto', Number(count)) : t('{0} projetos', Number(count))}</p>
               </div>
             ))}
           </div>

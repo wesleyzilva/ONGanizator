@@ -2,6 +2,7 @@ import { INVESTORS, PROJECTS, ORGS } from '@/lib/mockData';
 import { contarOdsEmComum } from '@onganizator/shared';
 import Link from 'next/link';
 import { t } from '@/i18n';
+import { rotuloDoOds } from '@/lib/rotulos';
 
 export function generateStaticParams() {
   return INVESTORS.map((i) => ({ id: i.id }));
@@ -118,7 +119,7 @@ export default async function InvestidorDetalhePage({
             {inv.ods.map((o) => (
               <div key={o} className="flex items-center gap-2">
                 <span className="w-7 h-7 rounded-full bg-green-100 text-green-700 text-xs font-bold flex items-center justify-center shrink-0">{o}</span>
-                <span className="text-sm text-gray-700">{ODS_NOME[o] ?? `ODS ${o}`}</span>
+                <span className="text-sm text-gray-700">{ODS_NOME[o] ?? rotuloDoOds(o)}</span>
               </div>
             ))}
           </div>
@@ -152,7 +153,7 @@ export default async function InvestidorDetalhePage({
                     match === 2 ? 'bg-yellow-100 text-yellow-700' :
                     'bg-gray-100 text-gray-500'
                   }`}>
-                    {match >= 3 ? '🔥 Alto' : match === 2 ? t('⭐ Médio') : t('Baixo')}
+                    {match >= 3 ? t('🔥 Alto') : match === 2 ? t('⭐ Médio') : t('Baixo')}
                   </span>
                 </div>
               </div>

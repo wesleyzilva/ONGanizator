@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { clearUser, getUser, getPerspective, setPerspective, UserProfile, Perspective, PERSPECTIVE_OPTIONS } from '@/lib/mockAuth';
 import { PERSPECTIVE_LABELS } from '@/lib/perspective';
 import { t } from '@/i18n';
+import { rotuloDoPapel } from '@/lib/rotulos';
 
 function PerfilIcone({ value }: { value: Perspective }) {
   const Icone = PERSPECTIVE_LABELS[value].Icon;
@@ -119,7 +120,7 @@ export default function ProfilePage() {
                 </div>
                 <div className="rounded-3xl border border-gray-100 bg-gray-50 p-5">
                   <p className="text-xs uppercase tracking-[0.25em] text-gray-500">{t('Perfil')}</p>
-                  <p className="mt-2 text-lg font-semibold text-gray-900">{user.role}</p>
+                  <p className="mt-2 text-lg font-semibold text-gray-900">{rotuloDoPapel(user.role)}</p>
                   <p className="text-sm text-gray-500">{t('Seu acesso base para o sistema')}</p>
                 </div>
               </div>

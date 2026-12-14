@@ -120,7 +120,7 @@ export default function ParaProfissionaisPage() {
       {/* Hero */}
       <div className="text-center space-y-3 py-6">
         <h1 className="text-3xl font-bold text-slate-800">
-          {`${MARCA.nome} para `}<span className="text-indigo-600">{t('Profissionais')}</span>
+          {t('{0} para', MARCA.nome)}{' '}<span className="text-indigo-600">{t('Profissionais')}</span>
         </h1>
         <p className="text-slate-500 text-lg max-w-2xl mx-auto">
           {t('Uma plataforma construída para advogados e contadores que trabalham com o terceiro setor — centraliza prospecção, compliance, validação financeira e geração de relatórios.')}

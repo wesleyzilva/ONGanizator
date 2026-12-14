@@ -4393,3 +4393,41 @@ Reportagens
 | P-36 | Números não conferidos: organizações de Pato Branco e do Sudoeste no Mapa das OSCs; Lei de Incentivo ao Esporte em 2023 e em 2026; BISC de 2023; investimento de impacto depois de 2021 | Pesquisa | Aberta |
 | P-37 | Fontes secundárias a trocar pela primária: Pesquisa Doação Brasil 2024 (lida em Nossa Causa e Forbes), BISC 2026 (detalhes lidos no Observatório do 3º Setor) e Lei Complementar 227/2026 (lida em escritórios de advocacia) | Pesquisa | Aberta |
 | P-38 | Modelos para a validação ainda não existem: termo de consentimento, roteiro por público e carta de intenção | Produto | Aberta |
+
+## 2026-12-14 — Telas em português e em inglês (branch `claude/telas-em-dois-idiomas`, ainda não publicada)
+
+### Decisões arquiteturais
+
+| # | Decisão | Justificativa |
+|---|---|---|
+| D-48 | O idioma é escolhido na construção (`NEXT_PUBLIC_IDIOMA`), como a identidade. `npm run build --workspace=apps/web` constrói duas vezes: português em `out/` e inglês em `out/en/`. O botão PT \| EN é um link para a mesma página no outro site | O site é estático, sem servidor para escolher idioma. A página já sai pronta, sem piscar, e o arquivo de publicação (`deploy.yml`) não muda |
+| D-49 | Sem biblioteca de idiomas. O texto de tela é escrito em português dentro de `t()`, e a chave da tradução é o próprio texto (`apps/web/src/i18n/en.json`) | Uma pessoa mantém: a tela continua legível em português e não entra dependência nova. O teste acusa texto fora de `t()`, tradução que falta e tradução sem uso |
+| D-50 | Regra de negócio e dados de exemplo continuam em português. `dados(...)` traduz ao aparecer, e não traduz o que tem forma de chave (minúsculas, sem espaço), com exceção da propriedade `unidade` | A chave serve para comparar e para indexar (`status === 'pendente'`). Traduzida, ela quebra a lógica só no site em inglês. Aconteceu no meio do trabalho e virou teste |
+| D-51 | Chave técnica aparece na tela por um rótulo de `apps/web/src/lib/rotulos.ts`. O texto que a regra de match devolve pronto é montado de novo no idioma da tela por `rotuloDoMatch`. `t(variavel)` deixa de existir (teto 0) | O teste só consegue conferir a tradução de texto fixo. Os rótulos ficam em um lugar só |
+| D-52 | O que é igual nos dois idiomas (nome de pessoa, organização, cidade, lei, plano e fonte) mora em `apps/web/src/i18n/iguais.json`, e não em `en.json` | Separa "não precisa traduzir" de "ficou sem traduzir". O teste acusa entrada que saiu do código |
+| D-53 | Nenhuma tela escreve a raiz do site. `caminhoSemRaiz` e `enderecoNoIdioma` (`apps/web/src/i18n`) dão o caminho da página e o endereço no outro idioma | A raiz muda com o idioma (`/ONGanizator` e `/ONGanizator/en`). A raiz escrita à mão em `Shell.tsx` deixava o site em inglês inteiro em branco |
+| D-54 | Inglês com a grafia dos Estados Unidos. Os valores continuam em reais, com número e data no formato do idioma (`LOCALE`). Nome próprio e citação de lei não se traduzem | Uma grafia só no produto e nos documentos (D-46). O produto opera no Brasil: converter moeda inventaria número |
+| D-55 | Frase com contagem leva o número dentro do texto, com singular e plural em chaves separadas (`'{0} projeto'` e `'{0} projetos'`) | Plural montado na tela ("palavra" + "s") não funciona em inglês. Corrigiu também "1 projetos" no painel em português |
+
+### Validações executadas
+
+| Data | Item | Resultado |
+|---|---|---|
+| 2026-12-14 | `npm test` | 202 testes, 0 falhas (18 dos idiomas) |
+| 2026-12-14 | `npm run build --workspace=apps/web` | Sem erros: 107 páginas em `out/` e 107 em `out/en/`, com `painel.html` nas duas |
+| 2026-12-14 | Português contra a construção de antes dos idiomas, em navegador | 106 páginas, 104 iguais. Diferem `/painel`, que mudou de propósito (D-40), e `/`, em quatro etiquetas: "1 projetos" virou "1 projeto" (D-55). Diagnóstico 15 de 15, onboarding 18 de 18 e calculadora 37 de 37 iguais. Erros de console: 166 e 166 |
+| 2026-12-14 | Inglês contra português, em navegador | 531 estados: 105 páginas, o diagnóstico, o onboarding, a calculadora nos seis mecanismos, os cinco passos do cadastro de projeto e 237 estados depois de um clique em cada botão. Nenhuma tela com números diferentes entre os idiomas, nenhuma com quantidade de linhas diferente e nenhuma falha de percurso |
+| 2026-12-14 | Palavra por palavra | Nas 2.450 linhas distintas do site em inglês, toda palavra vem de uma tradução, da lista de iguais ou dos textos da identidade em inglês. O que sobra é e-mail, endereço, código de documento, nome de fonte e nome de arquivo |
+| 2026-12-14 | Telas em inglês, olhadas | Entrada, painel, financiador com match, incentivos, projeto e contabilidade a 1280 px; entrada, painel e match a 390 px |
+| 2026-12-14 | Defeitos achados com o site aberto, e não pelo teste | (1) Site em inglês em branco, pela raiz escrita à mão em `Shell.tsx`. (2) Chave de situação traduzida nos dados, o que quebraria a lógica em inglês. (3) Chave crua na tela: frequência, tipo de módulo, tipo de lançamento, papel e situação. (4) "ODS" mais o número virava "SDGs 13". (5) Plural montado na tela: "6 mechanisms founds". Todos corrigidos; (1), (2) e (3) ganharam teste |
+| 2026-12-14 | Teste de quebra de propósito | Desfeitas duas correções de chave crua, o teste novo acusa as duas. Refeitas, passa |
+
+### Pendências abertas
+
+| # | Item | Tipo | Status |
+|---|---|---|---|
+| P-39 | O inglês das telas foi traduzido com IA e ainda não passou por alguém fluente (1.831 textos em `en.json`). O teste confere que a tradução existe, não que está boa | Produto | Aberta |
+| P-40 | Rótulo que falta em `lib/rotulos.ts` mostra a própria chave. O teste vê a chave escrita direto na tela, mas não vê o rótulo que falta nem a reserva de um mapa (`MAPA[x] ?? x`) | Teste | Aberta |
+| P-41 | No português, alguns rótulos ainda aparecem como a chave, sem acento: "Tracao", "Governanca", "Capacidade Execucao", "aprovado_para_prospeccao". Ficaram como estavam para o português não mudar nesta entrega. Agora a correção é uma linha por rótulo em `lib/rotulos.ts` | Texto | Aberta |
+| P-42 | O que só aparece depois de dois ou mais cliques, fora dos quatro fluxos percorridos, não foi conferido em inglês | Teste | Aberta |
+| P-43 | A varredura em navegador (inglês contra português, palavra por palavra) roda fora do repositório e não entra em `npm test` | Teste | Aberta |

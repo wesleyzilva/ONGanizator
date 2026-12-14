@@ -2,6 +2,7 @@ import { api } from '@/lib/api';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import Link from 'next/link';
 import { LOCALE, t } from '@/i18n';
+import { rotuloDoOds } from '@/lib/rotulos';
 
 export default async function MarketplacePage() {
   const { data } = await api.projetos({ status: 'ativo' });
@@ -21,7 +22,7 @@ export default async function MarketplacePage() {
       <div className="flex gap-2 flex-wrap">
         <select className="text-sm border border-gray-200 rounded-lg px-3 py-2 bg-white">
           <option>{t('Todos os ODS')}</option>
-          {[3,6,8,9,12,13,15].map(o => <option key={o}>{t('ODS')} {o}</option>)}
+          {[3,6,8,9,12,13,15].map(o => <option key={o}>{rotuloDoOds(o)}</option>)}
         </select>
         <select className="text-sm border border-gray-200 rounded-lg px-3 py-2 bg-white">
           <option>{t('Todos os estados')}</option>
@@ -58,7 +59,7 @@ export default async function MarketplacePage() {
                 <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between">
                   <div className="flex gap-1 flex-wrap">
                     {p.ods.map((o: number) => (
-                      <span key={o} className="badge bg-green-50 text-green-700">{t('ODS')} {o}</span>
+                      <span key={o} className="badge bg-green-50 text-green-700">{rotuloDoOds(o)}</span>
                     ))}
                   </div>
                   <span className="text-xs text-gray-500">{p.beneficiarios.toLocaleString(LOCALE)} {t('benef.')}</span>

@@ -29,9 +29,9 @@ const SEMAFORO_STYLES: Record<Semaforo, string> = {
 };
 
 const SEMAFORO_LABEL: Record<Semaforo, string> = {
-  verde:    '● Pronto',
+  verde:    t('● Pronto'),
   amarelo:  t('● Pendência'),
-  vermelho: '● Risco',
+  vermelho: t('● Risco'),
 };
 
 const TIPO_LABEL: Record<string, string> = {
@@ -59,7 +59,7 @@ const COLUNAS: { key: string; label: string; cor: string; leads: Lead[] }[] = [
         id: 'l-001',
         financiador: 'Empresa Consciente S.A.',
         tipo: 'empresa',
-        projeto: 'Rota Verde Reciclagem',
+        projeto: t('Rota Verde Reciclagem'),
         ong: 'Recicla Solidária',
         ticket: 200_000,
         semaforo: 'amarelo',
@@ -88,7 +88,7 @@ const COLUNAS: { key: string; label: string; cor: string; leads: Lead[] }[] = [
         id: 'l-003',
         financiador: 'Instituto Impacto Brasil',
         tipo: 'instituto',
-        projeto: 'Alfabetização Digital',
+        projeto: t('Alfabetização Digital'),
         ong: 'EduImpacto Social',
         ticket: 80_000,
         semaforo: 'verde',
@@ -99,7 +99,7 @@ const COLUNAS: { key: string; label: string; cor: string; leads: Lead[] }[] = [
         id: 'l-004',
         financiador: 'Investidor Social Demo',
         tipo: 'pessoa_fisica',
-        projeto: 'Cozinhas Comunitárias',
+        projeto: t('Cozinhas Comunitárias'),
         ong: 'Raízes Comunitárias',
         ticket: 20_000,
         semaforo: 'vermelho',
@@ -117,7 +117,7 @@ const COLUNAS: { key: string; label: string; cor: string; leads: Lead[] }[] = [
         id: 'l-005',
         financiador: 'Fundação Horizonte Verde',
         tipo: 'fundacao',
-        projeto: 'Adote uma Nascente',
+        projeto: t('Adote uma Nascente'),
         ong: 'Instituto Pantanal Vivo',
         ticket: 400_000,
         semaforo: 'verde',
@@ -128,7 +128,7 @@ const COLUNAS: { key: string; label: string; cor: string; leads: Lead[] }[] = [
         id: 'l-006',
         financiador: 'Empresa Consciente S.A.',
         tipo: 'empresa',
-        projeto: 'Plataforma de Renda Social',
+        projeto: t('Plataforma de Renda Social'),
         ong: 'Social Tech Impacto',
         ticket: 200_000,
         semaforo: 'amarelo',
@@ -146,7 +146,7 @@ const COLUNAS: { key: string; label: string; cor: string; leads: Lead[] }[] = [
         id: 'l-007',
         financiador: 'Instituto Impacto Brasil',
         tipo: 'instituto',
-        projeto: 'Brigadas do Pantanal',
+        projeto: t('Brigadas do Pantanal'),
         ong: 'Brigadas do Pantanal',
         ticket: 300_000,
         semaforo: 'verde',
@@ -158,7 +158,7 @@ const COLUNAS: { key: string; label: string; cor: string; leads: Lead[] }[] = [
         id: 'l-008',
         financiador: 'Empresa Consciente S.A.',
         tipo: 'empresa',
-        projeto: 'Banco de Sementes Nativas',
+        projeto: t('Banco de Sementes Nativas'),
         ong: 'Sementes do Cerrado',
         ticket: 60_000,
         semaforo: 'vermelho',
@@ -226,7 +226,7 @@ function LeadCard({ lead }: { lead: Lead }) {
       {/* resultado */}
       {lead.resultado && (
         <div className={`rounded-xl px-3 py-2 text-xs font-semibold ${lead.resultado === 'aprovado' ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
-          {lead.resultado === 'aprovado' ? t('✅ Aporte aprovado') : '✗ Recusado'}
+          {lead.resultado === 'aprovado' ? t('✅ Aporte aprovado') : t('✗ Recusado')}
         </div>
       )}
 

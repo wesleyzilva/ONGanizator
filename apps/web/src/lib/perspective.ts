@@ -43,7 +43,7 @@ export interface NavGroup {
 
 export const PERSPECTIVE_LABELS: Record<Perspective, { title: string; subtitle: string; Icon: LucideIcon }> = {
   adm:       { title: t('Administrador'),       subtitle: t('Visão completa de governança e operação'),                   Icon: Settings },
-  ong:       { title: 'ONG',                 subtitle: t('Projetos, selos, evidências e prestação de contas'),         Icon: HeartHandshake },
+  ong:       { title: t('ONG'),              subtitle: t('Projetos, selos, evidências e prestação de contas'),         Icon: HeartHandshake },
   investidor:{ title: t('Investidor'),          subtitle: t('Decisão de aporte com clareza, risco e contrapartida'),      Icon: HandCoins },
   advogado:  { title: t('Advogado'),            subtitle: t('Prospecção de financiadores, compliance e contratos'),       Icon: Scale },
   contador:  { title: t('Contador'),            subtitle: t('Validação financeira, comprovantes e prestação de contas'),  Icon: Calculator },
@@ -121,7 +121,7 @@ export function getMenuGroupsForPerspective(perspective: Perspective): NavGroup[
 }
 
 /**
- * Diz se o perfil pode abrir o caminho (já sem o basePath /ONGanizator).
+ * Diz se o perfil pode abrir o caminho (já sem a raiz do site: use caminhoSemRaiz, de src/i18n).
  * Vale para subrotas: '/projetos/123' é permitido a quem tem '/projetos'.
  */
 export function isRouteAllowed(perspective: Perspective, pathname: string): boolean {

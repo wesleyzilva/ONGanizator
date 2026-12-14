@@ -2,6 +2,7 @@ import { INVESTORS, ORGS, PROJECTS } from '@/lib/mockData';
 import { calcularScoreMatch, FAIXAS_MATCH } from '@onganizator/shared';
 import Link from 'next/link';
 import { LOCALE, t } from '@/i18n';
+import { CRITERIOS_DO_MATCH, rotuloDoMatch, rotuloDoOds } from '@/lib/rotulos';
 
 export function generateStaticParams() {
   return INVESTORS.map((i) => ({ id: i.id }));
@@ -88,7 +89,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
               <div><p className="text-xs text-gray-400">{t('Ticket máximo')}</p><p className="font-semibold text-gray-800">{fmt(inv.ticketMax)}</p></div>
               <div>
                 <p className="text-xs text-gray-400 mb-1">{t('ODS de interesse')}</p>
-                <div className="flex flex-wrap gap-1">{inv.ods.map((o: number) => <span key={o} className="text-xs px-1.5 py-0.5 bg-green-50 text-green-700 rounded font-medium">{t('ODS')} {o}</span>)}</div>
+                <div className="flex flex-wrap gap-1">{inv.ods.map((o: number) => <span key={o} className="text-xs px-1.5 py-0.5 bg-green-50 text-green-700 rounded font-medium">{rotuloDoOds(o)}</span>)}</div>
               </div>
               <div>
                 <p className="text-xs text-gray-400 mb-1">{t('Regiões alvo')}</p>
@@ -164,7 +165,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
                         <p className="text-xs text-gray-400 mt-0.5">{org?.nomeFantasia} · {projeto.cidade}, {projeto.estado}</p>
                       </div>
                       <div className="flex gap-2 shrink-0">
-                        {projeto.ods.map((o: number) => <span key={o} className="text-xs px-1.5 py-0.5 bg-green-50 text-green-700 rounded font-medium">{t('ODS')} {o}</span>)}
+                        {projeto.ods.map((o: number) => <span key={o} className="text-xs px-1.5 py-0.5 bg-green-50 text-green-700 rounded font-medium">{rotuloDoOds(o)}</span>)}
                       </div>
                     </div>
 
@@ -175,10 +176,10 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
                       {Object.entries(breakdown).map(([key, val]) => (
                         <div key={key} className="space-y-0.5">
                           <div className="flex justify-between text-xs">
-                            <span className="text-gray-500 capitalize">{key}</span>
+                            <span className="text-gray-500 capitalize">{CRITERIOS_DO_MATCH[key] ?? key}</span>
                           </div>
                           <MatchBar score={val.score} max={val.max} />
-                          <p className="text-[10px] text-gray-400 leading-tight">{val.label}</p>
+                          <p className="text-[10px] text-gray-400 leading-tight">{rotuloDoMatch(val.label)}</p>
                         </div>
                       ))}
                     </div>

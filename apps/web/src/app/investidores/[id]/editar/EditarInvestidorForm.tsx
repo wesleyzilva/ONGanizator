@@ -112,7 +112,7 @@ export default function EditarInvestidorForm({ id }: { id: string }) {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {[
               { v: 'impacto', l: t('🌱 Impacto social') },
-              { v: 'retorno', l: '📈 Retorno + impacto' },
+              { v: 'retorno', l: t('📈 Retorno + impacto') },
               { v: 'esg', l: t('♻️ Compliance ESG') },
             ].map(o => (
               <label key={o.v} className={`flex items-center gap-2 px-3 py-2 rounded-lg border cursor-pointer text-xs transition-colors ${form.prioridade === o.v ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-gray-200 hover:bg-gray-50'}`}>

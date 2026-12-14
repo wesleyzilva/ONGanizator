@@ -1,4 +1,5 @@
 import { t } from '@/i18n';
+import { rotuloDaSituacao } from '@/lib/rotulos';
 
 type Severidade = 'Alta' | 'Média' | 'Baixa';
 type StatusRisco = 'pendente' | 'em regularização' | 'em monitoramento' | 'resolvido';
@@ -153,7 +154,7 @@ export default function RiscoPage() {
                       <span
                         className={`text-xs px-2 py-0.5 rounded-full font-medium ${STATUS_CLS[item.status]}`}
                       >
-                        {t(item.status)}
+                        {rotuloDaSituacao(item.status)}
                       </span>
                     </div>
                     <p className="text-xs text-gray-500">

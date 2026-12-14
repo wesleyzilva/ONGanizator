@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { LOCALE, t } from '@/i18n';
+import { rotuloDaFrequencia, rotuloDoOds } from '@/lib/rotulos';
 
 const STEPS = [
   { id: 1, titulo: t('Dados Básicos'), icon: '📋' },
@@ -242,7 +243,7 @@ export default function NovoProjetoPage() {
                   dados.ods.includes(o.num) ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-gray-200 hover:bg-gray-50'
                 }`}>
                   <input type="checkbox" className="hidden" checked={dados.ods.includes(o.num)} onChange={() => toggleOds(o.num)} />
-                  <span className="font-bold">{t('ODS')} {o.num}</span>
+                  <span className="font-bold">{rotuloDoOds(o.num)}</span>
                   <span className="text-gray-500 truncate">{o.label}</span>
                 </label>
               ))}
@@ -288,7 +289,7 @@ export default function NovoProjetoPage() {
                       <input type="checkbox" className="hidden" checked={obj.ods.includes(o.num)}
                         onChange={() => updateItem(setObjetivos, idx, 'ods',
                           obj.ods.includes(o.num) ? obj.ods.filter(x => x !== o.num) : [...obj.ods, o.num])} />
-                      {t('ODS')} {o.num}
+                      {rotuloDoOds(o.num)}
                     </label>
                   ))}
                 </div>
@@ -354,7 +355,7 @@ export default function NovoProjetoPage() {
               <Field label={t('Frequência de medição')}>
                 <select className={inputCls} value={m.frequencia}
                   onChange={e => updateItem(setMetas, idx, 'frequencia', e.target.value)}>
-                  {FREQUENCIAS.map(f => <option key={f}>{f}</option>)}
+                  {FREQUENCIAS.map(f => <option key={f} value={f}>{rotuloDaFrequencia(f)}</option>)}
                 </select>
               </Field>
             </div>

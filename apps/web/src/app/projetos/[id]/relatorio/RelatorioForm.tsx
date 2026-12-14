@@ -164,7 +164,7 @@ export default function NovoRelatorioPage({ projetoId }: { projetoId: string }) 
             </Field>
             <div className="flex gap-2 items-end">
               <Field label={idx === 0 ? tr('Unidade') : ''}>
-                <input className={inputCls} placeholder="unid." value={ind.unidade}
+                <input className={inputCls} placeholder={tr('unid.')} value={ind.unidade}
                   onChange={e => updateInd(idx, 'unidade', e.target.value)} />
               </Field>
               {idx > 0 && (
@@ -247,7 +247,7 @@ export default function NovoRelatorioPage({ projetoId }: { projetoId: string }) 
                   onChange={e => updateEv(idx, 'tipo', e.target.value)}>
                   {TIPOS_EVIDENCIA.map(t => (
                     <option key={t} value={t}>
-                      {t === 'foto' ? '📸 Foto' : t === 'video' ? tr('🎥 Vídeo') : '📄 Documento'}
+                      {t === 'foto' ? tr('📸 Foto') : t === 'video' ? tr('🎥 Vídeo') : tr('📄 Documento')}
                     </option>
                   ))}
                 </select>

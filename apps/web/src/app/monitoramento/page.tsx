@@ -158,7 +158,7 @@ export default async function MonitoramentoPage() {
                     <p className="text-xs text-gray-400">{r.periodo}</p>
                   </div>
                   <span className={`badge text-xs ${r.status === 'publicado' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}`}>
-                    {r.status === 'publicado' ? '✓ Publicado' : t('Em elaboração')}
+                    {r.status === 'publicado' ? t('✓ Publicado') : t('Em elaboração')}
                   </span>
                 </div>
                 <p className="text-xs text-gray-600 leading-relaxed mb-4">{r.resumo}</p>

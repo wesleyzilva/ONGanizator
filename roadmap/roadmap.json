@@ -18,6 +18,10 @@
         "conferir": { "pt": "[Demonstração](https://wesleyzilva.github.io/ONGanizator/)", "en": "[Demo](https://wesleyzilva.github.io/ONGanizator/)" }
       },
       {
+        "feito": { "pt": "Telas em português e em inglês, com a troca no topo de cada tela", "en": "Screens in Portuguese and in English, with the switch at the top of every screen" },
+        "conferir": { "pt": "[Demonstração em inglês](https://wesleyzilva.github.io/ONGanizator/en/)", "en": "[English demo](https://wesleyzilva.github.io/ONGanizator/en/)" }
+      },
+      {
         "feito": { "pt": "Regras de negócio em um lugar só, com teste", "en": "Business rules in one place, with tests" },
         "conferir": { "pt": "`npm test`", "en": "`npm test`" }
       },
@@ -699,7 +703,7 @@
           "tema": { "pt": "Produto apresentável", "en": "A presentable product" },
           "objetivo": { "pt": "Qualquer pessoa entende o produto em cinco minutos, em português ou em inglês", "en": "Anyone understands the product in five minutes, in Portuguese or in English" },
           "krs": [
-            { "texto": { "pt": "Todas as telas da demonstração nos dois idiomas, com a troca no topo", "en": "Every demo screen in both languages, with the switch at the top" }, "situacao": "andamento" },
+            { "texto": { "pt": "Todas as telas da demonstração nos dois idiomas, com a troca no topo", "en": "Every demo screen in both languages, with the switch at the top" }, "situacao": "feito" },
             { "texto": { "pt": "Página pública para investidores, com a fonte de cada número", "en": "A public page for investors, with the source of every number" }, "situacao": "a_fazer" },
             { "texto": { "pt": "Pesquisa de marca no INPI e de domínio feita para o nome", "en": "Trademark (INPI) and domain search done for the name" }, "situacao": "founder" }
           ]
@@ -1502,7 +1506,8 @@
         { "acao": { "pt": "Escolher a organização social do Sudoeste que assina o projeto social, se esse for o caminho", "en": "Choose the social organization in the southwest that signs the social project, if that is the route" }, "dono": "founder", "situacao": "pendente" },
         { "acao": { "pt": "Escolher o edital alvo: PIPE Jornada Tecnológica, com prazo em janeiro, ou PIPE Fase 1, sem prazo", "en": "Choose the target call: PIPE Jornada Tecnológica, with a January deadline, or PIPE Fase 1, with none" }, "dono": "founder", "situacao": "pendente" },
         { "acao": { "pt": "Aprovar o desenho de pagamentos e a via da taxa: cobrança separada ou repasse dividido no provedor", "en": "Approve the payments design and the fee route: separate billing or split payout at the provider" }, "dono": "founder", "situacao": "pendente" },
-        { "acao": { "pt": "Revisar a carta do founder e os textos da identidade, que foram ao ar como rascunho", "en": "Review the founder's note and the identity texts, which went live as drafts" }, "dono": "founder", "situacao": "pendente" }
+        { "acao": { "pt": "Revisar a carta do founder e os textos da identidade, que foram ao ar como rascunho", "en": "Review the founder's note and the identity texts, which went live as drafts" }, "dono": "founder", "situacao": "pendente" },
+        { "acao": { "pt": "Passar o inglês das telas por alguém fluente antes da primeira conversa com investidor de fora: a tradução foi feita com IA", "en": "Have a fluent reader go over the English screens before the first conversation with a foreign investor: the translation was done with AI" }, "dono": "founder", "situacao": "pendente" }
       ]
     },
     {

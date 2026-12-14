@@ -10,7 +10,7 @@ export default async function OrganizacoesPage() {
   const { data } = await api.organizacoes();
 
   const tipoLabel: Record<string, string> = {
-    ong: 'ONG',
+    ong: t('ONG'),
     cooperativa: t('Cooperativa'),
     negocio_social: t('Negócio Social'),
   };

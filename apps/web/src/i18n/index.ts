@@ -52,18 +52,31 @@ export function t(texto: string, ...valores: unknown[]): string {
 /** O mesmo t(), para o arquivo que já usa o nome "t" para outra coisa. */
 export const tr: typeof t = t;
 
-/** Traduz todo texto de um dado (lista ou objeto), sem tocar nas chaves, números e datas. */
+/** Chave técnica: minúsculas sem espaço e sem acento, como 'ativo', 'em_andamento' ou 'prj-001'. */
+const CHAVE_TECNICA = /^[a-z0-9_\-./]+$/;
+
+/** Propriedades dos dados de exemplo cujo valor aparece na tela mesmo quando é uma palavra minúscula. */
+export const PROPS_DE_TEXTO: ReadonlySet<string> = new Set(['unidade']);
+
+/**
+ * Traduz todo texto de um dado (lista ou objeto), sem tocar nas chaves, números e datas.
+ * Chave técnica fica como está, mesmo que exista no dicionário: o código compara e procura por ela.
+ * Quem mostra uma chave na tela usa um rótulo de lib/rotulos.ts.
+ */
 export function traduzirDados<T>(valor: T, idioma: Idioma): T {
   if (idioma === 'pt') return valor;
-  const visitar = (item: unknown): unknown => {
-    if (typeof item === 'string') return DICIONARIO[item] ?? item;
-    if (Array.isArray(item)) return item.map(visitar);
+  const visitar = (item: unknown, prop: string | null): unknown => {
+    if (typeof item === 'string') {
+      const ehTexto = !CHAVE_TECNICA.test(item) || (prop !== null && PROPS_DE_TEXTO.has(prop));
+      return ehTexto ? (DICIONARIO[item] ?? item) : item;
+    }
+    if (Array.isArray(item)) return item.map((v) => visitar(v, prop));
     if (item && typeof item === 'object' && Object.getPrototypeOf(item) === Object.prototype) {
-      return Object.fromEntries(Object.entries(item).map(([chave, v]) => [chave, visitar(v)]));
+      return Object.fromEntries(Object.entries(item).map(([chave, v]) => [chave, visitar(v, chave)]));
     }
     return item;
   };
-  return visitar(valor) as T;
+  return visitar(valor, null) as T;
 }
 
 /** Para os dados de exemplo: `export const PROJETOS = dados([...])`. */
@@ -73,8 +86,22 @@ export function dados<T>(valor: T): T {
 
 const RAIZ_DO_SITE = process.env.NEXT_PUBLIC_RAIZ_DO_SITE ?? '';
 
+/** Raiz do site de um idioma: a do site em português, e a mesma com /en em inglês. */
+export function raizDoIdioma(idioma: Idioma = IDIOMA, raiz: string = RAIZ_DO_SITE): string {
+  return idioma === 'en' ? `${raiz}/en` : raiz;
+}
+
 /** Endereço da mesma página no site do outro idioma. `caminho` vem sem a raiz do site, como em usePathname(). */
 export function enderecoNoIdioma(caminho: string, idioma: Idioma, raiz: string = RAIZ_DO_SITE): string {
-  const base = idioma === 'en' ? `${raiz}/en` : raiz;
-  return `${base}${caminho.startsWith('/') ? caminho : `/${caminho}`}`;
+  return `${raizDoIdioma(idioma, raiz)}${caminho.startsWith('/') ? caminho : `/${caminho}`}`;
+}
+
+/**
+ * Tira a raiz do site de um endereço do navegador: o que sobra é o caminho dentro do app,
+ * o mesmo nos dois idiomas. É por ele que se decide quem pode abrir a página.
+ */
+export function caminhoSemRaiz(endereco: string, idioma: Idioma = IDIOMA, raiz: string = RAIZ_DO_SITE): string {
+  const base = raizDoIdioma(idioma, raiz);
+  const dentro = base !== '' && (endereco === base || endereco.startsWith(`${base}/`));
+  return (dentro ? endereco.slice(base.length) : endereco) || '/';
 }

@@ -1,6 +1,7 @@
 import { api } from '@/lib/api';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { LOCALE, t } from '@/i18n';
+import { rotuloDoOds } from '@/lib/rotulos';
 
 export default async function ImpactoPage() {
   const resumo = await api.impactoResumo();
@@ -43,7 +44,7 @@ export default async function ImpactoPage() {
             .sort((a, b) => Number(b[1]) - Number(a[1]))
             .map(([ods, count]) => (
               <div key={ods} className="flex items-center justify-between bg-brand-50 rounded-lg px-4 py-3">
-                <span className="text-sm font-semibold text-brand-800">{ods}</span>
+                <span className="text-sm font-semibold text-brand-800">{rotuloDoOds(ods)}</span>
                 <span className="badge bg-brand-100 text-brand-700">{String(count)}</span>
               </div>
             ))}

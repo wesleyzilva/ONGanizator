@@ -6,29 +6,29 @@
 
 import temas from '../../../design/temas.json';
 import { contraste } from '../../../design/tokens';
-import { IDENTIDADES, MARCA, type IdIdentidade } from '@/lib/brand';
+import { IDENTIDADES, MARCA, montarMarca, type IdIdentidade } from '@/lib/brand';
 import { Pagina } from '@/components/ui/Pagina';
 import { Cartao } from '@/components/ui/Cartao';
 import { Botao } from '@/components/ui/Botao';
 import { Etiqueta } from '@/components/ui/Etiqueta';
-import { t } from '@/i18n';
+import { IDIOMA, t } from '@/i18n';
 
 type Tema = (typeof temas)[keyof typeof temas];
 
 // Classes escritas por extenso: o Tailwind só gera as que encontra no código.
 const ESCALAS = [
   {
-    nome: 'Marca',
+    nome: t('Marca'),
     token: 'brand',
     passos: ['bg-brand-50', 'bg-brand-100', 'bg-brand-200', 'bg-brand-300', 'bg-brand-400', 'bg-brand-500', 'bg-brand-600', 'bg-brand-700', 'bg-brand-800', 'bg-brand-900'],
   },
   {
-    nome: 'Destaque',
+    nome: t('Destaque'),
     token: 'accent',
     passos: ['bg-accent-50', 'bg-accent-100', 'bg-accent-200', 'bg-accent-300', 'bg-accent-400', 'bg-accent-500', 'bg-accent-600', 'bg-accent-700', 'bg-accent-800', 'bg-accent-900'],
   },
   {
-    nome: 'Neutros',
+    nome: t('Neutros'),
     token: 'gray',
     passos: ['bg-gray-50', 'bg-gray-100', 'bg-gray-200', 'bg-gray-300', 'bg-gray-400', 'bg-gray-500', 'bg-gray-600', 'bg-gray-700', 'bg-gray-800', 'bg-gray-900'],
   },
@@ -82,8 +82,8 @@ export default function IdentidadePage() {
                   {emUso && <Etiqueta tom="marca">{t('em uso')}</Etiqueta>}
                 </div>
 
-                <h2 className="mt-6 max-w-[18ch] text-3xl font-bold leading-[1.12] tracking-tight">{identidade.chamada}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-gray-600">{tema.ideia}</p>
+                <h2 className="mt-6 max-w-[18ch] text-3xl font-bold leading-[1.12] tracking-tight">{montarMarca(identidade, IDIOMA).chamada}</h2>
+                <p className="mt-3 text-sm leading-relaxed text-gray-600">{IDIOMA === 'en' ? tema.ideia_en : tema.ideia}</p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-2.5">
                   <Botao>{t('Botão principal')}</Botao>

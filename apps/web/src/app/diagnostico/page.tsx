@@ -4,6 +4,7 @@ import { DIAGNOSTICO_DIMENSOES, TRILHAS } from '@/lib/mockData';
 import { nivelPorScore, pontuarDiagnostico, pontuarDimensaoDiagnostico, type MaturityLevel } from '@onganizator/shared';
 import Link from 'next/link';
 import { LOCALE, tr } from '@/i18n';
+import { rotuloDoTipoDeConteudo } from '@/lib/rotulos';
 
 type Respostas = Record<string, boolean | null>;
 
@@ -233,7 +234,7 @@ export default function DiagnosticoPage() {
                 <span className="text-lg">{m.tipo === 'curso' ? '📚' : m.tipo === 'mentoria' ? '🤝' : '📄'}</span>
                 <div className="flex-1">
                   <p className="text-sm font-medium text-gray-900">{m.titulo}</p>
-                  <p className="text-xs text-gray-400">{m.tipo} · {m.duracao}</p>
+                  <p className="text-xs text-gray-400">{rotuloDoTipoDeConteudo(m.tipo)} · {m.duracao}</p>
                 </div>
               </div>
             ))}

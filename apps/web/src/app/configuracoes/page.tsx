@@ -55,7 +55,7 @@ export default function ConfiguracoesPage() {
           className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition"
           style={{ backgroundColor: cor.primary }}
         >
-          {saved ? '✅ Salvo!' : t('💾 Salvar configuração')}
+          {saved ? t('✅ Salvo!') : t('💾 Salvar configuração')}
         </button>
       </div>
 

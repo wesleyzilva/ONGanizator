@@ -135,7 +135,7 @@ const ROLES: { key: keyof MatrixRow; label: Role; color: string }[] = [
   { key: 'adm',       label: t('Administrador'), color: 'bg-slate-700 text-white' },
   { key: 'advogado',  label: t('Advogado'),      color: 'bg-indigo-700 text-white' },
   { key: 'contador',  label: t('Contador'),      color: 'bg-emerald-700 text-white' },
-  { key: 'ong',       label: 'ONG',           color: 'bg-green-600 text-white' },
+  { key: 'ong',       label: t('ONG'),          color: 'bg-green-600 text-white' },
   { key: 'investidor',label: t('Investidor'),    color: 'bg-amber-600 text-white' },
   { key: 'fundacao',  label: t('Fundação'),      color: 'bg-purple-700 text-white' },
 ];

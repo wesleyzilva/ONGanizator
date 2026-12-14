@@ -6,6 +6,7 @@ import Header from '@/components/layout/Header';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { getUser, getPerspective, type Perspective } from '@/lib/mockAuth';
 import { isRouteAllowed } from '@/lib/perspective';
+import { caminhoSemRaiz } from '@/i18n';
 
 /** Routes that don't require authentication and render without the app shell */
 const PUBLIC_PATHS = ['/login', '/registro'];
@@ -19,9 +20,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Strip basePath (/ONGanizator) to get the app-relative path
-    const raw = window.location.pathname;
-    const path = raw.replace(/^\/ONGanizator/, '') || '/';
+    // Tira a raiz do site (e o /en do site em inglês) para ficar com o caminho dentro do app
+    const path = caminhoSemRaiz(window.location.pathname);
 
     const publicRoute = PUBLIC_PATHS.some((p) => path === p || path.startsWith(p + '/'));
     setIsPublic(publicRoute);

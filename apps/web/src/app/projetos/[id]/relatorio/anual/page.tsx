@@ -3,6 +3,7 @@
 import { PROJECTS, SELO_CRITERIOS, getProjetoDetalhes, getContabilidadeResumo } from '@/lib/mockData';
 import Link from 'next/link';
 import { LOCALE, tr } from '@/i18n';
+import { rotuloDaFrequencia, rotuloDoOds } from '@/lib/rotulos';
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ id: p.id }));
@@ -84,7 +85,7 @@ export default async function RelatorioAnualPage({
         <div className="mt-4 flex items-center justify-between">
           <div className="flex flex-wrap gap-2">
             {projeto.ods.map((o: number) => (
-              <span key={o} className="text-xs bg-white/20 px-2 py-0.5 rounded-full font-semibold">{tr('ODS')} {o}</span>
+              <span key={o} className="text-xs bg-white/20 px-2 py-0.5 rounded-full font-semibold">{rotuloDoOds(o)}</span>
             ))}
           </div>
           <Link href={`/projetos/${id}`} className="text-xs text-brand-200 hover:text-white underline">
@@ -150,12 +151,12 @@ export default async function RelatorioAnualPage({
                 {metas.map((m: any) => {
                   const p = pct(m.realizado, m.alvo);
                   const statusCls = p >= 100 ? 'bg-green-100 text-green-700' : p >= 70 ? 'bg-blue-100 text-blue-700' : 'bg-yellow-100 text-yellow-700';
-                  const statusLabel = p >= 100 ? '✅ Atingido' : p >= 70 ? '🔄 No prazo' : tr('⚠️ Atenção');
+                  const statusLabel = p >= 100 ? tr('✅ Atingido') : p >= 70 ? tr('🔄 No prazo') : tr('⚠️ Atenção');
                   return (
                     <tr key={m.id} className="hover:bg-gray-50">
                       <td className="py-3 px-4">
                         <p className="font-medium text-gray-900">{m.descricao}</p>
-                        <p className="text-xs text-gray-400">{m.frequencia}</p>
+                        <p className="text-xs text-gray-400">{rotuloDaFrequencia(m.frequencia)}</p>
                       </td>
                       <td className="py-3 px-4 text-center text-gray-700">{m.alvo.toLocaleString(LOCALE)} {m.unidade}</td>
                       <td className="py-3 px-4 text-center font-bold text-brand-600">{m.realizado.toLocaleString(LOCALE)}</td>

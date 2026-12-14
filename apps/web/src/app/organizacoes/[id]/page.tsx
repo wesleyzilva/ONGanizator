@@ -3,6 +3,7 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 import { ORGS } from '@/lib/mockData';
 import Link from 'next/link';
 import { t } from '@/i18n';
+import { DIMENSOES_DO_SCORE, rotuloDoOds } from '@/lib/rotulos';
 
 export function generateStaticParams() {
   return ORGS.map(o => ({ id: o.id }));
@@ -18,7 +19,7 @@ export default async function OrgDetalhe({ params }: { params: Promise<{ id: str
   if (!org) return <div className="p-8 text-gray-500">{t('Organização não encontrada.')}</div>;
 
   const tipoLabel: Record<string, string> = {
-    ong: 'ONG', cooperativa: t('Cooperativa'), negocio_social: t('Negócio Social'),
+    ong: t('ONG'), cooperativa: t('Cooperativa'), negocio_social: t('Negócio Social'),
   };
 
   return (
@@ -57,7 +58,7 @@ export default async function OrgDetalhe({ params }: { params: Promise<{ id: str
           {Object.entries(score.dimensoes).map(([dim, val]) => (
             <div key={dim}>
               <div className="flex justify-between mb-1">
-                <span className="text-sm text-gray-600 capitalize">{dim.replace(/([A-Z])/g, ' $1')}</span>
+                <span className="text-sm text-gray-600 capitalize">{DIMENSOES_DO_SCORE[dim] ?? dim.replace(/([A-Z])/g, ' $1')}</span>
                 <span className="text-sm font-semibold text-gray-800">{String(val)}</span>
               </div>
               <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
@@ -75,7 +76,7 @@ export default async function OrgDetalhe({ params }: { params: Promise<{ id: str
         <h2 className="font-semibold text-gray-800 mb-3">{t('ODS Relacionados')}</h2>
         <div className="flex flex-wrap gap-2">
           {org.ods.map((o: number) => (
-            <span key={o} className="badge bg-brand-50 text-brand-700">{t('ODS')} {o}</span>
+            <span key={o} className="badge bg-brand-50 text-brand-700">{rotuloDoOds(o)}</span>
           ))}
         </div>
       </div>

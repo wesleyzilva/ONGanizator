@@ -1,6 +1,7 @@
 import { LANCAMENTOS, getContabilidadeResumo } from '@/lib/mockData';
 import Link from 'next/link';
 import { LOCALE, t } from '@/i18n';
+import { rotuloDoTipoDeLancamento } from '@/lib/rotulos';
 
 const TIPO_COLOR: Record<string, string> = {
   receita: 'text-green-700 bg-green-50',
@@ -147,7 +148,7 @@ export default function ContabilidadePage() {
                 <td className="py-3 px-4 text-xs text-gray-500">{l.categoria}</td>
                 <td className="py-3 px-4 text-center">
                   <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${TIPO_COLOR[l.tipo] ?? 'bg-gray-100 text-gray-600'}`}>
-                    {l.tipo}
+                    {rotuloDoTipoDeLancamento(l.tipo)}
                   </span>
                 </td>
                 <td className={`py-3 px-4 text-right font-bold ${l.tipo === 'receita' ? 'text-green-700' : l.tipo === 'despesa' ? 'text-red-600' : 'text-blue-600'}`}>
@@ -247,7 +248,7 @@ export default function ContabilidadePage() {
             {t('As demonstrações financeiras do projeto Adote uma Nascente, referentes ao exercício Jan–Dez/2024, foram examinadas e encontram-se em conformidade com os princípios contábeis aplicáveis às Organizações da Sociedade Civil. Os valores captados de R$ 312.000 estão devidamente registrados, os lançamentos possuem documentação comprobatória (NF e recibos) e o saldo disponível é consistente com o relatório de execução financeira.')}
           </p>
           <div className="flex flex-wrap gap-2 pt-2 border-t border-gray-100">
-            {[t('📄 DRE Completa'), '📊 Balancete', '📎 Comprovantes (12)', t('📤 Exportar PDF')].map((a) => (
+            {[t('📄 DRE Completa'), t('📊 Balancete'), t('📎 Comprovantes (12)'), t('📤 Exportar PDF')].map((a) => (
               <button key={a} className="text-xs px-3 py-1.5 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50">
                 {a}
               </button>

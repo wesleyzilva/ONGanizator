@@ -8,6 +8,7 @@ import {
   DEPOIMENTOS,
 } from '@/lib/mockData';
 import { LOCALE, tr } from '@/i18n';
+import { rotuloDaSituacao, rotuloDoSelo, rotuloDoTipoDeEvidencia } from '@/lib/rotulos';
 
 export const dynamic = 'force-static';
 
@@ -139,15 +140,15 @@ export default async function AuditoriaPage({ params: paramsPromise }: PageProps
             { l: tr('ID do Projeto'), v: projeto.id },
             { l: tr('Organização'), v: org?.razaoSocial ?? projeto.organizacaoNome },
             { l: 'CNPJ', v: org?.cnpj ?? '—' },
-            { l: tr('Status'), v: projeto.status },
+            { l: tr('Status'), v: rotuloDaSituacao(projeto.status) },
             { l: tr('Início'), v: fmtDate(projeto.dataInicio) },
             { l: tr('Término previsto'), v: fmtDate(projeto.dataFim) },
             { l: tr('Valor-meta'), v: fmtCurrency(projeto.valorMeta) },
             { l: tr('Captado'), v: fmtCurrency(projeto.valorCaptado) },
             { l: tr('Beneficiários'), v: projeto.beneficiarios.toLocaleString(LOCALE) },
             { l: tr('Localização'), v: `${projeto.cidade} / ${projeto.estado}` },
-            { l: tr('Selo de Maturidade'), v: projeto.selo ? `${projeto.selo.charAt(0).toUpperCase() + projeto.selo.slice(1)}` : tr('(sem selo)') },
-            { l: 'ODS', v: projeto.ods.join(', ') },
+            { l: tr('Selo de Maturidade'), v: projeto.selo ? rotuloDoSelo(projeto.selo) : tr('(sem selo)') },
+            { l: tr('ODS'), v: projeto.ods.join(', ') },
           ].map((item) => (
             <div key={item.l}>
               <div className="text-xs text-slate-400">{item.l}</div>
@@ -179,7 +180,7 @@ export default async function AuditoriaPage({ params: paramsPromise }: PageProps
                   <td className="px-4 py-3 text-slate-500 font-mono text-xs">{doc.ref}</td>
                   <td className="px-4 py-3 text-slate-500">{fmtDate(doc.data)}</td>
                   <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${statusColor(doc.status)}`}>{doc.status}</span>
+                    <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${statusColor(doc.status)}`}>{rotuloDaSituacao(doc.status)}</span>
                   </td>
                 </tr>
               ))}
@@ -243,7 +244,7 @@ export default async function AuditoriaPage({ params: paramsPromise }: PageProps
                 <div className="p-3">
                   <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-1">
                     <span>{ev.tipo === 'foto' ? '📷' : ev.tipo === 'video' ? '🎬' : '📄'}</span>
-                    <span className="capitalize">{ev.tipo}</span>
+                    <span className="capitalize">{rotuloDoTipoDeEvidencia(ev.tipo)}</span>
                   </div>
                   <div className="text-sm font-medium text-slate-700">{ev.descricao}</div>
                   {ev.url && ev.url !== '#' && (
@@ -273,7 +274,7 @@ export default async function AuditoriaPage({ params: paramsPromise }: PageProps
                   <div className="text-xs text-slate-500 mt-1">{r.resumo}</div>
                 </div>
                 <span className={`flex-shrink-0 px-2 py-0.5 rounded-full text-xs font-semibold ${r.status === 'publicado' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
-                  {r.status}
+                  {rotuloDaSituacao(r.status)}
                 </span>
               </div>
             ))}

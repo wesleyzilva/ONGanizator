@@ -1,6 +1,7 @@
 import { CAMPANHAS, getCrowdfundingStats } from '@/lib/mockData';
 import Link from 'next/link';
 import { LOCALE, t } from '@/i18n';
+import { rotuloDoOds } from '@/lib/rotulos';
 
 const TIPO_BADGE: Record<string, string> = {
   vaquinha_corporativa: t('🏢 Vaquinha Corporativa'),
@@ -119,7 +120,7 @@ export default function CrowdfundingPage() {
                   <div className="flex items-center justify-between text-xs text-gray-400">
                     <span>👥 {c.contribuicoes.toLocaleString(LOCALE)} {t('contribuições')}</span>
                     <span>⏰ {c.diasRestantes} {t('dias restantes')}</span>
-                    <span>💚 {c.ods.map(o => `ODS ${o}`).join(', ')}</span>
+                    <span>💚 {c.ods.map(o => rotuloDoOds(o)).join(', ')}</span>
                   </div>
                   <div className="flex gap-2 pt-1">
                     <button className="flex-1 py-2 bg-brand-600 text-white text-xs font-semibold rounded-lg hover:bg-brand-700 transition-colors">
