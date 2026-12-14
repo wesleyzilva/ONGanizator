@@ -144,12 +144,15 @@ If `npm test` fails, publishing stops before the build and the site stays as it 
 
 ## What comes next
 
-The full plan, phase by phase and with exit conditions, is in the **[roadmap](ROADMAP.en.md)**. In short:
+The full plan, phase by phase and with a decision gate for each, is in the **[roadmap](ROADMAP.en.md)**. The same plan exists as an [operating panel](apps/web/public/painel.html), with OKRs, squad, grant calls and budget, to present and print. In short:
 
-1. **A product that can be presented,** in Portuguese and in English.
-2. **Real data:** database, API in production, real login and a pilot with real organizations.
-3. **Revenue:** the first paying customers.
-4. **Fundraising,** to stop being a team of one.
+1. **Closeout and preparation:** a product that can be presented in Portuguese and in English, the squad on paper and the first grant proposal.
+2. **Foundation:** an incubator or tech park, students on the project and the backend design.
+3. **Real data:** database, API in production, real login and a pilot with real organizations.
+4. **Revenue and payments:** the first paying customers, and card donations without the platform touching the money.
+5. **Fundraising and scale,** to stop being a team of one.
+
+The work is done by a [squad](squad/README.md) of five roles (Architect, Dev, QA, SRE and Data), filled today by AI agents under my direction. The role cards are the same for an agent, a student on a grant or a hire.
 
 ---
 
@@ -170,6 +173,9 @@ The reference tables (routes, what each profile sees, local API endpoints and th
 ## Documentation
 
 - [`ROADMAP.en.md`](ROADMAP.en.md): where the project is going, phase by phase
+- [`painel.html`](apps/web/public/painel.html): the roadmap as an operating panel, with phases, OKRs, squad, grant calls, payments, budget and next steps, in both languages
+- [`squad/`](squad/README.md): the five squad roles and the domain skills (Portuguese)
+- [`Arquitetura-Pagamentos-PCI.md`](Arquitetura-Pagamentos-PCI.md): how to accept card terminals without storing card data or holding money (Portuguese)
 - [`Arquitetura-IA-Independencia.md`](Arquitetura-IA-Independencia.md): what depends on AI and what does not (Portuguese)
 - [`Arquitetura-Design.md`](Arquitetura-Design.md): where name, colors and fonts live, how to create a new feature (Portuguese)
 - [`AGENTS.md`](AGENTS.md): instructions for AI agents and for anyone new to the code (Portuguese)

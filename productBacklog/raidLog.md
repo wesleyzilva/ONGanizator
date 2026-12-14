@@ -4292,3 +4292,37 @@ Reportagens
 |---|---|---|---|
 | P-25 | Telas do produto em inglês: hoje só existem em português | Produto | Aberta; é a primeira fase do roadmap |
 | P-26 | `One-Page-ONGanizator.md` está desatualizado (nome antigo e escopo de julho) e só em português | Produto | Aberta |
+
+---
+
+## 2026-12-14 — Squad, pagamentos e PCI, roadmap como painel e frente de universidades
+
+### Decisões arquiteturais
+
+| # | Decisão | Justificativa |
+|---|---|---|
+| D-31 | A squad tem cinco papéis fixos (Arquiteto, Dev, QA, SRE, Dados), em fichas de texto em `squad/`, e o conhecimento de domínio fica em skills (`squad/skills/`) | Pedido do founder: a visão é sempre de squad. Ficha em texto serve a qualquer ferramenta de IA, a aluno bolsista e a contratado; a squad cresce sem mudar de desenho |
+| D-32 | Para aceitar maquininha, o dado do cartão e o dinheiro ficam fora da plataforma: terminal do provedor, organização como recebedora, integração por API do provedor (`Arquitetura-Pagamentos-PCI.md`) | Mantém o PCI com o provedor e com a organização e dispensa autorização do Banco Central. Receber e repassar faria da plataforma um subcredenciador |
+| D-33 | O roadmap tem uma fonte (`roadmap/roadmap.json`, com cada texto em `pt` e `en`) e três saídas geradas: `ROADMAP.md`, `ROADMAP.en.md` e `apps/web/public/painel.html` | Pedido do founder: roadmap no formato de painel operacional (OKRs, fases com porta, orçamento, próximos passos). Três documentos escritos à mão em dois idiomas divergem na primeira mudança de prazo |
+| D-34 | O painel é um arquivo HTML só, com as fontes embutidas, abas, troca de idioma e impressão; cores, fontes e raios vêm de `design/temas.json` e o nome vem de `brand.ts` | Abre do disco, vai por e-mail e imprime inteiro. Trocar a identidade troca o painel na próxima geração |
+| D-35 | O roadmap passa a ter datas: cinco fases de dezembro de 2026 a dezembro de 2027, cada uma com porta de decisão | Os editais têm prazo. As datas são proposta de planejamento, e o painel diz isso |
+| D-36 | Editais entram com fonte, data de conferência e situação; depois de 30 dias a linha aparece como "conferir de novo" | Prazo e regra de edital mudam; número sem data de conferência envelhece sem aviso |
+| D-37 | Frente de universidades e parques tecnológicos (São Paulo e Paraná) entra no roadmap: incubadora ou parque primeiro, edital depois; alunos por bolsa, por projeto em laboratório ou por extensão | Pedido do founder. O parque dá o endereço físico que o PIPE exige e o acesso a alunos |
+
+### Validações executadas
+
+| Data | Item | Resultado |
+|---|---|---|
+| 2026-12-14 | `npm test` | 177 testes, 0 falhas (20 novos: roadmap e squad) |
+| 2026-12-14 | Guarda das fichas | O teste "as fichas só citam arquivo que existe" acusou uma pasta citada antes de existir; a ficha foi corrigida |
+| 2026-12-14 | Painel no navegador | Sete abas, em português e em inglês, a 1280 px e a 390 px: sem erro de console e sem sobra horizontal. Impressão em PDF com todas as seções (17 páginas em A4) |
+| 2026-12-14 | Fatos de PCI, Banco Central e editais | Conferidos em fontes públicas em 14/12/2026; cada linha do roadmap e da arquitetura leva o link. Parte das fontes é comercial e está marcada assim |
+
+### Pendências abertas
+
+| # | Item | Tipo | Status |
+|---|---|---|---|
+| P-27 | Desenho de pagamentos (D-32) aguarda aprovação do founder; enquadramento de PCI e de Banco Central aguarda credenciador e advogado | Decisão | Aberta |
+| P-28 | Valores do orçamento estão como "a cotar": faltam cotações reais | Produto | Aberta |
+| P-29 | Editais: decidir empresa, incubadora ou parque e edital alvo antes de 26/01/2027 | Decisão | Aberta |
+| P-30 | Detalhes não conferidos no texto dos editais: COOPERAMAIS (enquadramento), Tecnova (data do edital estadual), Vai Tec (perfil exigido) e percentuais EMBRAPII e Sebrae (notícias de 2023) | Pesquisa | Aberta |

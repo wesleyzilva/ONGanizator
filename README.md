@@ -144,12 +144,15 @@ Se `npm test` falhar, a publicação para antes do build e o site fica como esta
 
 ## O que vem depois
 
-O plano completo, fase por fase e com a condição de saída de cada uma, está no **[roadmap](ROADMAP.md)**. Em resumo:
+O plano completo, fase por fase e com a porta de decisão de cada uma, está no **[roadmap](ROADMAP.md)**. O mesmo plano existe como [painel operacional](apps/web/public/painel.html), com OKRs, squad, editais e orçamento, para apresentar e imprimir. Em resumo:
 
-1. **Produto apresentável,** em português e em inglês.
-2. **Dados de verdade:** banco, API em produção, login real e um piloto com organizações reais.
-3. **Receita:** os primeiros clientes pagantes.
-4. **Captação,** para deixar de ser uma equipe de uma pessoa.
+1. **Fechamento e preparação:** produto apresentável em português e em inglês, squad no papel e a primeira proposta de edital.
+2. **Fundação:** incubadora ou parque tecnológico, alunos no projeto e o desenho do backend.
+3. **Dados de verdade:** banco, API em produção, login real e um piloto com organizações reais.
+4. **Receita e pagamentos:** os primeiros clientes pagantes, e a doação por cartão sem a plataforma tocar no dinheiro.
+5. **Captação e escala,** para deixar de ser uma equipe de uma pessoa.
+
+Quem faz o trabalho é uma [squad](squad/README.md) de cinco papéis (Arquiteto, Dev, QA, SRE e Dados), hoje ocupados por agentes de IA sob a minha direção. As fichas são as mesmas para agente, aluno bolsista e contratado.
 
 ---
 
@@ -315,6 +318,9 @@ Este projeto conecta ONGs, investidores e captação de recursos — contexto cr
 ## Documentação
 
 - [`ROADMAP.md`](ROADMAP.md) — para onde o projeto vai, fase por fase ([English](ROADMAP.en.md))
+- [`painel.html`](apps/web/public/painel.html) — o roadmap como painel operacional: fases, OKRs, squad, editais, pagamentos, orçamento e próximos passos, nos dois idiomas
+- [`squad/`](squad/README.md) — os cinco papéis da squad e as skills de domínio
+- [`Arquitetura-Pagamentos-PCI.md`](Arquitetura-Pagamentos-PCI.md) — como aceitar maquininha sem guardar dado de cartão nem segurar dinheiro
 - [`Arquitetura-IA-Independencia.md`](Arquitetura-IA-Independencia.md) — o que depende de IA, o que não depende e as decisões em aberto
 - [`Arquitetura-Design.md`](Arquitetura-Design.md) — onde moram nome, cores e fontes, como criar uma função nova e o plano de redesenho
 - [`Arquitetura-MVP-Tradeoffs.md`](Arquitetura-MVP-Tradeoffs.md) — decisões técnicas e roadmap

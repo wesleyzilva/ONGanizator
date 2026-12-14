@@ -12,6 +12,7 @@
     "dev:api": "npm run dev --workspace=apps/api",
     "build": "npm run build --workspace=apps/api && npm run build --workspace=apps/web",
     "test": "tsx --test \"packages/shared/src/**/*.test.ts\" \"apps/web/design/**/*.test.ts\" \"apps/web/src/**/*.test.ts\" \"tests/**/*.test.ts\"",
+    "roadmap": "tsx roadmap/gerar.ts",
     "lint": "npm run lint --workspace=apps/web && npm run lint --workspace=apps/api"
   },
   "devDependencies": {
