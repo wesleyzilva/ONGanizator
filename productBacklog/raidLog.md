@@ -4188,3 +4188,44 @@ Reportagens
 | P-20 | Contraste do tema atual: 4 combinações abaixo de 4,5 para 1, listadas no teste como dívida conhecida | Técnico | Aberta; some se a direção escolhida for Sinergy ou Grace |
 | P-21 | Favicon e imagem de prévia do link não existem | Técnico | Aberta |
 | P-22 | Caminho do site (`/ONGanizator`) escrito em 3 lugares | Técnico | Tratar quando o nome for decidido |
+
+---
+
+## 2026-12-14 — Nome SinergIA, lista única de módulos e blocos de página (branch `claude/identidade-e-tokens`, ainda não publicada)
+
+### Riscos resolvidos
+
+| # | Risco | Resolução |
+|---|---|---|
+| R-19 | Função nova pedia editar o menu e até seis listas de permissão; esquecer uma deixava a tela inacessível ou aberta a quem não devia | Uma entrada em `MODULOS` (`lib/perspective.ts`); menu e permissão são derivados. O teste acusa página sem módulo e módulo sem página |
+| R-20 | Mudança de acesso de um perfil passava sem ninguém ver | O teste guarda a foto do menu e do acesso de cada perfil |
+| R-21 | Cada página montava margem, título, botão e cartão do seu jeito: 24 molduras e 12 estilos de título em 37 páginas | Blocos `Pagina`, `Cartao`, `Botao` e `Etiqueta`; 5 páginas convertidas; uma catraca impede que o escrito à mão cresça |
+
+### Decisões arquiteturais
+
+| # | Decisão | Justificativa |
+|---|---|---|
+| D-21 | Nome SinergIA como identidade da branch, com o tema verde-água e ocre | Escolha do founder em 14/12/2026. A `main` continua com a identidade atual até a publicação |
+| D-22 | Uma função do produto é uma entrada em `MODULOS`: grupo, rótulo, rota, ícone e perfis | Um lugar só para criar, mover ou esconder uma função |
+| D-23 | Blocos em `components/ui`, só com classes do tema; a aparência de botão, cartão e etiqueta continua em `globals.css` | Corrigir o bloco corrige todas as páginas que o usam, em qualquer identidade |
+| D-24 | Catraca em `components/ui/blocos.test.ts`: o que é escrito à mão tem teto, e o teto só desce | A migração pode ser feita aos poucos sem a dívida voltar a crescer |
+
+### Validações executadas
+
+| Data | Item | Resultado |
+|---|---|---|
+| 2026-12-14 | `npm test` | 153 testes, 0 falhas |
+| 2026-12-14 | Teste dos testes | 5 quebras propositais (acesso a mais para um perfil, página sem módulo, módulo sem página, botão escrito à mão, menu fora de ordem); todas derrubaram a suíte |
+| 2026-12-14 | Menu e acesso, antes × depois da lista única | Iguais para os 6 perfis: mesmos grupos e itens na mesma ordem, e o mesmo acesso em 33 rotas de amostra |
+| 2026-12-14 | Telas antes × depois dos blocos, em 1280 px | 104 de 105 páginas idênticas pixel a pixel. A exceção é `/identidade`, refeita com os blocos |
+| 2026-12-14 | Telas antes × depois dos blocos, em 390 px | Painel e projetos idênticos. Em organizações e financiadores o botão da página, que encostava no título, passou para a linha de baixo |
+| 2026-12-14 | Build | 106 arquivos HTML, a mesma lista |
+| 2026-12-14 | Clone limpo, como no deploy | Instalação sem alterar o repositório, testes e build sem erros |
+
+### Pendências abertas
+
+| # | Item | Tipo | Status |
+|---|---|---|---|
+| P-15 | Nome: SinergIA escolhido. Falta a pesquisa de marca no INPI e a de domínio. Direção visual a confirmar | Produto | Em andamento |
+| P-19 | Blocos: faltam 30 páginas com menu, e os blocos `Campo` e `Tabela` | Técnico | Em andamento: 5 páginas convertidas |
+| P-23 | `/perfil` só abre para o Administrador; os outros perfis não chegam à própria tela de perfil. Comportamento mantido como estava | Produto | Aberta |

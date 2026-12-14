@@ -13,7 +13,8 @@ Regra que guia o resto: **nome, cor e fonte mudam em um arquivo, não em dezenas
 | Conversão dos tokens | `apps/web/design/tokens.js` | Vira variáveis CSS (`--cor-brand-600`, `--fonte-titulo`, `--raio-xl`) e o mapa do Tailwind. Não tem valor nenhum escrito. |
 | Fontes carregadas | `apps/web/src/app/fontes.ts` | Uma linha por família. Vêm do npm e são servidas pelo próprio site. |
 | Guia visual | `/identidade` (menu Configuração) | Mostra as identidades lado a lado, lendo os dois arquivos acima. |
-| Ícones do menu e dos perfis | `apps/web/src/lib/perspective.ts` | Ícones de traço (`lucide-react`), junto com os menus e permissões. |
+| Funções do produto (módulos) | `apps/web/src/lib/perspective.ts`, lista `MODULOS` | Uma entrada por função: grupo, rótulo, rota, ícone de traço e perfis. O menu e a permissão de rota saem dessa lista. |
+| Blocos de página | `apps/web/src/components/ui` | `Pagina`, `Cartao`, `Botao`, `Etiqueta`, `KpiCard`, `StatusBadge`, `MarcaSimbolo`. Só usam classes do tema. |
 
 Como funciona: as classes de sempre (`bg-brand-600`, `text-gray-500`, `rounded-xl`) apontam para variáveis CSS. O atributo `data-tema` em `<html>` escolhe qual tema preenche as variáveis. Por isso nenhuma página precisa ser editada quando o tema muda.
 
@@ -22,8 +23,10 @@ Como funciona: as classes de sempre (`bg-brand-600`, `text-gray-500`, `rounded-x
 Uma linha em `apps/web/src/lib/brand.ts`:
 
 ```ts
-export const IDENTIDADE_PADRAO: IdIdentidade = 'atual'; // 'atual' | 'sinergy' | 'grace'
+export const IDENTIDADE_PADRAO: IdIdentidade = 'sinergia'; // 'atual' | 'sinergia' | 'grace'
 ```
+
+Nesta branch a identidade é SinergIA. Na `main`, que é o que está no ar, continua `atual`.
 
 Para ver outra identidade sem editar código:
 
@@ -38,6 +41,15 @@ NEXT_PUBLIC_IDENTIDADE=grace npm run dev:web
 3. Crie a identidade em `lib/brand.ts` apontando para o tema.
 4. Rode `npm test`.
 
+### Criar uma função nova
+
+1. **A entrada em `MODULOS`** (`lib/perspective.ts`): grupo do menu, rótulo, rota, ícone e os perfis que usam. O menu e a permissão saem daí.
+2. **A página** em `src/app/<rota>/page.tsx`, montada com os blocos: começa por `Pagina` (margem, título, descrição, ações) e usa `Cartao`, `Botao`, `Etiqueta`, `KpiCard`, `StatusBadge`.
+3. **Os dados** por `lib/api.ts`. Se houver cálculo, a regra vai para `packages/shared/src/regras/` com o teste ao lado.
+4. **`npm test`.** Ele acusa página sem módulo, módulo sem página, nome ou cor escritos à mão e mudança de acesso de algum perfil.
+
+A função nova já nasce com o tema, o nome e a moldura certos, em qualquer identidade.
+
 ### O que os testes seguram
 
 - Todo tema tem todos os tokens. Tema incompleto derruba o teste e o build.
@@ -46,6 +58,9 @@ NEXT_PUBLIC_IDENTIDADE=grace npm run dev:web
 - O nome do produto só aparece em `brand.ts`. Tela com o nome escrito à mão quebra o teste.
 - O artigo acompanha o nome ("no ONGanizator", "na Grace").
 - Identidade desconhecida em `NEXT_PUBLIC_IDENTIDADE` para o build, em vez de publicar a errada.
+- O menu e o acesso de cada perfil são os mesmos de antes da lista única de módulos. Quem ganhar ou perder acesso a uma tela derruba o teste.
+- Toda página pertence a um módulo e todo módulo tem página.
+- O que ainda é escrito à mão (página sem `Pagina`, cor do botão, emoji) só pode diminuir.
 
 ## 2. O que foi medido antes de mexer
 
@@ -69,7 +84,7 @@ NEXT_PUBLIC_IDENTIDADE=grace npm run dev:web
 
 Estão todas no código e aparecem lado a lado em `/identidade`.
 
-| | Atual | Sinergy | Grace |
+| | Atual | SinergIA (escolhida) | Grace |
 |---|---|---|---|
 | Ideia | O que está no ar | Encontro das águas: o verde-água do Tapajós ao lado do ocre do Amazonas. Duas correntes diferentes que seguem juntas | Tinta azul sobre papel: o cobalto dos azulejos, o dourado da talha, o branco da cal. Uma carta escrita à mão |
 | Marca | Verde `#16a34a` | Petróleo `#066c6e` | Cobalto `#2d4fb5` |
@@ -83,7 +98,7 @@ Estão todas no código e aparecem lado a lado em `/identidade`.
 | Texto branco no botão | 3,3 para 1 | 6,2 para 1 | 7,2 para 1 |
 | Legenda sobre cartão | 2,5 para 1 | 4,8 para 1 | 4,8 para 1 |
 
-Por que essas fontes. Sinergy junta uma letra de título com traço de coisa feita à mão (Bricolage Grotesque) e uma letra de texto limpa para número e tabela (Hanken Grotesk): gente e informação. Grace usa uma letra de livro nos títulos (Literata) e uma sem serifa amigável no texto (Figtree): a carta e a planilha. As quatro têm licença aberta (OFL).
+Por que essas fontes. SinergIA junta uma letra de título com traço de coisa feita à mão (Bricolage Grotesque) e uma letra de texto limpa para número e tabela (Hanken Grotesk): gente e informação. Grace usa uma letra de livro nos títulos (Literata) e uma sem serifa amigável no texto (Figtree): a carta e a planilha. As quatro têm licença aberta (OFL).
 
 Os textos das direções novas (assinatura, chamada, apresentação) são sugestão. Estão em `lib/brand.ts` e esperam a sua revisão.
 
@@ -94,8 +109,27 @@ Os textos das direções novas (assinatura, chamada, apresentação) são sugest
 | 1 | Nome e tokens em um lugar só; entram Sinergy e Grace | Nenhum: 103 de 104 páginas idênticas pixel a pixel, no computador e no celular. A exceção é `/para-investidores`, onde "A/pela ONGanizator" virou "O/pelo ONGanizator" para o nome ter um gênero só |
 | 2 | Menu, cabeçalho e painel com ícones de traço; marca uma vez só; rótulos sem maiúsculas; tela de entrada com apresentação; rótulo do status "Aprovado p/ Prospecção" | Muda a moldura, a entrada, o painel, `/projetos` e `/perfil`. O conteúdo das outras 99 páginas com menu não mudou |
 | 3 | Guia visual em `/identidade` | Uma página nova no menu do Administrador |
+| 4 | Nome SinergIA como identidade da branch | Muda o nome, as cores e as fontes. Voltar é uma linha |
+| 5 | Lista única de módulos: o menu e a permissão de rota saem de `MODULOS` | Nenhum: o menu e o acesso dos 6 perfis são os mesmos, conferidos por teste |
+| 6 | Blocos `Pagina`, `Cartao`, `Botao` e `Etiqueta`; painel, organizações, projetos, financiadores e o guia montados com eles | No computador, nenhum nas quatro páginas convertidas, conferido pixel a pixel. No celular, o botão da página deixou de encostar no título e passa para a linha de baixo. O guia `/identidade` mudou porque passou a usar os blocos |
 
 Cada passo é um commit. Dá para levar só o passo 1 para a `main` sem mudar o que o visitante vê.
+
+### O quanto as páginas já são feitas de blocos
+
+A moldura (cabeçalho, menu, permissões), o tema e o nome são um lugar só. O miolo das páginas ainda não: foi medido assim.
+
+| Item | Medida |
+|---|---|
+| Molduras de página diferentes (margem, largura, espaço) | 24, em 37 páginas |
+| Estilos de título de página diferentes | 12 |
+| Cartões | 111 usos da classe pronta e 28 escritos à mão, em 16 variações |
+| Cor do botão principal escrita à mão | 42 vezes, em 24 variações |
+| Etiquetas escritas à mão | 29, em 21 variações |
+| Tabelas e campos de formulário | 9 tabelas e 104 campos, todos à mão |
+| Tamanho | 8.841 linhas em `src/app` para 6 componentes compartilhados |
+
+Já convertidas para os blocos: 5 páginas. Faltam 30 com menu. O teste `components/ui/blocos.test.ts` guarda esses números e só deixa cair.
 
 ## 5. Tudo o que dá para mudar
 
@@ -110,7 +144,7 @@ Cada passo é um commit. Dá para levar só o passo 1 para a `main` sem mudar o 
 | Cantos | Padrão | Mais retos ou mais macios | `temas.json` | Feito |
 | Cores de estado | 603 classes fixas em 14 famílias | Quatro tokens (`sucesso`, `alerta`, `erro`, `info`) e fim da cor decorativa | `temas.json` e páginas | Grande |
 | Ícones | Emoji: restam 436 em 31 arquivos | Ícones de traço em tudo. Emoji só onde é conteúdo, como a medalha do selo | Páginas | Médio |
-| Componentes | Botão, cartão, etiqueta e campo escritos à mão | `Botao`, `Cartao`, `Etiqueta`, `Campo` em `components/ui`, e um só mapa de status | `components/ui` e páginas | Médio |
+| Componentes | `Pagina`, `Cartao`, `Botao` e `Etiqueta` existem e montam 5 páginas. Faltam 30 páginas, e os blocos `Campo` e `Tabela` | Converter as páginas restantes; um só mapa de status | `components/ui` e páginas | Médio |
 | Rótulos em maiúsculas | Restam 83 | Caixa normal | Páginas | Pequeno |
 | Voz dos textos | De sistema | De gente (seção 6) | Páginas | Médio, com a sua revisão |
 | Tela de entrada | Formulário | Apresentação, nota do founder e perfis | `login/page.tsx`, `brand.ts` | Feito, em rascunho |
@@ -155,7 +189,9 @@ Não sou advogado. A checagem abaixo foi busca na web e não substitui a pesquis
 | Sinergy | A sinergia entre a informação e o mundo | Fica entre o português "sinergia" e o inglês "synergy": as pessoas erram ao digitar. Já é nome de software de gestão, de empresa de folha de pagamento e da Plataforma Sinergia da Unimed |
 | Grace | Graça: o que se recebe e se passa adiante | Palavra e nome próprio muito comuns: difícil de registrar sozinha e de achar na busca. "De graça" em português é "gratuito" |
 
-Na mesma linha, para pensar:
+**Escolhido pelo founder em 14/12/2026: SinergIA.** Falta a pesquisa de marca no INPI e a de domínio antes de publicar.
+
+As outras ideias da mesma linha, para registro:
 
 | Nome | Por quê | Cuidado |
 |---|---|---|
@@ -171,27 +207,29 @@ O nome é independente do tema: qualquer nome pode usar qualquer direção de co
 
 ## 8. Ordem de trabalho
 
-Feito nesta branch: passos 1 a 3 da seção 4.
+Feito nesta branch: passos 1 a 6 da seção 4.
 
 Próximos, cada um pequeno e conferível com `npm test`, build e comparação de telas:
 
-1. **Decidir nome e direção.** É a sua decisão; no código é uma linha. Junto: revisar os textos da entrada e a nota do founder.
-2. **Cores de estado.** Criar `sucesso`, `alerta`, `erro` e `info` em `temas.json` e trocar as 603 classes fixas, uma família por vez.
-3. **Ícones.** Trocar emoji por traço, página a página, começando pelas mais vistas: projeto, onboarding, diagnóstico.
-4. **Componentes base.** `Botao`, `Cartao`, `Etiqueta`, `Campo`, e um só mapa de status.
-5. **Voz.** Textos das páginas, com a sua revisão.
-6. **Página para investidores,** no lugar de uma apresentação.
-7. **Favicon e imagem de prévia** do link.
-8. **Endereço.** Caminho do site em uma variável; domínio próprio.
-9. **White-label de verdade e modo escuro,** quando houver backend e pedido.
+1. **Fechar o nome.** SinergIA está escolhido; falta INPI e domínio. Junto: revisar os textos da entrada e a nota do founder.
+2. **Páginas restantes nos blocos.** Converter as 30 páginas com menu para `Pagina`, `Cartao`, `Botao` e `Etiqueta`, e criar `Campo` e `Tabela`. Uma página por vez, com comparação de telas.
+3. **Cores de estado.** Criar `sucesso`, `alerta`, `erro` e `info` em `temas.json` e trocar as 603 classes fixas, uma família por vez.
+4. **Ícones.** Trocar emoji por traço, página a página, começando pelas mais vistas: projeto, onboarding, diagnóstico.
+5. **Um só mapa de status,** dentro de `Etiqueta`.
+6. **Voz.** Textos das páginas, com a sua revisão.
+7. **Página para investidores,** no lugar de uma apresentação.
+8. **Favicon e imagem de prévia** do link.
+9. **Endereço.** Caminho do site em uma variável; domínio próprio.
+10. **White-label de verdade e modo escuro,** quando houver backend e pedido.
 
 ## 9. Decisões em aberto
 
 | # | Decisão | Quem |
 |---|---|---|
-| 1 | Nome do produto, com pesquisa no INPI e de domínio | Founder |
-| 2 | Direção visual: atual, Sinergy ou Grace | Founder |
+| 1 | Nome do produto: SinergIA, escolhido em 14/12/2026. Falta a pesquisa no INPI e a de domínio | Founder |
+| 2 | Direção visual: a branch usa verde-água e ocre com o nome SinergIA. Confirmar, ou trocar por Grace (uma linha) | Founder |
 | 3 | Nota do founder na entrada: o texto, e se leva o seu nome | Founder |
 | 4 | Gênero do nome atual. Fixei masculino ("o ONGanizator"), como no login e no onboarding. É uma letra em `brand.ts` | Founder |
 | 5 | O guia `/identidade` mostra os nomes candidatos. Vai ao ar antes da decisão? | Founder |
 | 6 | Emoji que é conteúdo (medalhas dos selos, bandeiras de risco): fica ou vira ícone? | Founder |
+| 7 | `/perfil` só abre para o Administrador; os outros perfis não chegam à própria tela de perfil. Foi mantido como estava. É assim que deve ser? | Founder |

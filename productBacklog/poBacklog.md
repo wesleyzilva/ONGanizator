@@ -107,7 +107,7 @@ ONGanizator deve demonstrar uma jornada completa e auditavel:
 ## 5. Regras de aceite globais
 
 - Toda historia P0 deve indicar stakeholder, etapa da jornada e evidencia auditavel.
-- Toda alteracao de perfil/menu deve respeitar perspective.ts (VIEW_ALLOWED_HREFS e NAV_GROUPS).
+- Toda alteracao de perfil/menu deve respeitar perspective.ts (MODULOS e ROTAS_FORA_DO_MENU).
 - Toda regra legal deve manter disclaimer de revisao profissional.
 - Toda alteracao em dados compartilhados deve avaliar mockData.ts, seed.ts e packages/shared/src/index.ts.
 - Toda entrega deve registrar validacao executada ou bloqueio no raidLog.md.

@@ -146,6 +146,8 @@ Cobre as regras de negócio em `packages/shared/src/regras/`: match investidor �
 
 Cobre também a identidade e o design: os temas em `apps/web/design/temas.json` (todos os tokens presentes, contraste de leitura, fontes instaladas) e a regra de que o nome do produto só é escrito em `apps/web/src/lib/brand.ts`.
 
+E cobre a estrutura das telas: o menu e o acesso de cada perfil (`apps/web/src/lib/perspective.ts`), a regra de que toda página pertence a um módulo, e a contagem do que ainda é escrito à mão em vez de usar os blocos de `apps/web/src/components/ui`.
+
 Os testes pedem Node.js 22 ou mais novo, a mesma versão do deploy.
 
 ---

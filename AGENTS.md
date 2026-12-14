@@ -51,6 +51,14 @@ Push na `main` publica o site (GitHub Actions, depois GitHub Pages). O deploy ro
 - Não troque a identidade publicada (`IDENTIDADE_PADRAO`), o nome, o tema nem os textos das identidades sem pedido explícito: são decisões do founder.
 - Texto de tela segue a seção "Voz" de `Arquitetura-Design.md`. O plano de redesenho e as decisões em aberto estão lá. Não as resolva por conta própria.
 
+## Funções e páginas
+
+- Cada função do produto é uma entrada em `MODULOS` (`apps/web/src/lib/perspective.ts`): grupo do menu, rótulo, rota, ícone e perfis. O menu e a permissão de rota saem dessa lista. Função nova = uma entrada ali e a página em `apps/web/src/app/<rota>/page.tsx`. O teste acusa página sem módulo e módulo sem página.
+- Mudar quem acessa o quê é decisão de produto. O teste guarda a foto do menu e do acesso de cada perfil; só mude a foto com pedido explícito.
+- Página com menu começa por `Pagina` e é montada com os blocos de `apps/web/src/components/ui` (`Cartao`, `Botao`, `Etiqueta`, `KpiCard`, `StatusBadge`). Não escreva margem, título, botão nem cartão à mão.
+- Faltou um bloco? Crie em `components/ui`, só com classes do tema, e use. Não copie o HTML de outra página.
+- `components/ui/blocos.test.ts` conta o que ainda é escrito à mão. O número só cai: reduziu, baixe o teto no mesmo commit. Subiu, use o bloco.
+
 ## IA no produto
 
 - O produto roda com a IA desligada. Nenhuma tela, cálculo, score ou decisão depende de chamada a modelo.
@@ -64,7 +72,7 @@ Push na `main` publica o site (GitHub Actions, depois GitHub Pages). O deploy ro
 - `'use client'` só em página com estado.
 - Os dados passam por `apps/web/src/lib/api.ts` quando possível. O mock é `apps/web/src/lib/mockData.ts`.
 - Mudou dado compartilhado, avalie juntos `mockData.ts`, `apps/api/src/mock/seed.ts` e `packages/shared/src/index.ts`.
-- Menus e permissões ficam só em `apps/web/src/lib/perspective.ts` (`VIEW_ALLOWED_HREFS` e `NAV_GROUPS`).
+- Menus e permissões ficam só em `apps/web/src/lib/perspective.ts` (`MODULOS` e `ROTAS_FORA_DO_MENU`).
 - Campo do contrato compartilhado (`packages/shared`) não se renomeia nem se remove sem pedido explícito.
 - `apps/api` importa só tipos de `packages/shared`. O pacote é consumido como fonte TypeScript e a API compilada não o carrega em Node.
 - O mock não leva dado pessoal real, credencial nem documento sensível.
