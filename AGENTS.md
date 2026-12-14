@@ -1,0 +1,63 @@
+# AGENTS.md
+
+Instruções para qualquer agente de IA, ou pessoa nova, que for mexer neste repositório.
+
+Este arquivo é a fonte única dessas instruções e vale para qualquer ferramenta. Se uma ferramenta pedir arquivo próprio (`CLAUDE.md`, `GEMINI.md`, regras do Copilot ou do Cursor), ele só aponta para cá; não duplique o conteúdo.
+
+## O que é
+
+ONGanizator é uma plataforma de governança, captação e monitoramento de impacto social. Hoje é um MVP de demonstração: site estático no GitHub Pages, dados mock, sem banco e sem backend em produção.
+
+## Comandos
+
+```bash
+npm install --workspaces --include-workspace-root --legacy-peer-deps   # instalar
+npm run dev                                                            # web em :3000 e API em :3001
+npm test                                                               # testes das regras de negócio (Node 22+)
+npm run build --workspace=apps/web                                     # build estático, o mesmo do deploy
+```
+
+## Estrutura
+
+| Pasta | O que é |
+|---|---|
+| `apps/web` | Next.js 15 (App Router), exportado como site estático. É o que vai ao ar. |
+| `apps/api` | NestJS 11, API local com dados mock. O site publicado não a usa. |
+| `packages/shared` | Tipos e regras de negócio compartilhados. |
+| `productBacklog/` | Backlog, RAID log e pesquisas. |
+
+## Antes de entregar
+
+1. `npm test` passa.
+2. `npm run build --workspace=apps/web` passa.
+3. A validação feita, ou o bloqueio, fica registrada em `productBacklog/raidLog.md`.
+
+Push na `main` publica o site (GitHub Actions, depois GitHub Pages). O deploy roda os testes antes do build.
+
+## Regras de negócio
+
+- Vivem em `packages/shared/src/regras/`, como funções puras com o teste no arquivo ao lado. Página não calcula: importa.
+- Mudou uma regra, muda o teste no mesmo commit, e a mensagem do commit diz o porquê. Teste que quebra sem motivo declarado é erro no código; não se ajusta o teste para passar.
+- Regra legal ou fiscal (valor, percentual, base de cálculo, elegibilidade, texto de lei) não muda sem fonte legal e revisão de contador ou advogado. Na dúvida, pare e pergunte.
+- Toda tela com regra legal mantém o aviso de revisão profissional.
+- As decisões de produto em aberto estão em `Arquitetura-IA-Independencia.md`. Não as resolva por conta própria.
+
+## IA no produto
+
+- O produto roda com a IA desligada. Nenhuma tela, cálculo, score ou decisão depende de chamada a modelo.
+- IA entra só como apoio (rascunho, resumo, sugestão) e nunca como fonte de KPI, valor, percentual, regra fiscal ou decisão de match e de risco. Os guardrails estão no `README.md`.
+- Recurso novo com IA segue `Arquitetura-IA-Independencia.md`: uma interface única na API, fornecedor escolhido por variável de ambiente, desligado por padrão, saída validada por schema, e a tela continua funcionando sem ele.
+- Nenhum SDK de IA entra nas dependências sem decisão registrada no RAID log.
+
+## Código
+
+- Next com `output: 'export'`: rota dinâmica precisa de `generateStaticParams`; página client que depende de `params` usa wrapper server mais componente client; `params` é `Promise` (Next 15); server component não tem `onClick`.
+- `'use client'` só em página com estado.
+- Os dados passam por `apps/web/src/lib/api.ts` quando possível. O mock é `apps/web/src/lib/mockData.ts`.
+- Mudou dado compartilhado, avalie juntos `mockData.ts`, `apps/api/src/mock/seed.ts` e `packages/shared/src/index.ts`.
+- Menus e permissões ficam só em `apps/web/src/lib/perspective.ts` (`VIEW_ALLOWED_HREFS` e `NAV_GROUPS`).
+- Campo do contrato compartilhado (`packages/shared`) não se renomeia nem se remove sem pedido explícito.
+- `apps/api` importa só tipos de `packages/shared`. O pacote é consumido como fonte TypeScript e a API compilada não o carrega em Node.
+- O mock não leva dado pessoal real, credencial nem documento sensível.
+- Nomes de domínio e documentação em português, como já estão (`razaoSocial`, `valorMeta`).
+- Não troque o fim de linha de arquivo existente (há arquivos em CRLF e em LF). Edite só as linhas necessárias.

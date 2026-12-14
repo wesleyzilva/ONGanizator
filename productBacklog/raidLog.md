@@ -4097,3 +4097,45 @@ Reportagens
 - Migrar de GitHub Pages/mock para: Supabase (DB) + Railway (API) + Vercel (frontend)
 - Objetivo: validar jornada ponta a ponta com dados reais antes de buscar investimento
 
+---
+
+## 2026-12-14 — Independência de IA: regras em packages/shared, testes e AGENTS.md
+
+### Riscos resolvidos
+
+| # | Risco | Resolução |
+|---|---|---|
+| R-12 | Regra de negócio espalhada pelas páginas e sem nenhum teste (match em 4 lugares com 3 regras; o mesmo questionário pontuado de 2 jeitos). Quem garantia o resultado era quem escrevia o código | Match, maturidade/selos e estimativa fiscal viraram funções puras em `packages/shared/src/regras/`, com 55 testes (`npm test`). As páginas importam |
+| R-13 | Push em `main` publicava direto, só com o build | `.github/workflows/deploy.yml` roda `npm test` antes do build; se falhar, não publica |
+| R-14 | As instruções para agentes de IA só existiam no topo deste arquivo, em formato de conversa | `AGENTS.md` na raiz, formato aberto que qualquer ferramenta lê |
+
+### Decisões arquiteturais
+
+| # | Decisão | Justificativa |
+|---|---|---|
+| D-10 | O produto roda com a IA desligada; IA é apoio trocável | Trocar de fornecedor, de plano ou de termos de uso não pode derrubar site, cálculo nem entrega. Detalhe em `Arquitetura-IA-Independencia.md` |
+| D-11 | Regra de negócio é função pura em `packages/shared/src/regras/`, com o teste no arquivo ao lado | Um lugar só; o teste diz a qualquer IA ou pessoa se algo quebrou |
+| D-12 | A extração não mudou comportamento: as três leituras de match e as duas pontuações de maturidade foram mantidas como estavam | Escolher a regra oficial é decisão de produto, não de refatoração |
+| D-13 | Testes com `node:test` e `tsx` | Uma dependência de desenvolvimento, sem framework de teste para manter |
+| D-14 | `apps/api` continua importando só tipos de `packages/shared` | O pacote é consumido como fonte TypeScript; a API compilada não o carrega em Node |
+
+### Validações executadas
+
+| Data | Item | Resultado |
+|---|---|---|
+| 2026-12-14 | `npm test` | 55 testes, 0 falhas |
+| 2026-12-14 | Teste dos testes | 14 alterações propositais nas regras (pesos, cortes, alíquotas, bases); todas derrubaram a suíte |
+| 2026-12-14 | Regras antigas × novas | 1.764.255 comparações com o mock real e com entradas aleatórias; 0 divergências |
+| 2026-12-14 | Site antes × depois, em navegador | 104 páginas com texto idêntico; 15 percursos do diagnóstico, 18 do onboarding e 37 telas da calculadora idênticos |
+| 2026-12-14 | Build web | `npm run build --workspace=apps/web` sem erros; 105 arquivos HTML, a mesma lista de antes |
+| 2026-12-14 | Build API | `dist` idêntico byte a byte ao anterior |
+
+### Pendências abertas
+
+| # | Item | Tipo | Status |
+|---|---|---|---|
+| P-10 | Escolher a regra oficial de match (filtro sim/não, ODS em comum ou score de 0 a 100) | Produto | Aberta |
+| P-11 | Unificar a pontuação de `/diagnostico` e `/onboarding` | Produto | Aberta |
+| P-12 | Revisão da tabela de mecanismos e da calculadora por contador ou advogado, com fonte legal, data e revisor. Exemplo: a doação direta usa 2% da receita operacional líquida; a Lei 9.249/95 (art. 13, § 2º, III) fala em 2% do lucro operacional | Jurídico/contábil | Aberta |
+| P-13 | Bordas do score de match: tração sem teto, textos de ticket e de geografia, "Excelente" a partir de 80 no anel e de 70 no grupo | Produto | Aberta |
+| P-14 | Cópias de regra na API local (`investidores.controller.ts` e `organizacoes.controller.ts`) | Técnico | Unificar quando a API for para produção |

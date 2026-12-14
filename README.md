@@ -135,6 +135,16 @@ npm run dev
 
 ---
 
+## Testes
+
+```bash
+npm test
+```
+
+Cobre as regras de negócio em `packages/shared/src/regras/`: match investidor × projeto, maturidade e selos, estimativa de benefício fiscal. As páginas importam essas funções e não recalculam. Os testes pedem Node.js 22 ou mais novo, a mesma versão do deploy.
+
+---
+
 ## Endpoints da API
 
 | Método | Rota | Descrição |
@@ -228,6 +238,8 @@ Este projeto conecta ONGs, investidores e captação de recursos — contexto cr
 - [`One-Page-ONGanizator.md`](One-Page-ONGanizator.md) — pitch executivo para investidores
 - [`Overview.md`](Overview.md) — visão geral de módulos e jornadas
 - [`Arquitetura-MVP-Tradeoffs.md`](Arquitetura-MVP-Tradeoffs.md) — decisões técnicas e roadmap
+- [`Arquitetura-IA-Independencia.md`](Arquitetura-IA-Independencia.md) — o que depende de IA, o que não depende e as decisões em aberto
+- [`AGENTS.md`](AGENTS.md) — instruções para agentes de IA e para quem chega ao código
 - [`BenchMark.md`](BenchMark.md) — análise competitiva e posicionamento
 - [`productBacklog/raidLog.md`](productBacklog/raidLog.md) — log de sprints, riscos e decisões
 
