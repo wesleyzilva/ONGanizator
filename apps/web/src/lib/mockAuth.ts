@@ -1,3 +1,5 @@
+import { t } from '../i18n';
+
 export type UserRole = 'administrador' | 'ong' | 'investidor' | 'advogado' | 'contador' | 'fundacao';
 export type Perspective = 'adm' | 'ong' | 'investidor' | 'advogado' | 'contador' | 'fundacao';
 
@@ -87,42 +89,42 @@ export function setPerspective(perspective: Perspective) {
 
 export const DEMO_USERS: UserProfile[] = [
   {
-    name: 'Administrador Demo',
+    name: t('Administrador Demo'),
     email: 'admin@onganizator.com.br',
     role: 'administrador',
     perspective: 'adm',
     consent: true,
   },
   {
-    name: 'ONG Demo',
+    name: t('ONG Demo'),
     email: 'ong@demo.org',
     role: 'ong',
     perspective: 'ong',
     consent: true,
   },
   {
-    name: 'Investidor Demo',
+    name: t('Investidor Demo'),
     email: 'investidor@demo.com.br',
     role: 'investidor',
     perspective: 'investidor',
     consent: true,
   },
   {
-    name: 'Advogado Demo',
+    name: t('Advogado Demo'),
     email: 'advogado@demo.com.br',
     role: 'advogado',
     perspective: 'advogado',
     consent: true,
   },
   {
-    name: 'Contador Demo',
+    name: t('Contador Demo'),
     email: 'contador@demo.com.br',
     role: 'contador',
     perspective: 'contador',
     consent: true,
   },
   {
-    name: 'Fundação Demo',
+    name: t('Fundação Demo'),
     email: 'fundacao@demo.org',
     role: 'fundacao',
     perspective: 'fundacao',

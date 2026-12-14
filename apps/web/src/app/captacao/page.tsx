@@ -4,6 +4,7 @@
 
 import { useState } from 'react';
 import { MARCOS_LEGAIS, calcularBeneficioFiscal } from '@/lib/mockData';
+import { t } from '@/i18n';
 
 type Marco = typeof MARCOS_LEGAIS[number];
 
@@ -67,9 +68,9 @@ export default function CaptacaoPage() {
     <div className="p-8 space-y-6 max-w-5xl mx-auto">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Captação com Incentivo Fiscal</h1>
+        <h1 className="text-2xl font-bold text-gray-900">{t('Captação com Incentivo Fiscal')}</h1>
         <p className="text-sm text-gray-500 mt-1">
-          Selecione o mecanismo mais adequado ao projeto e calcule o benefício para o patrocinador.
+          {t('Selecione o mecanismo mais adequado ao projeto e calcule o benefício para o patrocinador.')}
         </p>
       </div>
 
@@ -85,7 +86,7 @@ export default function CaptacaoPage() {
                 : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >
-            {a === 'seletor' ? '📋 Seletor de Mecanismo' : '🧮 Calculadora de Incentivo'}
+            {a === 'seletor' ? t('📋 Seletor de Mecanismo') : t('🧮 Calculadora de Incentivo')}
           </button>
         ))}
       </div>
@@ -100,7 +101,7 @@ export default function CaptacaoPage() {
               onChange={(e) => setFiltroArea(e.target.value)}
               className="text-sm border border-gray-200 rounded-lg px-3 py-2 bg-white"
             >
-              <option value="">Todas as áreas</option>
+              <option value="">{t('Todas as áreas')}</option>
               {todosAreas.map((a) => (
                 <option key={a} value={a}>{a}</option>
               ))}
@@ -110,23 +111,23 @@ export default function CaptacaoPage() {
               onChange={(e) => setFiltroRegime(e.target.value as any)}
               className="text-sm border border-gray-200 rounded-lg px-3 py-2 bg-white"
             >
-              <option value="">Todos os regimes</option>
-              <option value="lucroReal">Lucro Real</option>
-              <option value="lucroPresumido">Lucro Presumido</option>
-              <option value="simplesNacional">Simples Nacional</option>
+              <option value="">{t('Todos os regimes')}</option>
+              <option value="lucroReal">{t('Lucro Real')}</option>
+              <option value="lucroPresumido">{t('Lucro Presumido')}</option>
+              <option value="simplesNacional">{t('Simples Nacional')}</option>
             </select>
             {(filtroArea || filtroRegime) && (
               <button
                 onClick={() => { setFiltroArea(''); setFiltroRegime(''); }}
                 className="text-xs text-gray-400 hover:text-gray-700 px-2"
               >
-                ✕ Limpar filtros
+                {t('✕ Limpar filtros')}
               </button>
             )}
           </div>
 
           <p className="text-xs text-gray-400">
-            {mecsFiltrados.length} mecanismo{mecsFiltrados.length !== 1 ? 's' : ''} encontrado{mecsFiltrados.length !== 1 ? 's' : ''}
+            {mecsFiltrados.length} {t('mecanismo')}{mecsFiltrados.length !== 1 ? 's' : ''} {t('encontrado')}{mecsFiltrados.length !== 1 ? 's' : ''}
           </p>
 
           {/* Grid de mecanismos */}
@@ -154,13 +155,13 @@ export default function CaptacaoPage() {
                     <p className="text-xs text-gray-600 mt-1 line-clamp-2">{m.descricao}</p>
                     <div className="flex flex-wrap gap-1 mt-2">
                       {m.eligibilidade.lucroReal && (
-                        <span className="px-1.5 py-0.5 bg-green-50 text-green-700 text-xs rounded">Lucro Real</span>
+                        <span className="px-1.5 py-0.5 bg-green-50 text-green-700 text-xs rounded">{t('Lucro Real')}</span>
                       )}
                       {m.eligibilidade.lucroPresumido && (
-                        <span className="px-1.5 py-0.5 bg-blue-50 text-blue-700 text-xs rounded">L. Presumido</span>
+                        <span className="px-1.5 py-0.5 bg-blue-50 text-blue-700 text-xs rounded">{t('L. Presumido')}</span>
                       )}
                       {m.eligibilidade.simplesNacional && (
-                        <span className="px-1.5 py-0.5 bg-purple-50 text-purple-700 text-xs rounded">Simples</span>
+                        <span className="px-1.5 py-0.5 bg-purple-50 text-purple-700 text-xs rounded">{t('Simples')}</span>
                       )}
                       <span className="px-1.5 py-0.5 bg-gray-50 text-gray-500 text-xs rounded">
                         ⏱ {m.prazoAprovacao}
@@ -190,28 +191,28 @@ export default function CaptacaoPage() {
                   }}
                   className="shrink-0 px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-lg hover:bg-brand-700 transition-colors"
                 >
-                  🧮 Calcular benefício
+                  {t('🧮 Calcular benefício')}
                 </button>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="bg-white/70 rounded-lg p-3">
-                  <p className="text-xs text-gray-400 mb-1">Dedução</p>
+                  <p className="text-xs text-gray-400 mb-1">{t('Dedução')}</p>
                   <p className="font-bold text-gray-800">{(selecionado as any).deducaoLabel}</p>
                 </div>
                 <div className="bg-white/70 rounded-lg p-3">
-                  <p className="text-xs text-gray-400 mb-1">Órgão aprovador</p>
+                  <p className="text-xs text-gray-400 mb-1">{t('Órgão aprovador')}</p>
                   <p className="font-semibold text-gray-700 text-sm">{(selecionado as any).orgaoAprovador}</p>
                 </div>
                 <div className="bg-white/70 rounded-lg p-3">
-                  <p className="text-xs text-gray-400 mb-1">Tipo de contrato</p>
+                  <p className="text-xs text-gray-400 mb-1">{t('Tipo de contrato')}</p>
                   <p className="font-semibold text-gray-700 text-sm">{(selecionado as any).tipoContrato}</p>
                 </div>
               </div>
 
               {/* Áreas de foco */}
               <div>
-                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Áreas de foco</p>
+                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">{t('Áreas de foco')}</p>
                 <div className="flex flex-wrap gap-2">
                   {(selecionado as any).focoAreas.map((a: string) => (
                     <span key={a} className="px-2 py-0.5 bg-white/60 border border-current/20 text-xs rounded-full">
@@ -224,7 +225,7 @@ export default function CaptacaoPage() {
               {/* Benefícios + Obrigações */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="bg-white/70 rounded-lg p-4">
-                  <p className="text-xs font-semibold text-gray-500 uppercase mb-2">Benefícios para o Patrocinador</p>
+                  <p className="text-xs font-semibold text-gray-500 uppercase mb-2">{t('Benefícios para o Patrocinador')}</p>
                   <ul className="space-y-1">
                     {(selecionado as any).beneficiosEmpresa.map((b: string, i: number) => (
                       <li key={i} className="text-xs text-gray-700 flex gap-1.5">
@@ -234,7 +235,7 @@ export default function CaptacaoPage() {
                   </ul>
                 </div>
                 <div className="bg-white/70 rounded-lg p-4">
-                  <p className="text-xs font-semibold text-gray-500 uppercase mb-2">Obrigações da ONG</p>
+                  <p className="text-xs font-semibold text-gray-500 uppercase mb-2">{t('Obrigações da ONG')}</p>
                   <ul className="space-y-1">
                     {(selecionado as any).obrigacoesONG.map((o: string, i: number) => (
                       <li key={i} className="text-xs text-gray-700 flex gap-1.5">
@@ -247,7 +248,7 @@ export default function CaptacaoPage() {
 
               {/* Etapas */}
               <div>
-                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Etapas do Processo</p>
+                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">{t('Etapas do Processo')}</p>
                 <div className="space-y-2">
                   {(selecionado as any).etapas.map((e: any, i: number) => (
                     <div key={i} className="flex gap-3 items-start bg-white/50 rounded-lg p-2.5">
@@ -266,7 +267,7 @@ export default function CaptacaoPage() {
               {/* ONGs sugeridas */}
               {(selecionado as any).ongsSugeridas && (
                 <div className="bg-white/70 rounded-lg p-3">
-                  <p className="text-xs font-semibold text-gray-500 uppercase mb-2">Tipos de ONG elegíveis</p>
+                  <p className="text-xs font-semibold text-gray-500 uppercase mb-2">{t('Tipos de ONG elegíveis')}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {(selecionado as any).ongsSugeridas.map((o: string) => (
                       <span key={o} className="px-2 py-0.5 bg-white border border-current/20 text-xs rounded-full text-gray-700">
@@ -279,7 +280,7 @@ export default function CaptacaoPage() {
 
               {/* Aviso legal */}
               <p className="text-xs text-gray-400 italic">
-                ⚠️ As informações acima têm caráter orientativo. Consulte sempre um advogado ou contador especializado em terceiro setor antes de formalizar qualquer destinação fiscal.
+                {t('⚠️ As informações acima têm caráter orientativo. Consulte sempre um advogado ou contador especializado em terceiro setor antes de formalizar qualquer destinação fiscal.')}
               </p>
             </div>
           )}
@@ -292,11 +293,11 @@ export default function CaptacaoPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Inputs */}
             <div className="space-y-4">
-              <h2 className="text-base font-semibold text-gray-800">Dados do Financiador</h2>
+              <h2 className="text-base font-semibold text-gray-800">{t('Dados do Financiador')}</h2>
 
               <div>
                 <label className="block text-xs font-medium text-gray-600 mb-1">
-                  Mecanismo de captação
+                  {t('Mecanismo de captação')}
                 </label>
                 <select
                   value={calcMarco}
@@ -316,7 +317,7 @@ export default function CaptacaoPage() {
 
               <div>
                 <label className="block text-xs font-medium text-gray-600 mb-1">
-                  Lucro anual estimado (R$)
+                  {t('Lucro anual estimado (R$)')}
                 </label>
                 <input
                   type="number"
@@ -326,12 +327,12 @@ export default function CaptacaoPage() {
                   onChange={(e) => setLucroAnual(Number(e.target.value))}
                   className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brand-300"
                 />
-                <p className="text-xs text-gray-400 mt-1">Base para cálculo do IR (IRPJ + CSLL)</p>
+                <p className="text-xs text-gray-400 mt-1">{t('Base para cálculo do IR (IRPJ + CSLL)')}</p>
               </div>
 
               <div>
                 <label className="block text-xs font-medium text-gray-600 mb-1">
-                  Receita operacional líquida anual (R$)
+                  {t('Receita operacional líquida anual (R$)')}
                 </label>
                 <input
                   type="number"
@@ -341,12 +342,12 @@ export default function CaptacaoPage() {
                   onChange={(e) => setReceitaOp(Number(e.target.value))}
                   className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brand-300"
                 />
-                <p className="text-xs text-gray-400 mt-1">Usado para dedução como despesa operacional (Doação Direta)</p>
+                <p className="text-xs text-gray-400 mt-1">{t('Usado para dedução como despesa operacional (Doação Direta)')}</p>
               </div>
 
               <div>
                 <label className="block text-xs font-medium text-gray-600 mb-1">
-                  Valor do aporte / doação pretendida (R$)
+                  {t('Valor do aporte / doação pretendida (R$)')}
                 </label>
                 <input
                   type="number"
@@ -361,17 +362,16 @@ export default function CaptacaoPage() {
 
             {/* Resultado */}
             <div className="space-y-4">
-              <h2 className="text-base font-semibold text-gray-800">Resultado da Simulação</h2>
+              <h2 className="text-base font-semibold text-gray-800">{t('Resultado da Simulação')}</h2>
 
               {marcoCalc?.deducaoTipo === 'nao_aplicavel' ? (
                 <div className="rounded-xl border-2 border-gray-200 bg-gray-50 p-5 space-y-3">
                   <div className="flex items-center gap-2 text-gray-600">
                     <span className="text-2xl">{marcoCalc?.icone}</span>
-                    <p className="font-medium">Mecanismo público — sem dedução fiscal privada</p>
+                    <p className="font-medium">{t('Mecanismo público — sem dedução fiscal privada')}</p>
                   </div>
                   <p className="text-sm text-gray-500">
-                    O MROSC (Marco Regulatório das OSCs) é aplicável principalmente para parcerias com poder público.
-                    Não há dedução fiscal para patrocinadores privados nesta modalidade.
+                    {t('O MROSC (Marco Regulatório das OSCs) é aplicável principalmente para parcerias com poder público. Não há dedução fiscal para patrocinadores privados nesta modalidade.')}
                   </p>
                 </div>
               ) : (
@@ -383,19 +383,19 @@ export default function CaptacaoPage() {
                     </p>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <p className="text-xs text-gray-500">Valor do aporte</p>
+                        <p className="text-xs text-gray-500">{t('Valor do aporte')}</p>
                         <p className="text-2xl font-bold text-gray-900">{fmt(valorDoacao)}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-gray-500">Economia fiscal estimada</p>
+                        <p className="text-xs text-gray-500">{t('Economia fiscal estimada')}</p>
                         <p className="text-2xl font-bold text-green-700">{fmt(resultado.economiaEstimada)}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-gray-500">Custo efetivo ao patrocinador</p>
+                        <p className="text-xs text-gray-500">{t('Custo efetivo ao patrocinador')}</p>
                         <p className="text-xl font-bold text-gray-700">{fmt(resultado.valorEfetivo)}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-gray-500">Desconto real</p>
+                        <p className="text-xs text-gray-500">{t('Desconto real')}</p>
                         <p className="text-xl font-bold text-brand-700">{fmtPct(resultado.percentualDesconto)}</p>
                       </div>
                     </div>
@@ -403,22 +403,22 @@ export default function CaptacaoPage() {
 
                   {/* Detalhes do cálculo */}
                   <div className="rounded-xl border border-gray-200 bg-white p-4 space-y-2 text-sm">
-                    <p className="text-xs font-semibold text-gray-500 uppercase">Detalhes do cálculo</p>
+                    <p className="text-xs font-semibold text-gray-500 uppercase">{t('Detalhes do cálculo')}</p>
                     <div className="flex justify-between text-gray-600">
-                      <span>IR total estimado</span>
+                      <span>{t('IR total estimado')}</span>
                       <span className="font-medium">{fmt(resultado.IR_TOTAL ?? 0)}</span>
                     </div>
                     <div className="flex justify-between text-gray-600">
-                      <span>Limite de dedução ({marcoCalc?.deducaoLabel})</span>
+                      <span>{t('Limite de dedução (')}{marcoCalc?.deducaoLabel})</span>
                       <span className="font-medium">{fmt(resultado.limiteDeducao ?? 0)}</span>
                     </div>
                     <div className="flex justify-between text-gray-600">
-                      <span>Valor válido para dedução</span>
+                      <span>{t('Valor válido para dedução')}</span>
                       <span className="font-medium">{fmt(Math.min(valorDoacao, resultado.limiteDeducao ?? 0))}</span>
                     </div>
                     <div className="h-px bg-gray-100" />
                     <div className="flex justify-between font-semibold text-gray-800">
-                      <span>Economia fiscal efetiva</span>
+                      <span>{t('Economia fiscal efetiva')}</span>
                       <span className="text-green-700">{fmt(resultado.economiaEstimada)}</span>
                     </div>
                   </div>
@@ -428,8 +428,7 @@ export default function CaptacaoPage() {
                     <div className="rounded-lg border border-yellow-200 bg-yellow-50 p-3 text-xs text-yellow-800 flex gap-2">
                       <span className="shrink-0">⚠️</span>
                       <span>
-                        O valor do aporte ({fmt(valorDoacao)}) supera o limite de dedução ({fmt(resultado.limiteDeducao ?? 0)}).
-                        Apenas {fmt(resultado.limiteDeducao ?? 0)} será deduzível. A diferença de {fmt(valorDoacao - (resultado.limiteDeducao ?? 0))} não gera economia fiscal.
+                        {t('O valor do aporte (')}{fmt(valorDoacao)}{t(') supera o limite de dedução (')}{fmt(resultado.limiteDeducao ?? 0)}{t('). Apenas')} {fmt(resultado.limiteDeducao ?? 0)} {t('será deduzível. A diferença de')} {fmt(valorDoacao - (resultado.limiteDeducao ?? 0))} {t('não gera economia fiscal.')}
                       </span>
                     </div>
                   )}
@@ -438,24 +437,23 @@ export default function CaptacaoPage() {
                     <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-xs text-blue-800 flex gap-2">
                       <span className="shrink-0">ℹ️</span>
                       <span>
-                        Este mecanismo é exclusivo para empresas no regime de <strong>Lucro Real</strong>.
-                        Empresas no Lucro Presumido ou Simples Nacional não podem utilizar este incentivo.
+                        {t('Este mecanismo é exclusivo para empresas no regime de')} <strong>{t('Lucro Real')}</strong>{t('. Empresas no Lucro Presumido ou Simples Nacional não podem utilizar este incentivo.')}
                       </span>
                     </div>
                   )}
 
                   {/* Documentos necessários */}
                   <div className="rounded-xl border border-gray-200 bg-white p-4">
-                    <p className="text-xs font-semibold text-gray-500 uppercase mb-2">Documentos necessários</p>
+                    <p className="text-xs font-semibold text-gray-500 uppercase mb-2">{t('Documentos necessários')}</p>
                     <ul className="space-y-1">
                       {[
                         marcoCalc?.tipoContrato && `${marcoCalc.tipoContrato} assinado`,
-                        'CNPJ e certidões negativas da ONG',
-                        marcoCalc?.orgaoAprovador !== 'Nenhum (declaração na DIPJ/ECF)'
-                          ? `Aprovação do ${marcoCalc?.orgaoAprovador}`
-                          : 'Recibo/NF emitido pela ONG',
-                        'Comprovante de transferência bancária',
-                        'Lançamento na ECF/DIPJ do exercício',
+                        t('CNPJ e certidões negativas da ONG'),
+                        marcoCalc?.orgaoAprovador !== t('Nenhum (declaração na DIPJ/ECF)')
+                          ? t('Aprovação do {0}', marcoCalc?.orgaoAprovador)
+                          : t('Recibo/NF emitido pela ONG'),
+                        t('Comprovante de transferência bancária'),
+                        t('Lançamento na ECF/DIPJ do exercício'),
                       ].filter(Boolean).map((doc, i) => (
                         <li key={i} className="flex gap-2 text-xs text-gray-700">
                           <span className="text-brand-500 shrink-0">📄</span>{doc}
@@ -468,25 +466,24 @@ export default function CaptacaoPage() {
 
               {/* Aviso legal */}
               <p className="text-xs text-gray-400 italic">
-                ⚠️ Simulação de caráter orientativo. Alíquotas e limites podem variar por porte, setor e exercício fiscal.
-                Consulte seu contador ou advogado tributarista antes de tomar qualquer decisão.
+                {t('⚠️ Simulação de caráter orientativo. Alíquotas e limites podem variar por porte, setor e exercício fiscal. Consulte seu contador ou advogado tributarista antes de tomar qualquer decisão.')}
               </p>
             </div>
           </div>
 
           {/* Tabela comparativa */}
           <div>
-            <h2 className="text-base font-semibold text-gray-800 mb-3">Comparativo de Todos os Mecanismos</h2>
+            <h2 className="text-base font-semibold text-gray-800 mb-3">{t('Comparativo de Todos os Mecanismos')}</h2>
             <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
               <table className="w-full text-sm">
                 <thead className="bg-gray-50 border-b border-gray-200">
                   <tr>
-                    <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Mecanismo</th>
-                    <th className="text-right px-3 py-3 text-xs font-semibold text-gray-500 uppercase">Limite</th>
-                    <th className="text-right px-3 py-3 text-xs font-semibold text-gray-500 uppercase">Economia (sim.)</th>
-                    <th className="text-right px-3 py-3 text-xs font-semibold text-gray-500 uppercase">Custo efetivo</th>
-                    <th className="px-3 py-3 text-xs font-semibold text-gray-500 uppercase">Regime</th>
-                    <th className="px-3 py-3 text-xs font-semibold text-gray-500 uppercase">Prazo</th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase">{t('Mecanismo')}</th>
+                    <th className="text-right px-3 py-3 text-xs font-semibold text-gray-500 uppercase">{t('Limite')}</th>
+                    <th className="text-right px-3 py-3 text-xs font-semibold text-gray-500 uppercase">{t('Economia (sim.)')}</th>
+                    <th className="text-right px-3 py-3 text-xs font-semibold text-gray-500 uppercase">{t('Custo efetivo')}</th>
+                    <th className="px-3 py-3 text-xs font-semibold text-gray-500 uppercase">{t('Regime')}</th>
+                    <th className="px-3 py-3 text-xs font-semibold text-gray-500 uppercase">{t('Prazo')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
@@ -519,9 +516,9 @@ export default function CaptacaoPage() {
                         </td>
                         <td className="px-3 py-3">
                           <div className="flex flex-wrap gap-1">
-                            {m.eligibilidade.lucroReal && <span className="px-1 py-0.5 bg-green-50 text-green-700 text-xs rounded">LR</span>}
-                            {m.eligibilidade.lucroPresumido && <span className="px-1 py-0.5 bg-blue-50 text-blue-700 text-xs rounded">LP</span>}
-                            {m.eligibilidade.simplesNacional && <span className="px-1 py-0.5 bg-purple-50 text-purple-700 text-xs rounded">SN</span>}
+                            {m.eligibilidade.lucroReal && <span className="px-1 py-0.5 bg-green-50 text-green-700 text-xs rounded">{t('LR')}</span>}
+                            {m.eligibilidade.lucroPresumido && <span className="px-1 py-0.5 bg-blue-50 text-blue-700 text-xs rounded">{t('LP')}</span>}
+                            {m.eligibilidade.simplesNacional && <span className="px-1 py-0.5 bg-purple-50 text-purple-700 text-xs rounded">{t('SN')}</span>}
                           </div>
                         </td>
                         <td className="px-3 py-3 text-xs text-gray-500">{m.prazoAprovacao}</td>
@@ -532,7 +529,7 @@ export default function CaptacaoPage() {
               </table>
             </div>
             <p className="text-xs text-gray-400 mt-2">
-              Clique em uma linha para selecionar o mecanismo e recalcular. LR = Lucro Real · LP = Lucro Presumido · SN = Simples Nacional.
+              {t('Clique em uma linha para selecionar o mecanismo e recalcular. LR = Lucro Real · LP = Lucro Presumido · SN = Simples Nacional.')}
             </p>
           </div>
         </div>

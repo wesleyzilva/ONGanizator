@@ -5,6 +5,7 @@ import { Pagina } from '@/components/ui/Pagina';
 import { Cartao } from '@/components/ui/Cartao';
 import { Etiqueta } from '@/components/ui/Etiqueta';
 import { Building2, HandCoins, Sprout, Users } from 'lucide-react';
+import { LOCALE, tr } from '@/i18n';
 
 export default async function DashboardPage() {
   const data = await api.dashboard();
@@ -17,19 +18,19 @@ export default async function DashboardPage() {
       : `R$ ${(n / 1_000).toFixed(0)}K`;
 
   return (
-    <Pagina titulo="Dashboard Executivo" descricao="Visão geral do ecossistema de impacto social" espaco="amplo">
+    <Pagina titulo={tr('Dashboard Executivo')} descricao={tr('Visão geral do ecossistema de impacto social')} espaco="amplo">
 
       {/* KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard title="Organizações" value={data.totalOrganizacoes} sub="Ativamente cadastradas" Icon={Building2} />
-        <KpiCard title="Projetos" value={data.totalProjetos} sub={`${data.projetosPorStatus?.ativo || 0} ativos`} Icon={Sprout} />
-        <KpiCard title="Total Captado" value={fmt(data.totalCaptadoBRL)} sub={`${captadoPct}% da meta total`} Icon={HandCoins} />
-        <KpiCard title="Beneficiários" value={data.totalBeneficiarios?.toLocaleString('pt-BR')} sub="Impacto direto estimado" Icon={Users} />
+        <KpiCard title={tr('Organizações')} value={data.totalOrganizacoes} sub={tr('Ativamente cadastradas')} Icon={Building2} />
+        <KpiCard title={tr('Projetos')} value={data.totalProjetos} sub={`${data.projetosPorStatus?.ativo || 0} ativos`} Icon={Sprout} />
+        <KpiCard title={tr('Total Captado')} value={fmt(data.totalCaptadoBRL)} sub={tr('{0}% da meta total', captadoPct)} Icon={HandCoins} />
+        <KpiCard title={tr('Beneficiários')} value={data.totalBeneficiarios?.toLocaleString(LOCALE)} sub={tr('Impacto direto estimado')} Icon={Users} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Status dos projetos */}
-        <Cartao titulo="Projetos por Status">
+        <Cartao titulo={tr('Projetos por Status')}>
           <div className="space-y-3">
             {Object.entries(data.projetosPorStatus || {}).map(([status, count]) => (
               <div key={status} className="flex items-center justify-between">
@@ -41,7 +42,7 @@ export default async function DashboardPage() {
         </Cartao>
 
         {/* Top projetos */}
-        <Cartao titulo="Top Projetos por Captação">
+        <Cartao titulo={tr('Top Projetos por Captação')}>
           <div className="space-y-3">
             {(data.topProjetos || []).map((p: any) => (
               <div key={p.id} className="flex items-center justify-between">
@@ -51,7 +52,7 @@ export default async function DashboardPage() {
                 </div>
                 <div className="text-right">
                   <p className="text-sm font-semibold text-brand-600">{fmt(p.valorCaptado)}</p>
-                  <p className="text-xs text-gray-400">de {fmt(p.valorMeta)}</p>
+                  <p className="text-xs text-gray-400">{tr('de')} {fmt(p.valorMeta)}</p>
                 </div>
               </div>
             ))}
@@ -60,11 +61,11 @@ export default async function DashboardPage() {
       </div>
 
       {/* ODS */}
-      <Cartao titulo="Cobertura por ODS">
+      <Cartao titulo={tr('Cobertura por ODS')}>
         <div className="flex flex-wrap gap-2">
           {Object.entries(data.distribuicaoODS || {}).sort((a, b) => Number(b[1]) - Number(a[1])).map(([ods, count]) => (
             <Etiqueta key={ods} tom="marca" className="px-3 py-1">
-              {ods} · {String(count)} projetos
+              {ods} · {String(count)} {tr('projetos')}
             </Etiqueta>
           ))}
         </div>

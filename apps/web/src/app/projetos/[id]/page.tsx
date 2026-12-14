@@ -1,17 +1,18 @@
 import { api } from '@/lib/api';
 import { PROJECTS, SELO_CRITERIOS } from '@/lib/mockData';
 import Link from 'next/link';
+import { LOCALE, tr } from '@/i18n';
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ id: p.id }));
 }
 
 const STATUS_LABEL: Record<string, string> = {
-  ativo: 'Ativo',
-  em_avaliacao: 'Em Avaliação',
-  aprovado_para_prospeccao: 'Aprovado p/ Prospecção',
-  rascunho: 'Rascunho',
-  concluido: 'Concluído',
+  ativo: tr('Ativo'),
+  em_avaliacao: tr('Em Avaliação'),
+  aprovado_para_prospeccao: tr('Aprovado p/ Prospecção'),
+  rascunho: tr('Rascunho'),
+  concluido: tr('Concluído'),
 };
 
 const STATUS_COLOR: Record<string, string> = {
@@ -23,15 +24,15 @@ const STATUS_COLOR: Record<string, string> = {
 };
 
 const MARCO_STATUS: Record<string, { label: string; cls: string; icon: string }> = {
-  concluido: { label: 'Concluído', cls: 'bg-green-100 text-green-800', icon: '✅' },
-  em_andamento: { label: 'Em andamento', cls: 'bg-blue-100 text-blue-800', icon: '🔄' },
-  pendente: { label: 'Pendente', cls: 'bg-gray-100 text-gray-600', icon: '⏳' },
+  concluido: { label: tr('Concluído'), cls: 'bg-green-100 text-green-800', icon: '✅' },
+  em_andamento: { label: tr('Em andamento'), cls: 'bg-blue-100 text-blue-800', icon: '🔄' },
+  pendente: { label: tr('Pendente'), cls: 'bg-gray-100 text-gray-600', icon: '⏳' },
 };
 
 const META_STATUS: Record<string, { label: string; bar: string }> = {
-  concluido: { label: 'Concluído', bar: 'bg-green-500' },
-  em_andamento: { label: 'Em andamento', bar: 'bg-blue-500' },
-  atencao: { label: 'Atenção', bar: 'bg-yellow-500' },
+  concluido: { label: tr('Concluído'), bar: 'bg-green-500' },
+  em_andamento: { label: tr('Em andamento'), bar: 'bg-blue-500' },
+  atencao: { label: tr('Atenção'), bar: 'bg-yellow-500' },
 };
 
 const TIMELINE_ICON: Record<string, string> = {
@@ -64,8 +65,8 @@ export default async function ProjetoDetalheePage({
   if (!detalhes) {
     return (
       <div className="p-8 text-center text-gray-500">
-        Projeto não encontrado.{' '}
-        <Link href="/projetos" className="text-brand-600 underline">Voltar</Link>
+        {tr('Projeto não encontrado.')}{' '}
+        <Link href="/projetos" className="text-brand-600 underline">{tr('Voltar')}</Link>
       </div>
     );
   }
@@ -79,7 +80,7 @@ export default async function ProjetoDetalheePage({
       <div className="flex items-start justify-between gap-4">
         <div>
           <Link href="/projetos" className="text-xs text-gray-400 hover:text-brand-600">
-            ← Projetos
+            {tr('← Projetos')}
           </Link>
           <h1 className="text-2xl font-bold text-gray-900 mt-1">{projeto.titulo}</h1>
           <p className="text-sm text-gray-500 mt-1">{projeto.descricao}</p>
@@ -95,7 +96,7 @@ export default async function ProjetoDetalheePage({
             )}
             {projeto.ods.map((o: number) => (
               <span key={o} className="px-1.5 py-0.5 bg-green-50 text-green-700 text-xs rounded font-medium">
-                ODS {o}
+                {tr('ODS')} {o}
               </span>
             ))}
           </div>
@@ -103,19 +104,19 @@ export default async function ProjetoDetalheePage({
         <div className="flex flex-col gap-2 sm:flex-row flex-wrap">
           <Link href={`/projetos/${id}/proposta`}
             className="shrink-0 px-4 py-2 bg-emerald-600 text-white text-sm font-medium rounded-lg hover:bg-emerald-700 transition-colors">
-            🤝 Gerar Proposta
+            {tr('🤝 Gerar Proposta')}
           </Link>
           <Link href={`/projetos/${id}/relatorio/anual`}
             className="shrink-0 px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-lg hover:bg-brand-700 transition-colors">
-            📋 Relatório Anual
+            {tr('📋 Relatório Anual')}
           </Link>
           <Link href={`/projetos/${id}/auditoria`}
             className="shrink-0 px-4 py-2 bg-slate-700 text-white text-sm font-medium rounded-lg hover:bg-slate-800 transition-colors">
-            📦 Pacote de Auditoria
+            {tr('📦 Pacote de Auditoria')}
           </Link>
           <Link href={`/projetos/${id}/relatorio`}
             className="shrink-0 px-4 py-2 border border-brand-300 text-brand-700 text-sm font-medium rounded-lg hover:bg-brand-50 transition-colors">
-            + Novo Relatório
+            {tr('+ Novo Relatório')}
           </Link>
         </div>
       </div>
@@ -129,16 +130,16 @@ export default async function ProjetoDetalheePage({
         return (
           <div className="card p-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Selo de Maturidade Auditável</p>
+              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">{tr('Selo de Maturidade Auditável')}</p>
               {s ? (
                 <div className="flex items-center gap-2">
                   <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-sm font-bold ${s.cor}`}>
                     {s.icon} {s.label}
                   </span>
-                  <span className="text-xs text-gray-500">Certificado pela plataforma</span>
+                  <span className="text-xs text-gray-500">{tr('Certificado pela plataforma')}</span>
                 </div>
               ) : (
-                <span className="text-sm text-gray-400 italic">Sem selo ainda — veja os critérios abaixo</span>
+                <span className="text-sm text-gray-400 italic">{tr('Sem selo ainda — veja os critérios abaixo')}</span>
               )}
               {s && (
                 <ul className="mt-3 space-y-1">
@@ -152,7 +153,7 @@ export default async function ProjetoDetalheePage({
             </div>
             {proximoS && (
               <div className="shrink-0 rounded-xl border border-dashed border-gray-200 bg-gray-50 p-4 max-w-xs">
-                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Próximo: {proximoS.icon} {proximoS.label}</p>
+                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">{tr('Próximo:')} {proximoS.icon} {proximoS.label}</p>
                 <ul className="space-y-1">
                   {proximoS.criterios.map((c) => (
                     <li key={c} className="flex items-start gap-1.5 text-xs text-gray-500">
@@ -167,28 +168,28 @@ export default async function ProjetoDetalheePage({
       })()}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="card p-4 text-center">
-          <p className="text-xs text-gray-500 mb-1">Meta total</p>
+          <p className="text-xs text-gray-500 mb-1">{tr('Meta total')}</p>
           <p className="text-xl font-bold text-gray-900">{fmt(projeto.valorMeta)}</p>
         </div>
         <div className="card p-4 text-center">
-          <p className="text-xs text-gray-500 mb-1">Captado</p>
+          <p className="text-xs text-gray-500 mb-1">{tr('Captado')}</p>
           <p className="text-xl font-bold text-brand-600">{fmt(projeto.valorCaptado)}</p>
         </div>
         <div className="card p-4 text-center">
-          <p className="text-xs text-gray-500 mb-1">% captado</p>
+          <p className="text-xs text-gray-500 mb-1">{tr('% captado')}</p>
           <p className="text-xl font-bold text-gray-900">{percentualCaptado}%</p>
         </div>
         <div className="card p-4 text-center">
-          <p className="text-xs text-gray-500 mb-1">Beneficiários</p>
-          <p className="text-xl font-bold text-gray-900">{projeto.beneficiarios.toLocaleString('pt-BR')}</p>
+          <p className="text-xs text-gray-500 mb-1">{tr('Beneficiários')}</p>
+          <p className="text-xl font-bold text-gray-900">{projeto.beneficiarios.toLocaleString(LOCALE)}</p>
         </div>
       </div>
 
       {/* barra de captação */}
       <div className="card p-4">
         <div className="flex justify-between text-xs text-gray-500 mb-1">
-          <span>Progresso de captação</span>
-          <span>{percentualCaptado}% de {fmt(projeto.valorMeta)}</span>
+          <span>{tr('Progresso de captação')}</span>
+          <span>{percentualCaptado}{tr('% de')} {fmt(projeto.valorMeta)}</span>
         </div>
         <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
           <div
@@ -201,7 +202,7 @@ export default async function ProjetoDetalheePage({
       {/* ── Objetivos Estratégicos ─────────────────────────────────────── */}
       {objetivos.length > 0 && (
         <section>
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">🎯 Objetivos Estratégicos</h2>
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">{tr('🎯 Objetivos Estratégicos')}</h2>
           <div className="grid md:grid-cols-2 gap-4">
             {objetivos.map((obj: any) => (
               <div key={obj.id} className="card p-5 border-l-4 border-brand-500">
@@ -210,11 +211,11 @@ export default async function ProjetoDetalheePage({
                 <div className="flex flex-wrap gap-1">
                   {obj.ods.map((o: number) => (
                     <span key={o} className="px-1.5 py-0.5 bg-green-50 text-green-700 text-xs rounded font-medium">
-                      ODS {o}
+                      {tr('ODS')} {o}
                     </span>
                   ))}
                 </div>
-                <p className="text-xs text-gray-400 mt-2">Indicador: <span className="font-medium text-gray-700">{obj.indicadorPrincipal}</span></p>
+                <p className="text-xs text-gray-400 mt-2">{tr('Indicador:')} <span className="font-medium text-gray-700">{obj.indicadorPrincipal}</span></p>
               </div>
             ))}
           </div>
@@ -224,17 +225,17 @@ export default async function ProjetoDetalheePage({
       {/* ── Metas e Indicadores ───────────────────────────────────────── */}
       {metas.length > 0 && (
         <section>
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">📈 Metas e Indicadores</h2>
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">{tr('📈 Metas e Indicadores')}</h2>
           <div className="card overflow-hidden">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-gray-100 bg-gray-50">
-                  <th className="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wide">Meta</th>
-                  <th className="text-center py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wide">Linha base</th>
-                  <th className="text-center py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wide">Alvo</th>
-                  <th className="text-center py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wide">Realizado</th>
-                  <th className="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wide w-40">Progresso</th>
-                  <th className="text-center py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wide">Prazo</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wide">{tr('Meta')}</th>
+                  <th className="text-center py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wide">{tr('Linha base')}</th>
+                  <th className="text-center py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wide">{tr('Alvo')}</th>
+                  <th className="text-center py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wide">{tr('Realizado')}</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wide w-40">{tr('Progresso')}</th>
+                  <th className="text-center py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wide">{tr('Prazo')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
@@ -248,8 +249,8 @@ export default async function ProjetoDetalheePage({
                         <p className="text-xs text-gray-400">{m.frequencia}</p>
                       </td>
                       <td className="py-3 px-4 text-center text-gray-600">{m.linhaDeBase} {m.unidade}</td>
-                      <td className="py-3 px-4 text-center font-medium text-gray-900">{m.alvo.toLocaleString('pt-BR')} {m.unidade}</td>
-                      <td className="py-3 px-4 text-center font-bold text-brand-600">{m.realizado.toLocaleString('pt-BR')}</td>
+                      <td className="py-3 px-4 text-center font-medium text-gray-900">{m.alvo.toLocaleString(LOCALE)} {m.unidade}</td>
+                      <td className="py-3 px-4 text-center font-bold text-brand-600">{m.realizado.toLocaleString(LOCALE)}</td>
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-2">
                           <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
@@ -271,11 +272,11 @@ export default async function ProjetoDetalheePage({
       {/* ── Orçamento ─────────────────────────────────────────────────── */}
       {orcamento.rubricas.length > 0 && (
         <section>
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">💰 Orçamento Detalhado</h2>
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">{tr('💰 Orçamento Detalhado')}</h2>
           <div className="grid md:grid-cols-2 gap-6">
             {/* rubricas */}
             <div className="card p-5">
-              <h3 className="text-sm font-semibold text-gray-700 mb-4">Distribuição por rubrica</h3>
+              <h3 className="text-sm font-semibold text-gray-700 mb-4">{tr('Distribuição por rubrica')}</h3>
               <div className="space-y-3">
                 {orcamento.rubricas.map((r: any) => (
                   <div key={r.nome}>
@@ -290,19 +291,19 @@ export default async function ProjetoDetalheePage({
                 ))}
               </div>
               <div className="mt-4 pt-4 border-t border-gray-100 flex justify-between">
-                <span className="font-semibold text-gray-700">Total</span>
+                <span className="font-semibold text-gray-700">{tr('Total')}</span>
                 <span className="font-bold text-gray-900">{fmt(orcamento.total)}</span>
               </div>
             </div>
 
             {/* parcelas */}
             <div className="card p-5">
-              <h3 className="text-sm font-semibold text-gray-700 mb-4">Parcelas vinculadas a marcos</h3>
+              <h3 className="text-sm font-semibold text-gray-700 mb-4">{tr('Parcelas vinculadas a marcos')}</h3>
               <div className="space-y-3">
                 {orcamento.parcelas.map((p: any) => (
                   <div key={p.numero} className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-gray-900">Parcela {p.numero}</p>
+                      <p className="text-sm font-medium text-gray-900">{tr('Parcela')} {p.numero}</p>
                       <p className="text-xs text-gray-400">{p.marco}</p>
                     </div>
                     <div className="text-right">
@@ -324,7 +325,7 @@ export default async function ProjetoDetalheePage({
       {/* ── Cronograma / Marcos ───────────────────────────────────────── */}
       {marcos.length > 0 && (
         <section>
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">🏁 Cronograma e Marcos</h2>
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">{tr('🏁 Cronograma e Marcos')}</h2>
           <div className="space-y-4">
             {marcos.map((m: any, idx: number) => {
               const ms = MARCO_STATUS[m.status] ?? MARCO_STATUS.pendente;
@@ -343,8 +344,8 @@ export default async function ProjetoDetalheePage({
                       </div>
                       <p className="text-sm text-gray-500 mb-2">{m.descricao}</p>
                       <div className="flex flex-wrap items-center gap-4 text-xs text-gray-400">
-                        <span>📅 Prazo: <strong className="text-gray-700">{new Date(m.prazo).toLocaleDateString('pt-BR')}</strong></span>
-                        <span>💰 Libera: <strong className="text-green-700">{fmt(m.valorLiberado)}</strong></span>
+                        <span>{tr('📅 Prazo:')} <strong className="text-gray-700">{new Date(m.prazo).toLocaleDateString(LOCALE)}</strong></span>
+                        <span>{tr('💰 Libera:')} <strong className="text-green-700">{fmt(m.valorLiberado)}</strong></span>
                       </div>
                       {m.evidencias.length > 0 && (
                         <div className="flex flex-wrap gap-1 mt-2">
@@ -367,7 +368,7 @@ export default async function ProjetoDetalheePage({
       {/* ── Relatórios e Evidências ───────────────────────────────────── */}
       {relatorios.length > 0 && (
         <section>
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">📋 Relatórios e Evidências</h2>
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">{tr('📋 Relatórios e Evidências')}</h2>
           <div className="space-y-6">
             {relatorios.map((rel: any) => (
               <div key={rel.id} className="card p-6">
@@ -375,7 +376,7 @@ export default async function ProjetoDetalheePage({
                   <div>
                     <h3 className="font-semibold text-gray-900">{rel.titulo}</h3>
                     <p className="text-xs text-gray-400 mt-0.5">
-                      {rel.periodo} · Publicado em {new Date(rel.dataPublicacao).toLocaleDateString('pt-BR')}
+                      {rel.periodo} {tr('· Publicado em')} {new Date(rel.dataPublicacao).toLocaleDateString(LOCALE)}
                     </p>
                   </div>
                   <span className="text-xs px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-medium">
@@ -392,8 +393,8 @@ export default async function ProjetoDetalheePage({
                       <div key={ind.nome} className="bg-gray-50 rounded-lg p-3 text-center">
                         <p className="text-xs text-gray-500 mb-1">{ind.nome}</p>
                         <p className="text-lg font-bold text-brand-600">
-                          {ind.realizado.toLocaleString('pt-BR')}
-                          <span className="text-xs text-gray-400 font-normal"> /{ind.meta.toLocaleString('pt-BR')} {ind.unidade}</span>
+                          {ind.realizado.toLocaleString(LOCALE)}
+                          <span className="text-xs text-gray-400 font-normal"> /{ind.meta.toLocaleString(LOCALE)} {ind.unidade}</span>
                         </p>
                         <div className="h-1.5 bg-gray-200 rounded-full mt-1 overflow-hidden">
                           <div
@@ -409,7 +410,7 @@ export default async function ProjetoDetalheePage({
                 {/* evidências */}
                 {rel.evidencias && rel.evidencias.length > 0 && (
                   <div>
-                    <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Evidências</p>
+                    <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">{tr('Evidências')}</p>
                     <div className="flex flex-wrap gap-3">
                       {rel.evidencias.map((ev: any, i: number) => (
                         <div key={i}>
@@ -448,7 +449,7 @@ export default async function ProjetoDetalheePage({
       {/* ── Timeline ──────────────────────────────────────────────────── */}
       {timeline.length > 0 && (
         <section>
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">📅 Linha do Tempo</h2>
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">{tr('📅 Linha do Tempo')}</h2>
           <div className="card p-5">
             <div className="space-y-4">
               {timeline.map((t: any, idx: number) => (
@@ -457,7 +458,7 @@ export default async function ProjetoDetalheePage({
                   <div>
                     <div className="flex items-center gap-2">
                       <p className="font-medium text-gray-900 text-sm">{t.titulo}</p>
-                      <p className="text-xs text-gray-400">{new Date(t.data).toLocaleDateString('pt-BR')}</p>
+                      <p className="text-xs text-gray-400">{new Date(t.data).toLocaleDateString(LOCALE)}</p>
                     </div>
                     <p className="text-sm text-gray-500">{t.descricao}</p>                    {t.responsavel && (
                       <p className="text-xs text-gray-400 mt-0.5">🖊 {t.responsavel}</p>
@@ -472,12 +473,12 @@ export default async function ProjetoDetalheePage({
       {/* ── Depoimentos ───────────────────────────────────────────────── */}
       {depoimentos.length > 0 && (
         <section>
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">💬 Depoimentos de Beneficiários</h2>
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">{tr('💬 Depoimentos de Beneficiários')}</h2>
           <div className="grid md:grid-cols-2 gap-4">
             {depoimentos.map((d: any, idx: number) => (
               <div key={idx} className="card p-5 border-l-4 border-brand-200">
                 <p className="text-sm text-gray-700 italic">"{d.texto}"</p>
-                <p className="text-xs text-gray-400 mt-3">— {d.autor} · {new Date(d.data).toLocaleDateString('pt-BR')}</p>
+                <p className="text-xs text-gray-400 mt-3">— {d.autor} · {new Date(d.data).toLocaleDateString(LOCALE)}</p>
               </div>
             ))}
           </div>

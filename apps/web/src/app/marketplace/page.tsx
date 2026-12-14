@@ -1,6 +1,7 @@
 import { api } from '@/lib/api';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import Link from 'next/link';
+import { LOCALE, t } from '@/i18n';
 
 export default async function MarketplacePage() {
   const { data } = await api.projetos({ status: 'ativo' });
@@ -13,17 +14,17 @@ export default async function MarketplacePage() {
   return (
     <div className="p-8 space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Marketplace de Projetos</h1>
-        <p className="text-sm text-gray-500 mt-1">{data.length} projetos disponíveis para apoio</p>
+        <h1 className="text-2xl font-bold text-gray-900">{t('Marketplace de Projetos')}</h1>
+        <p className="text-sm text-gray-500 mt-1">{data.length} {t('projetos disponíveis para apoio')}</p>
       </div>
 
       <div className="flex gap-2 flex-wrap">
         <select className="text-sm border border-gray-200 rounded-lg px-3 py-2 bg-white">
-          <option>Todos os ODS</option>
-          {[3,6,8,9,12,13,15].map(o => <option key={o}>ODS {o}</option>)}
+          <option>{t('Todos os ODS')}</option>
+          {[3,6,8,9,12,13,15].map(o => <option key={o}>{t('ODS')} {o}</option>)}
         </select>
         <select className="text-sm border border-gray-200 rounded-lg px-3 py-2 bg-white">
-          <option>Todos os estados</option>
+          <option>{t('Todos os estados')}</option>
           {['MT','MS','GO','SP','RJ','BA','PE','AM'].map(e => <option key={e}>{e}</option>)}
         </select>
       </div>
@@ -45,22 +46,22 @@ export default async function MarketplacePage() {
 
                 <div className="mt-4">
                   <div className="flex justify-between text-xs text-gray-500 mb-1">
-                    <span>Captado: {fmt(p.valorCaptado)}</span>
+                    <span>{t('Captado:')} {fmt(p.valorCaptado)}</span>
                     <span>{pct}%</span>
                   </div>
                   <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
                     <div className="h-full bg-brand-500 rounded-full" style={{ width: `${Math.min(pct, 100)}%` }} />
                   </div>
-                  <p className="text-xs text-gray-400 mt-1">Meta: {fmt(p.valorMeta)}</p>
+                  <p className="text-xs text-gray-400 mt-1">{t('Meta:')} {fmt(p.valorMeta)}</p>
                 </div>
 
                 <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between">
                   <div className="flex gap-1 flex-wrap">
                     {p.ods.map((o: number) => (
-                      <span key={o} className="badge bg-green-50 text-green-700">ODS {o}</span>
+                      <span key={o} className="badge bg-green-50 text-green-700">{t('ODS')} {o}</span>
                     ))}
                   </div>
-                  <span className="text-xs text-gray-500">{p.beneficiarios.toLocaleString('pt-BR')} benef.</span>
+                  <span className="text-xs text-gray-500">{p.beneficiarios.toLocaleString(LOCALE)} {t('benef.')}</span>
                 </div>
               </div>
             </Link>

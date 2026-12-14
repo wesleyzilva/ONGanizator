@@ -233,3 +233,41 @@ Próximos, cada um pequeno e conferível com `npm test`, build e comparação de
 | 5 | A identidade anterior (`atual`) e a direção Grace continuam no código e aparecem no guia `/identidade`. Apagar quando a troca estiver consolidada? | Founder |
 | 6 | Emoji que é conteúdo (medalhas dos selos, bandeiras de risco): fica ou vira ícone? | Founder |
 | 7 | `/perfil` só abre para o Administrador; os outros perfis não chegam à própria tela de perfil. Foi mantido como estava. É assim que deve ser? | Founder |
+
+---
+
+## 10. Idiomas
+
+O site sai em português e em inglês. O idioma é escolhido na construção, como a identidade.
+
+| O quê | Onde |
+|---|---|
+| Idioma da construção | `NEXT_PUBLIC_IDIOMA` (`pt` ou `en`), lido em `apps/web/src/i18n/index.ts` e em `apps/web/next.config.js` |
+| Texto de tela | Em português, dentro de `t('...')`, na própria tela |
+| Tradução | `apps/web/src/i18n/en.json`: a chave é o texto em português |
+| Dados de exemplo | `apps/web/src/lib/mockData.ts`: cada `export const` passa por `dados(...)` |
+| Textos da identidade | `apps/web/src/lib/brand.ts`, campo `en` |
+| Datas, números e moeda | `LOCALE`, de `apps/web/src/i18n` |
+| Botão de troca | `apps/web/src/components/ui/TrocaDeIdioma.tsx` |
+| As duas construções | `apps/web/scripts/idiomas.mjs` |
+
+### Como funciona
+
+- `npm run build --workspace=apps/web` constrói duas vezes: o inglês vai para `out/en/` e o português para `out/`. O endereço em inglês é o mesmo da página em português, com `/en` depois da raiz do site.
+- Não há troca de idioma em tempo de uso. O botão PT | EN é um link para a mesma página no outro site, e a página já sai pronta no idioma, sem piscar.
+- Em desenvolvimento, `npm run dev` abre em português e `npm run dev:en --workspace=apps/web` abre em inglês.
+
+### Escrever texto novo
+
+1. Escreva em português dentro de `t()`: `{t('Salvar')}`, `placeholder={t('Seu e-mail')}`, `t('{0} projetos', total)`.
+2. Acrescente a tradução em `en.json`, no mesmo commit.
+3. Rode `npm test`: ele acusa texto fora de `t()`, tradução que falta, tradução sem uso e marcador `{0}` que não bate.
+
+### Cuidados
+
+- A chave de `t()` é sempre um texto fixo. Para valor que vem de dado (um status, por exemplo), o dado fica em português e a tela mostra `t(valor)`. O teste conta esses casos (`chaveDinamica`).
+- Texto que também serve de chave (comparação, índice de objeto) fica em português no dado e só é traduzido ao aparecer.
+- Nome próprio (organização, cidade, pessoa, lei) não se traduz e fica fora de `t()`.
+- Frase com o nome do produto: `t('Bem-vindo {0}!', MARCA.aoNome)`. Em inglês as formas com artigo são só o nome, e a frase em inglês leva a própria preposição.
+- O arquivo que já usa o nome `t` para outra coisa importa `tr`, que é a mesma função.
+- O que o teste não vê: se o inglês está bom. Isso é revisão de gente.

@@ -6,6 +6,7 @@ import clsx from 'clsx';
 import { getMenuGroupsForPerspective, PERSPECTIVE_LABELS } from '@/lib/perspective';
 import { clearUser, getUser, type UserProfile, type Perspective } from '@/lib/mockAuth';
 import { ArrowLeftRight, LogOut } from 'lucide-react';
+import { t } from '@/i18n';
 
 interface SidebarProps {
   perspective: Perspective;
@@ -31,7 +32,7 @@ export function Sidebar({ perspective }: SidebarProps) {
   return (
     <aside className="w-72 h-full bg-white border-r border-gray-200 flex flex-col shrink-0">
       {/* A marca fica só no cabeçalho; aqui é só navegação. */}
-      <nav aria-label="Menu principal" className="flex-1 min-h-0 px-3 py-4 space-y-5 overflow-y-auto">
+      <nav aria-label={t('Menu principal')} className="flex-1 min-h-0 px-3 py-4 space-y-5 overflow-y-auto">
         {menuGroups.map((group) => (
           <div key={group.label}>
             <p className="px-3 mb-1 text-xs font-semibold text-gray-500">{group.label}</p>
@@ -73,14 +74,14 @@ export function Sidebar({ perspective }: SidebarProps) {
             className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-gray-200 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50 transition-colors"
           >
             <ArrowLeftRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-            Trocar perfil
+            {t('Trocar perfil')}
           </Link>
           <button
             onClick={handleSair}
             className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-red-100 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 transition-colors"
           >
             <LogOut className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-            Sair
+            {t('Sair')}
           </button>
         </div>
       </div>

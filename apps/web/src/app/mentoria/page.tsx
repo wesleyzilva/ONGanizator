@@ -1,73 +1,75 @@
+import { t } from '@/i18n';
+
 const MENTORES_DATA = [
   {
     iniciais: 'AC',
     nome: 'Ana Carvalho',
-    area: 'Governança e Compliance',
-    especialidade: 'Estatutos, OSCIP, MROSC',
-    bio: '15 anos assessorando ONGs em formalização e reestruturação jurídica.',
+    area: t('Governança e Compliance'),
+    especialidade: t('Estatutos, OSCIP, MROSC'),
+    bio: t('15 anos assessorando ONGs em formalização e reestruturação jurídica.'),
     avatarBg: 'bg-indigo-600',
     badgeCls: 'bg-indigo-50 text-indigo-700',
   },
   {
     iniciais: 'CM',
     nome: 'Carlos Mendes',
-    area: 'Captação e Incentivos Fiscais',
-    especialidade: 'Rouanet, FIA, Lei do Esporte',
-    bio: 'Ex-Gestor Cultural MinC com vasta experiência em editais federais e estaduais.',
+    area: t('Captação e Incentivos Fiscais'),
+    especialidade: t('Rouanet, FIA, Lei do Esporte'),
+    bio: t('Ex-Gestor Cultural MinC com vasta experiência em editais federais e estaduais.'),
     avatarBg: 'bg-green-600',
     badgeCls: 'bg-green-50 text-green-700',
   },
   {
     iniciais: 'FL',
     nome: 'Fernanda Lima',
-    area: 'Impacto e ESG',
-    especialidade: 'ODS, teoria da mudança, indicadores',
-    bio: 'Doutora em desenvolvimento sustentável com publicações em revistas internacionais.',
+    area: t('Impacto e ESG'),
+    especialidade: t('ODS, teoria da mudança, indicadores'),
+    bio: t('Doutora em desenvolvimento sustentável com publicações em revistas internacionais.'),
     avatarBg: 'bg-emerald-600',
     badgeCls: 'bg-emerald-50 text-emerald-700',
   },
   {
     iniciais: 'RA',
     nome: 'Roberto Alves',
-    area: 'Gestão Financeira',
-    especialidade: 'DRE, fluxo de caixa, prestação de contas',
-    bio: 'Contador CRC com foco exclusivo em organizações do terceiro setor.',
+    area: t('Gestão Financeira'),
+    especialidade: t('DRE, fluxo de caixa, prestação de contas'),
+    bio: t('Contador CRC com foco exclusivo em organizações do terceiro setor.'),
     avatarBg: 'bg-blue-600',
     badgeCls: 'bg-blue-50 text-blue-700',
   },
   {
     iniciais: 'JS',
     nome: 'Juliana Santos',
-    area: 'Comunicação e Fundraising',
-    especialidade: 'Crowdfunding, narrativa de impacto, redes sociais',
-    bio: 'CMO de ONG com 3 campanhas que superaram R$500k em captação digital.',
+    area: t('Comunicação e Fundraising'),
+    especialidade: t('Crowdfunding, narrativa de impacto, redes sociais'),
+    bio: t('CMO de ONG com 3 campanhas que superaram R$500k em captação digital.'),
     avatarBg: 'bg-pink-600',
     badgeCls: 'bg-pink-50 text-pink-700',
   },
   {
     iniciais: 'MO',
     nome: 'Marcos Oliveira',
-    area: 'Projetos e Metas SMART',
-    especialidade: 'OKR, KRs, planejamento estratégico',
-    bio: 'Gestor de projetos sociais certificado PMI com atuação em 30+ organizações.',
+    area: t('Projetos e Metas SMART'),
+    especialidade: t('OKR, KRs, planejamento estratégico'),
+    bio: t('Gestor de projetos sociais certificado PMI com atuação em 30+ organizações.'),
     avatarBg: 'bg-orange-600',
     badgeCls: 'bg-orange-50 text-orange-700',
   },
   {
     iniciais: 'PN',
     nome: 'Patrícia Nunes',
-    area: 'Relações Institucionais',
-    especialidade: 'Parcerias corporativas, GIFE, fundações',
-    bio: '12 anos em institutos empresariais estruturando programas de investimento social.',
+    area: t('Relações Institucionais'),
+    especialidade: t('Parcerias corporativas, GIFE, fundações'),
+    bio: t('12 anos em institutos empresariais estruturando programas de investimento social.'),
     avatarBg: 'bg-purple-600',
     badgeCls: 'bg-purple-50 text-purple-700',
   },
   {
     iniciais: 'DC',
     nome: 'Diego Costa',
-    area: 'Tecnologia para ONGs',
-    especialidade: 'Sistemas de gestão, LGPD, dados',
-    bio: 'CTO de plataforma de impacto social com foco em transformação digital de ONGs.',
+    area: t('Tecnologia para ONGs'),
+    especialidade: t('Sistemas de gestão, LGPD, dados'),
+    bio: t('CTO de plataforma de impacto social com foco em transformação digital de ONGs.'),
     avatarBg: 'bg-cyan-600',
     badgeCls: 'bg-cyan-50 text-cyan-700',
   },
@@ -78,24 +80,24 @@ export default function MentoriaPage() {
     <div className="p-8 space-y-8 max-w-5xl mx-auto">
       {/* header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-800">Mentoria</h1>
+        <h1 className="text-2xl font-bold text-gray-800">{t('Mentoria')}</h1>
         <p className="text-sm text-gray-500 mt-1">
-          Conecte-se com especialistas para acelerar a maturidade institucional da sua organização.
+          {t('Conecte-se com especialistas para acelerar a maturidade institucional da sua organização.')}
         </p>
       </div>
 
       {/* filtro por área — exibição estática de todas as áreas */}
       <div className="flex flex-wrap gap-2">
         {[
-          'Todos',
-          'Governança e Compliance',
-          'Captação e Incentivos Fiscais',
-          'Impacto e ESG',
-          'Gestão Financeira',
-          'Comunicação e Fundraising',
-          'Projetos e Metas SMART',
-          'Relações Institucionais',
-          'Tecnologia para ONGs',
+          t('Todos'),
+          t('Governança e Compliance'),
+          t('Captação e Incentivos Fiscais'),
+          t('Impacto e ESG'),
+          t('Gestão Financeira'),
+          t('Comunicação e Fundraising'),
+          t('Projetos e Metas SMART'),
+          t('Relações Institucionais'),
+          t('Tecnologia para ONGs'),
         ].map((area, i) => (
           <span
             key={area}
@@ -130,7 +132,7 @@ export default function MentoriaPage() {
             </div>
 
             <div>
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Especialidade</p>
+              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">{t('Especialidade')}</p>
               <p className="text-sm text-gray-700">{m.especialidade}</p>
             </div>
 
@@ -140,7 +142,7 @@ export default function MentoriaPage() {
               href="#"
               className="bg-indigo-600 text-white rounded-lg px-4 py-2 text-sm font-medium text-center hover:bg-indigo-700 transition-colors"
             >
-              Agendar mentoria
+              {t('Agendar mentoria')}
             </a>
           </div>
         ))}
@@ -149,7 +151,7 @@ export default function MentoriaPage() {
       {/* rodapé */}
       <div className="text-center pt-4 border-t border-gray-100">
         <a href="#" className="text-sm text-indigo-600 hover:underline font-medium">
-          Quer ser mentor? Cadastre-se como especialista →
+          {t('Quer ser mentor? Cadastre-se como especialista →')}
         </a>
       </div>
     </div>

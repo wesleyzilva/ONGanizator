@@ -16,7 +16,7 @@ O produto se apresenta como SinergIA desde 14/12/2026. O repositório, o endere�
 npm install --workspaces --include-workspace-root --legacy-peer-deps   # instalar
 npm run dev                                                            # web em :3000 e API em :3001
 npm test                                                               # testes das regras de negócio e do design (Node 22+)
-npm run build --workspace=apps/web                                     # build estático, o mesmo do deploy
+npm run build --workspace=apps/web                                     # build estático nos dois idiomas, o mesmo do deploy
 npm run roadmap                                                        # regrava ROADMAP.md, ROADMAP.en.md e o painel a partir de roadmap/roadmap.json
 ```
 
@@ -79,7 +79,17 @@ Push na `main` publica o site (GitHub Actions, depois GitHub Pages). O deploy ro
 - Data, prazo e valor de edital entram com a fonte e a data da conferência. Não invente; o que não foi conferido fica escrito como não conferido.
 - O mesmo vale para número de mercado, regra de edital e nível de maturidade (chaves `mercado`, `jornada_edital` e `validacao`). Conta feita por nós leva o aviso "conta nossa". Tela citada no roadmap precisa existir, com o nome do menu: o teste confere.
 - O português é a fonte. O inglês traduz o sentido, não palavra por palavra, e mantém a voz do founder em primeira pessoa.
-- Os demais documentos e as telas ainda são só em português. O founder pediu as telas nos dois idiomas em 14/12/2026: é a primeira entrega da fase atual do roadmap, com o desenho aprovado antes de começar.
+- Os demais documentos são só em português.
+
+## Idiomas das telas
+
+- O site sai em português, na raiz, e em inglês, em `/en`, cada um em uma construção. `npm run build --workspace=apps/web` faz as duas (`apps/web/scripts/idiomas.mjs`).
+- Texto de tela é escrito em português dentro de `t()` (`apps/web/src/i18n`), e a tradução entra em `apps/web/src/i18n/en.json` no mesmo commit. O teste acusa texto fora de `t()`, tradução que falta e tradução sem uso.
+- Data, número e moeda usam `LOCALE`. Não escreva `'pt-BR'` na tela.
+- Dado de exemplo e chave ficam em português; a tradução acontece ao aparecer. Nome próprio não se traduz.
+- Os textos da identidade em inglês moram em `brand.ts`, no campo `en`, ao lado do português.
+- O teste não vê se o inglês está bom: texto novo em inglês pede revisão de gente.
+- Detalhes em `Arquitetura-Design.md`, seção 10.
 
 ## IA no produto
 

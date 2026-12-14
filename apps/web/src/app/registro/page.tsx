@@ -4,14 +4,15 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getUser, ROLE_TO_PERSPECTIVE, setUser, UserProfile, UserRole } from '@/lib/mockAuth';
+import { t } from '@/i18n';
 
 const ROLE_LABELS: Record<UserRole, string> = {
-  administrador: 'Administrador',
+  administrador: t('Administrador'),
   ong: 'ONG',
-  investidor: 'Investidor',
-  advogado: 'Advogado',
-  contador: 'Contador',
-  fundacao: 'Fundação / Instituto',
+  investidor: t('Investidor'),
+  advogado: t('Advogado'),
+  contador: t('Contador'),
+  fundacao: t('Fundação / Instituto'),
 };
 
 export default function RegisterPage() {
@@ -36,7 +37,7 @@ export default function RegisterPage() {
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!current.email || !current.name || !current.role) {
-      setMessage('Preencha nome, email e perfil para criar sua conta.');
+      setMessage(t('Preencha nome, email e perfil para criar sua conta.'));
       return;
     }
 
@@ -56,25 +57,25 @@ export default function RegisterPage() {
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-2xl space-y-8">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900">Registro de perfil</h1>
-          <p className="mt-2 text-sm text-gray-600">Cadastre um perfil mockado para explorar as jornadas de ONG, Investidor, Advogado/Contador e ADM.</p>
+          <h1 className="text-3xl font-bold tracking-tight text-gray-900">{t('Registro de perfil')}</h1>
+          <p className="mt-2 text-sm text-gray-600">{t('Cadastre um perfil mockado para explorar as jornadas de ONG, Investidor, Advogado/Contador e ADM.')}</p>
         </div>
 
         <div className="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm">
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-700">Nome</label>
+              <label htmlFor="name" className="block text-sm font-medium text-gray-700">{t('Nome')}</label>
               <input
                 id="name"
                 type="text"
                 value={current.name}
                 onChange={(event) => handleChange('name', event.target.value)}
                 className="mt-1 w-full rounded-xl border-gray-300 bg-gray-50 px-4 py-3 focus:border-brand-500 focus:ring-brand-500"
-                placeholder="Seu nome"
+                placeholder={t('Seu nome')}
               />
             </div>
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700">{t('Email')}</label>
               <input
                 id="email"
                 type="email"
@@ -85,7 +86,7 @@ export default function RegisterPage() {
               />
             </div>
             <div>
-              <label htmlFor="role" className="block text-sm font-medium text-gray-700">Perfil</label>
+              <label htmlFor="role" className="block text-sm font-medium text-gray-700">{t('Perfil')}</label>
               <select
                 id="role"
                 value={current.role}
@@ -102,11 +103,11 @@ export default function RegisterPage() {
               type="submit"
               className="w-full rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
             >
-              Criar perfil
+              {t('Criar perfil')}
             </button>
           </form>
           <div className="mt-6 text-center text-sm text-gray-500">
-            <p>Já possui um perfil? <Link href="/login" className="font-semibold text-brand-600 underline">Entrar</Link></p>
+            <p>{t('Já possui um perfil?')} <Link href="/login" className="font-semibold text-brand-600 underline">{t('Entrar')}</Link></p>
           </div>
         </div>
       </div>

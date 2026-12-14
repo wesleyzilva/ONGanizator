@@ -5,6 +5,7 @@ import { Pagina } from '@/components/ui/Pagina';
 import { Cartao } from '@/components/ui/Cartao';
 import { Botao } from '@/components/ui/Botao';
 import Link from 'next/link';
+import { LOCALE, t } from '@/i18n';
 
 function SeloBadge({ selo }: { selo: string | null | undefined }) {
   if (!selo) return null;
@@ -27,22 +28,22 @@ export default async function ProjetosPage() {
 
   return (
     <Pagina
-      titulo="Projetos"
-      descricao={<>{data.length} projetos cadastrados</>}
-      acoes={<Botao href="/projetos/novo">+ Novo Projeto</Botao>}
+      titulo={t('Projetos')}
+      descricao={<>{data.length} {t('projetos cadastrados')}</>}
+      acoes={<Botao href="/projetos/novo">{t('+ Novo Projeto')}</Botao>}
     >
       <Cartao className="overflow-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-gray-100">
-              <th className="text-left py-3 px-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">Projeto</th>
-              <th className="text-left py-3 px-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">Organização</th>
-              <th className="text-left py-3 px-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
-              <th className="text-right py-3 px-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">Meta</th>
-              <th className="text-right py-3 px-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">Captado</th>
-              <th className="text-right py-3 px-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">Benef.</th>
-              <th className="text-center py-3 px-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">Selo</th>
-              <th className="text-right py-3 px-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">Ações</th>
+              <th className="text-left py-3 px-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">{t('Projeto')}</th>
+              <th className="text-left py-3 px-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">{t('Organização')}</th>
+              <th className="text-left py-3 px-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">{t('Status')}</th>
+              <th className="text-right py-3 px-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">{t('Meta')}</th>
+              <th className="text-right py-3 px-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">{t('Captado')}</th>
+              <th className="text-right py-3 px-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">{t('Benef.')}</th>
+              <th className="text-center py-3 px-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">{t('Selo')}</th>
+              <th className="text-right py-3 px-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">{t('Ações')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">
@@ -58,13 +59,13 @@ export default async function ProjetosPage() {
                 <td className="py-3 px-2"><StatusBadge status={p.status} /></td>
                 <td className="py-3 px-2 text-right font-medium text-gray-800">{fmt(p.valorMeta)}</td>
                 <td className="py-3 px-2 text-right font-semibold text-brand-600">{fmt(p.valorCaptado)}</td>
-                <td className="py-3 px-2 text-right text-gray-600">{p.beneficiarios.toLocaleString('pt-BR')}</td>
+                <td className="py-3 px-2 text-right text-gray-600">{p.beneficiarios.toLocaleString(LOCALE)}</td>
                 <td className="py-3 px-2 text-center"><SeloBadge selo={(p as any).selo} /></td>
                 <td className="py-3 px-2">
                   <div className="flex items-center justify-end gap-1">
-                    <Link href={`/projetos/${p.id}/relatorio/anual`} title="Relatório Anual" className="text-xs text-brand-600 hover:text-brand-800 border border-brand-200 rounded px-2 py-1 font-medium">📋 Anual</Link>
-                    <Link href={`/projetos/${p.id}/auditoria`} title="Auditoria" className="text-xs text-gray-400 hover:text-brand-600 border border-gray-200 rounded px-2 py-1">🔍</Link>
-                    <Link href={`/projetos/${p.id}/editar`} title="Editar" className="text-xs text-gray-400 hover:text-brand-600 border border-gray-200 rounded px-2 py-1">✏️</Link>
+                    <Link href={`/projetos/${p.id}/relatorio/anual`} title={t('Relatório Anual')} className="text-xs text-brand-600 hover:text-brand-800 border border-brand-200 rounded px-2 py-1 font-medium">{t('📋 Anual')}</Link>
+                    <Link href={`/projetos/${p.id}/auditoria`} title={t('Auditoria')} className="text-xs text-gray-400 hover:text-brand-600 border border-gray-200 rounded px-2 py-1">🔍</Link>
+                    <Link href={`/projetos/${p.id}/editar`} title={t('Editar')} className="text-xs text-gray-400 hover:text-brand-600 border border-gray-200 rounded px-2 py-1">✏️</Link>
                   </div>
                 </td>
               </tr>
