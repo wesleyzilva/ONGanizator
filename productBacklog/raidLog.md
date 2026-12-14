@@ -4355,3 +4355,41 @@ Reportagens
 | P-32 | O painel ainda não está no site publicado: vai ao ar quando a branch for para a `main` | Publicação | Aguardando o founder |
 | P-33 | Incubadora de Pato Branco: a página lista edital de fluxo contínuo, mas não há chamada aberta confirmada; falar com a incubadora | Pesquisa | Aberta |
 | P-34 | Projeto dentro de organização social: o acordo entre a organização e a empresa (quem é dono do quê, quem presta contas) precisa de advogado antes de qualquer proposta | Decisão | Aberta |
+
+---
+
+## 2026-12-14 — Roadmap com mercado, jornada do edital e validação do protótipo
+
+### Decisões arquiteturais
+
+| # | Decisão | Justificativa |
+|---|---|---|
+| D-40 | O roadmap ganha três blocos na mesma fonte (`roadmap/roadmap.json`): `mercado` (por que importa e tamanho do mercado), `jornada_edital` (como funciona um edital para a organização social e onde o produto entra) e `validacao` (protótipo com validação). Viram três seções do `ROADMAP.md` e três abas do painel | Pedido do founder em 14/12/2026: o roadmap precisa dizer por que o produto importa a investidores e empresas, o tamanho do mercado nos últimos três anos com foco nos últimos seis meses, como funcionam os editais para as organizações e como o produto ajuda. A validação do protótipo é o próximo passo para dar credibilidade |
+| D-41 | Número de mercado só entra com fonte e data de conferência. Conta nossa leva o aviso "conta nossa". O que não foi achado fica na lista "o que ainda não está medido". O tamanho do mercado em receita não é estimado: depende do preço, que a fase 4 testa | Regra da ficha de Dados: nenhum número sem fonte. Evita levar a investidor um mercado calculado com preço que ainda não existe |
+| D-42 | A validação do protótipo usa como régua a escala de maturidade tecnológica (TRL) dos editais da Finep. A posição do produto nela é leitura nossa, e está escrita assim | É a régua do avaliador de edital. Não é classificação oficial |
+| D-43 | As ações da validação moram em `proximos_passos`, com a marca `tema: validacao`. A aba da validação monta o calendário a partir delas | Uma fonte só para prazo e dono: não há duas listas para divergir |
+| D-44 | Toda tela citada no roadmap (etapas do edital e tarefas da validação) precisa existir como página e levar o nome do menu. O teste confere | O roadmap não promete função que o produto não tem |
+| D-45 | A coluna "Onde trava" da jornada do edital é hipótese nossa e está escrita como hipótese. As sessões de validação confirmam ou derrubam | Observado e hipótese não se misturam |
+| D-46 | O inglês do roadmap passa à grafia dos Estados Unidos (organization, program, license) | Uma grafia só no produto e nos documentos |
+| D-47 | A aba "Pagamentos e PCI" do painel passa a se chamar "Pagamentos"; o título da seção não muda | Onze abas precisam caber em uma linha a 1280 px |
+
+### Validações executadas
+
+| Data | Item | Resultado |
+|---|---|---|
+| 2026-12-14 | `npm test` | 184 testes, 0 falhas (5 novos, do roadmap) |
+| 2026-12-14 | `npm run build --workspace=apps/web` | Sem erros; `painel.html` na saída |
+| 2026-12-14 | Painel no navegador | Onze abas, nos dois idiomas, a 1280 px e a 390 px: sem erro de console e sem sobra horizontal. Dentro de moldura isolada, as onze abas trocam sem erro. Impressão em PDF com todas as seções (34 páginas em A4) |
+| 2026-12-14 | Defeitos achados olhando a tela | Classe `fase` dos níveis da régua herdava o estilo dos cartões de fase; tabela da série passava da página na impressão; a barra de abas cortava a última aba. Os três corrigidos |
+| 2026-12-14 | Fatos de mercado, de edital e de maturidade | Conferidos em fontes públicas em 14/12/2026 (Ipea, Ministério da Cultura, Ministério do Esporte, Comunitas, GIFE, IDIS, Cetic.br, CVM, Lei 13.019/2014 e Finep); cada linha leva o link. Parte das fontes é notícia ou escritório de advocacia sobre o dado primário, e o rótulo da fonte diz qual |
+| 2026-12-14 | Achado na conferência | A obrigação de relatório de sustentabilidade para companhia aberta foi revogada em 29/05/2026 (Resolução CVM 244). O argumento "a empresa é obrigada a reportar" não entrou no roadmap |
+| 2026-12-14 | P-32 encerrada | O painel está no site publicado desde a ida da branch à `main` (pull request 2), com a publicação concluída sem erro |
+
+### Pendências abertas
+
+| # | Item | Tipo | Status |
+|---|---|---|---|
+| P-35 | Metas de partida da validação (8 de cada 10 pessoas, 20 minutos, 3 cartas de intenção) são proposta: o founder aprova ou ajusta antes da primeira sessão | Decisão | Aberta |
+| P-36 | Números não conferidos: organizações de Pato Branco e do Sudoeste no Mapa das OSCs; Lei de Incentivo ao Esporte em 2023 e em 2026; BISC de 2023; investimento de impacto depois de 2021 | Pesquisa | Aberta |
+| P-37 | Fontes secundárias a trocar pela primária: Pesquisa Doação Brasil 2024 (lida em Nossa Causa e Forbes), BISC 2026 (detalhes lidos no Observatório do 3º Setor) e Lei Complementar 227/2026 (lida em escritórios de advocacia) | Pesquisa | Aberta |
+| P-38 | Modelos para a validação ainda não existem: termo de consentimento, roteiro por público e carta de intenção | Produto | Aberta |

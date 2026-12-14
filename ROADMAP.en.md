@@ -24,7 +24,231 @@ Dates and targets are planning proposals, not commitments. The founder decides, 
 
 What is still sample data: the data, the login and the API. There is no database or production backend yet.
 
-## 2. Squad
+## 2. Why it matters and market size
+
+The money that flows through the problem SinergIA solves is large, has grown over the last three years and is increasingly digital. What the sector lacks is trust that can be checked.
+
+### Why it matters
+
+**For the company that donates or sponsors.** Companies put money into social projects for reputation, for tax incentives and for public commitments. In all three cases they need to show where the money went and what came of it. Today that means spreadsheets, e-mail and PDFs, one organization at a time.
+
+- The companies, institutes and foundations in the BISC survey committed R$ 5.76 billion in 2025, and 59% of the companies plan to increase in 2026. ([Observatório do 3º Setor (BISC 2026)](https://observatorio3setor.org.br/pesquisa-bisc-2026-aponta-que-investimento-social-corporativo-movimentou-r-576-bilhoes-e-53-das-instituicoes-ampliaram-aportes/))
+- R$ 1.62 billion of that total came through incentive laws, which require an approved project and accountability reports. ([Observatório do 3º Setor (BISC 2026)](https://observatorio3setor.org.br/pesquisa-bisc-2026-aponta-que-investimento-social-corporativo-movimentou-r-576-bilhoes-e-53-das-instituicoes-ampliaram-aportes/))
+- Sustainability reporting under the international standard became voluntary for listed companies in 2026. From 1 Jan 2027, those that do not report must tell the market about that decision. ([Mayer Brown (CVM 244)](https://www.mayerbrown.com/pt/insights/publications/2026/06/copy-of-cvm-torna-facultativa-a-divulgacao-de-reportes-financeiros-relacionados-a-sustentabilidade-ifrs-s1-e-s2-para-as-companhias-abertas))
+
+SinergIA delivers the organization's dossier before the money goes in, the incentive simulation, the trail of what was done with the money and the report ready for the company's social accounts.
+
+**For the social organization.** Almost every grant call asks for the same three things: paperwork in order, a project with targets and a budget, and accountability reports. Our bet, to be checked in the validation: small organizations get stuck on paperwork and forms more than on the cause.
+
+- In 2024, 9,693 organizations received federal transfers, out of 917,647 in existence: close to 1 in 100 (our arithmetic, from the two Ipea figures). ([Ipea, Perfil das OSCs 2016-2025, cap. 11](https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-transferenciasosc.html))
+- Among donors, 81% say trust in the organization weighs on the decision, 49% have dropped a donation after negative news and only 30% think most organizations are trustworthy. ([Nossa Causa (Pesquisa Doação Brasil 2024)](https://nossacausa.com/2026/12/dia-de-doar-mobiliza-brasileiros-em-apoio-a-causas-sociais))
+- One in three organizations uses generative AI and 39% keep files in the cloud, but only 31% trained their team in data protection. ([Cetic.br, TIC Organizações Sem Fins Lucrativos 2025](https://cetic.br/pt/noticia/um-terco-das-organizacoes-sem-fins-de-lucro-no-brasil-ja-usa-ia-generativa-aponta-pesquisa-do-cetic-br/))
+
+SinergIA shows what is missing before the call opens, guides the project write-up in the format calls ask for, and gathers evidence and reports while the project is running, not the night before the accountability deadline.
+
+**For those who invest in SinergIA.** The money is there, it has grown over the last three years and the sector is adopting technology. The risk is not demand: it is trust and execution. The roadmap tackles both in order, with a decision gate per phase.
+
+- The Rouanet culture incentive law set a record three years running: R$ 2.35 billion in 2023, R$ 3.04 billion in 2024 and R$ 3.41 billion in 2025. ([Agência Gov (Ministério da Cultura)](https://agenciagov.ebc.com.br/noticias/202601/lei-rouanet-alcanca-r-3-41-bilhoes-em-captacao-e-consolida-politica-de-nacionalizacao-do-incentivo-cultural))
+- Donations from individuals reached R$ 24.3 billion in 2024, against R$ 14.8 billion in 2022, in inflation-adjusted values. ([Forbes Brasil (Pesquisa Doação Brasil 2024)](https://forbes.com.br/forbes-money/2026/08/paula-fabiani-familias-ricas-filantropia-brasil-fundos-emergenciais/))
+- Brazil had 917,647 civil society organizations in 2024, and the number has grown every year since 2010. ([Ipea, Perfil das OSCs 2016-2025, cap. 12](https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-evolucaoquanti.html))
+- Third-sector activities account for 4.27% of GDP, according to a Fipe study published in 2023. ([Mapa das OSCs (Fipe)](https://mapaosc.ipea.gov.br/post/164/estudo-analisa-a-importancia-do-terceiro-setor-para-o-pib))
+
+What this panel does not yet say is the size in revenue: that depends on price, which only the pilot and phase 4 will test. What is here is the size of the money and of the organizations that live with the problem.
+
+### Three years in numbers
+
+| Indicator | 2023 | 2024 | 2025 | 2026 so far | Reading |
+|---|---|---|---|---|---|
+| **Civil society organizations in Brazil** | 891,222 | 917,647 | Not published | Monthly database up to August, no total released | Growing every year since 2010; 3.0% in 2024. Source: [Ipea, Perfil das OSCs 2016-2025](https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-evolucaoquanti.html), checked on 14 Dec 2026. |
+| **Federal transfers to organizations** | R$ 9.7 bn | R$ 19.4 bn | Not published | Not published | Doubled in 2024. The Ipea table does not say whether the values are inflation-adjusted. Source: [Ipea, Perfil das OSCs 2016-2025, tab. 11.1](https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-transferenciasosc.html), checked on 14 Dec 2026. |
+| **Organizations that received federal transfers** | 5,230 | 9,693 | Not published | Not published | Close to 1 in 100 organizations in 2024 (our arithmetic). Source: [Ipea, Perfil das OSCs 2016-2025, tab. 11.8](https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-transferenciasosc.html), checked on 14 Dec 2026. |
+| **Rouanet culture law, amount raised** | R$ 2.35 bn | R$ 3.04 bn | R$ 3.41 bn | R$ 1.67 bn from January to October, 3.5% above the same period of 2025 | Three records in a row. Source: [Agência Gov (Ministério da Cultura)](https://agenciagov.ebc.com.br/noticias/202601/lei-rouanet-alcanca-r-3-41-bilhoes-em-captacao-e-consolida-politica-de-nacionalizacao-do-incentivo-cultural), checked on 14 Dec 2026. |
+| **Sports incentive law, amount raised** | Not checked | R$ 1.06 bn | R$ 1.36 bn | Not checked | The law, which used to need renewal, became permanent in 2025. Source: [Ministério do Esporte](https://www.gov.br/esporte/pt-br/noticias-e-conteudos/esporte/comissao-do-esporte-homenageia-empresas-que-mais-investiram-no-esporte-brasileiro-em-2025), checked on 14 Dec 2026. |
+| **Corporate social investment (BISC survey, yearly)** | Not checked | R$ 6.2 bn | R$ 5.76 bn | 59% of companies plan to increase | Fell back after the 2024 peak, but 53% of the organizations increased what they put in. Source: [Comunitas, BISC 2026](https://comunitas.org.br/publicacao/bisc-2026-edicao-completa/), checked on 14 Dec 2026. |
+| **Private social investment (GIFE census, every two years)** | No edition (2022: R$ 4.8 bn) | R$ 5.8 bn | No edition | Next edition not yet published | Second-highest value in the series. R$ 1.3 billion went straight to organizations, a record. Source: [GIFE, Censo 2024-2025](https://sinapse.gife.org.br/dlm_file/sumario-executivo-censo-gife-2024-2025/), checked on 14 Dec 2026. |
+| **Donations from individuals (Brazil Giving survey, every two years)** | No edition (2022: R$ 14.8 bn, adjusted) | R$ 24.3 bn | No edition | Next edition not yet published | Highest volume in the series. The median donation per person rose from R$ 300 to R$ 480. Source: [IDIS, Pesquisa Doação Brasil 2024](https://www.idis.org.br/wp-content/uploads/2025/08/InfograficoDigital_PDB_2024.pdf), checked on 14 Dec 2026. |
+
+Each row comes from a different survey, with its own sample. The values do not add up: part of the incentive-law money also shows up in corporate social investment. Ipea notes that its map deliberately counts more organizations than those actually operating.
+
+### Last six months: June to December 2026
+
+| When | What came out | What it means |
+|---|---|---|
+| 4 Nov 2026 | From January to October, the Rouanet law raised R$ 1.67 billion, 3.5% above the same period of 2025, and received 25,650 proposals, the highest number since 1991. ([Gazeta do Povo (Ministério da Cultura)](https://www.gazetadopovo.com.br/republica/lei-rouanet-registra-recorde-de-propostas-e-capta-r-167-bilhao-em-2026/)) | More projects competing for the same sponsor. Those who can prove results get ahead. |
+| Oct 2026 | BISC 2026 showed R$ 5.76 billion in corporate social investment in 2025. Institutes and foundations accounted for R$ 2.34 billion, and 59% of companies plan to increase in 2026. ([Comunitas, BISC 2026](https://comunitas.org.br/publicacao/bisc-2026-edicao-completa/)) | Corporate money has settled at a high level and become more selective. |
+| 28 Aug 2026 | BNDES opened a public selection of projects for the Funds for the Rights of Older People, with applications from 28 Aug to 25 Sep and stages of pre-qualification, council endorsement and document clearance. ([BNDES, Fundos dos Direitos do Idoso](https://www.bndes.gov.br/editalfundoidoso)) | This is the typical path of a grant call. Those with paperwork and a project ready get past the first stages. |
+| 7 Jul 2026 | The 2025 ICT survey of nonprofit organizations came out: 33% use generative AI, 39% keep files in the cloud (21% in 2022), 66% received donations through Pix instant payments and 52% have someone in charge of data protection (29% before). ([Cetic.br](https://cetic.br/pt/noticia/um-terco-das-organizacoes-sem-fins-de-lucro-no-brasil-ja-usa-ia-generativa-aponta-pesquisa-do-cetic-br/)) | Organizations are already digital. What is missing is the tool that brings governance, projects and accountability together. |
+
+### Rules that changed in 2025 and 2026
+
+- Complementary Law 227/2026 regulated the donation-tax immunity for nonprofit organizations of public and social relevance. The immunity applies from the filing of the declaration that the organization meets the requirements: paperwork in order now has a cash value. ([Oliveira, Augusto, Maaze Advogados](https://www.oam.adv.br/2026/03/reforma-tributaria-nao-ataca-imunidades-mas-preocupa-terceiro-setor/))
+- The tax reform kept the immunities but brought new formal obligations as early as 2026, even for immune organizations. ([DDSA Advogados](https://ddsa.com.br/reforma-tributaria-amplia-obrigacoes-para-o-terceiro-setor/))
+- CVM Resolution 244, of 29 May 2026, made sustainability reporting under the international standard voluntary. From 1 Jan 2027, a listed company that does not report must tell the market. ([CVM](https://www.gov.br/cvm/pt-br/assuntos/noticias/2026/cvm-altera-resolucao-193-para-revogar-obrigatoriedade-da-divulgacao-de-informacoes-financeiras-relacionadas-a-sustentabilidade))
+- The sports incentive law stopped having an expiry date in 2025. ([Ministério do Esporte, Relatório de Gestão 2025](https://www.gov.br/esporte/pt-br/acoes-e-programas-1/lei-de-incentivo-ao-esporte/transparencia/relatorio-gestao-2025-dppie.pdf/@@display-file/file))
+
+### Where the pilot starts
+
+| State | Organizations | Per thousand inhabitants | Transfers in 2022, R$ million | Transfers in 2023, R$ million | Transfers in 2024, R$ million |
+|---|---|---|---|---|---|
+| Paraná | 56,197 | 4.9 | 104.2 | 133.9 | 253.7 |
+| São Paulo | 186,100 | 4.2 | 3,316.0 | 2,860.9 | 6,867.3 |
+
+Organizations as of February 2025 and federal transfers to each state's organizations, in millions of reais. The figure for Pato Branco and Southwest Paraná is in the Ipea map, by municipality, and has not been checked yet. Sources: [Ipea, Perfil das OSCs 2016-2025, tab. 4.1](https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-territorio.html) and [Ipea, Perfil das OSCs 2016-2025, tab. 11.2](https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-transferenciasosc.html), checked on 14 Dec 2026.
+
+### What is not measured yet
+
+- How much organizations spend on management software: we found no Brazilian figure. The market size in revenue depends on price, which phase 4 will test.
+- Impact investing: the latest figure is from 2021, R$ 18.7 billion under management. The following study was postponed to 2026 and has not been checked.
+- Donations from individuals in 2025 and the next GIFE census: not yet published.
+- Organizations in Pato Branco and Southwest Paraná: to be checked on the Ipea map before the validation sessions.
+
+## 3. How a grant call works and where SinergIA comes in
+
+A grant call is the organized way of giving money to a social project: whoever holds the funds publishes the rules, and the organization proves that it meets them. Who pays changes; the path hardly does.
+
+### Kinds of grant call
+
+| Kind | How it works |
+|---|---|
+| **Partnership with government** | The government publishes a public call, a committee selects the proposals, and the chosen organization submits a work plan and documents. It signs a funding agreement when the idea is the organization's, or a collaboration agreement when it is the government's. Then it receives the money, carries out the work and reports on it. Source: [Transferegov (Lei 13.019/2014)](https://www.gov.br/transferegov/pt-br/noticias/eventos/fntu/ixfntu/apresentacoes/evento-75-transferegov-para-organizacoes-da-sociedade-civil.pdf). |
+| **Incentive laws and funds** | The order is different. First the project is approved by the ministry or the council. Then the organization looks for companies and individuals willing to direct part of their tax, within a time limit: under the sports law, up to two years. Only then does it carry out the work and report on it. Source: [Secom (Lei de Incentivo ao Esporte)](https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2025/janeiro/lei-de-incentivo-ao-esporte-ultrapassa-r-1-bilhao-na-captacao-de-recursos). |
+| **Private call** | A company, institute or foundation writes its own rules, but the path repeats itself: requirements, application, selection, contract, reporting and follow-up. Source: [Instituto Machado Meyer, Edital 2023-2024](https://www.machadomeyer.com.br/images/pdf_ms/Edital_2023-2024_Instituto_Machado_Meyer_v.pdf). |
+
+### The path, stage by stage
+
+What they ask for comes from the law and the calls cited. Where it gets stuck is our hypothesis: the validation sessions will confirm it or knock it down.
+
+**1. Being eligible to apply** (On the demo: [Assessment](https://wesleyzilva.github.io/ONGanizator/diagnostico), [Risk](https://wesleyzilva.github.io/ONGanizator/risco))
+
+- **What they ask for:** A tax registration active for at least 1 year for a partnership with a municipality, 2 with a state and 3 with the federal government. Clearance certificates in order, registered bylaws, the minutes electing the current board and experience in the field. Source: [Lei 13.019/2014, arts. 33 e 34](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019compilado.htm).
+- **Where it gets stuck:** An expired certificate, outdated bylaws, a board with no minutes. It tends to show up the day before.
+- **How SinergIA helps:** The assessment and the risk panel show what is missing and the action to fix it, before the call opens.
+
+**2. Finding the call that fits** (Partly on the demo: [Funders](https://wesleyzilva.github.io/ONGanizator/investidores), [Marketplace](https://wesleyzilva.github.io/ONGanizator/marketplace))
+
+- **What they ask for:** Theme, territory, size and type of organization within each call's rules.
+- **Where it gets stuck:** Time spent reading calls that do not fit.
+- **How SinergIA helps:** The profile of the organization and of the project (cause, UN goals, region and amount) is ready to compare with what the funder is looking for, and the match already does that sum. Searching open calls does not exist yet.
+
+**3. Writing the project and the work plan** (On the demo: [New project](https://wesleyzilva.github.io/ONGanizator/projetos/novo), [Projects](https://wesleyzilva.github.io/ONGanizator/projetos))
+
+- **What they ask for:** The reality the project will change, targets and activities, a forecast of income and expenses, how it will be carried out and how it will be measured. Source: [Lei 13.019/2014, art. 22](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019compilado.htm).
+- **Where it gets stuck:** Targets with no number and a budget that does not add up.
+- **How SinergIA helps:** The project form asks for exactly that in five steps: details, objectives, targets with an indicator, budget by line and milestones. The sponsorship proposal comes out assembled.
+
+**4. Getting through selection** (On the demo: [Projects](https://wesleyzilva.github.io/ONGanizator/projetos), [Organizations](https://wesleyzilva.github.io/ONGanizator/organizacoes))
+
+- **What they ask for:** A committee assesses the proposals. Then it checks the documents and requirements of those chosen.
+- **Where it gets stuck:** Scattered documents, the wrong version and no proof of experience.
+- **How SinergIA helps:** The audit package gathers the project's documents, finances, evidence and reports at a single address.
+
+**5. Signing and receiving** (On the demo: [Projects](https://wesleyzilva.github.io/ONGanizator/projetos))
+
+- **What they ask for:** A signed agreement and money in installments, tied to deliverables.
+- **Where it gets stuck:** An installment held back because a deliverable has no proof.
+- **How SinergIA helps:** Each project milestone states the deliverable, the evidence required and the amount to release. SinergIA records it; it does not hold the money.
+
+**6. Delivering and showing** (On the demo: [Monitoring](https://wesleyzilva.github.io/ONGanizator/monitoramento), [Impact & ESG](https://wesleyzilva.github.io/ONGanizator/impacto))
+
+- **What they ask for:** Periodic reports with indicators and evidence, and follow-up by the funder.
+- **Where it gets stuck:** Evidence kept on someone's phone.
+- **How SinergIA helps:** Periodic reports with indicators, finances and evidence, and a monitoring panel for the funder.
+
+**7. Reporting on the money** (On the demo: [Accounting](https://wesleyzilva.github.io/ONGanizator/contabilidade), [Projects](https://wesleyzilva.github.io/ONGanizator/projetos))
+
+- **What they ask for:** In a government partnership, within 90 days of the end, or of each year. Documents kept for 10 years. Results are what gets looked at first. Source: [Lei 13.019/2014, arts. 6, 68 e 69](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019compilado.htm).
+- **Where it gets stuck:** A lost invoice and a report rebuilt from scratch for each funder.
+- **How SinergIA helps:** An audit trail, entries with invoice and receipt, and a consolidated annual report, with room for the accountant's and the lawyer's opinions.
+
+**8. Applying again** (On the demo: [Self-assessment](https://wesleyzilva.github.io/ONGanizator/onboarding), [Organizations](https://wesleyzilva.github.io/ONGanizator/organizacoes))
+
+- **What they ask for:** A clean record. Accounts rejected in the last 5 years, or judged irregular by an audit court in the last 8, bar a new partnership with government. Source: [Lei 13.019/2014, art. 39](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019compilado.htm).
+- **Where it gets stuck:** Starting from scratch at every call.
+- **How SinergIA helps:** The record stays: the maturity seal, delivered projects and published reports serve the next call.
+
+> What SinergIA does not do yet: it does not search open calls, does not submit proposals to the government system and does not store real documents. The demo uses sample data. Real data comes in phase 3; integration with company registry, certificates and digital signature, in phase 5. Checked on 14 Dec 2026.
+
+## 4. Validated prototype
+
+Validating the prototype means having real people do real tasks on the demo and keeping the proof of what happened. It is the next step: it comes before the database and the backend, because it tells us whether they are worth building.
+
+Innovation grant calls and investors measure maturity by what has been proven outside the lab. The demo proves that the features exist and that the rules pass their tests. What is still missing is proof that they solve the user's problem.
+
+### Where the prototype sits on the yardstick
+
+| Level | What it is | Here | Status |
+|---|---|---|---|
+| TRL 3 | Proof of concept | The whole journey designed and clickable, from the organization to the funder. | **Done** |
+| TRL 4 | Validation in the lab | Live demo with sample data and business rules covered by tests. | **Done** |
+| TRL 5 | Validation in a relevant environment | Organizations, funders and professionals do real tasks on the demo. This is the validated prototype. | **Next step** |
+| TRL 6 | Prototype demonstrated in a relevant environment | Pilot with the organizations' own data. | Phase 3 |
+| TRL 7 | Prototype demonstrated in operation | Someone pays, and the card donation is reconciled end to end. | Phase 4 |
+
+The yardstick is the technology readiness level (TRL) scale, from 1 to 9, used in Finep grant calls. Where SinergIA sits on it is our own reading, not an official rating: the evaluator of each call decides. Sources: [Finep (TRL)](https://prppg.ufes.br/sites/prppg.ufes.br/files/field/anexo/anexo_5_nivel_de_maturidade.crdownload.pdf) and [Finep Inovadoc](https://www.inovacao.usp.br/wp-content/uploads/sites/300/2016/05/16_12_2022_Edital_Inova_Doc.pdf), checked on 14 Dec 2026.
+
+### How to do it, step by step
+
+1. **Write down what has to be true.** One page with the three riskiest bets and the number that tells whether each one passed. A criterion written after the conversation does not count. _What comes out: Hypotheses and criteria in the repository. Owner: QA._
+2. **Build the task script.** For each audience, two or three tasks the demo already handles from start to finish. A task is "find out what your organization is missing to apply for a grant call", not "click Assessment". _What comes out: A 45-minute script per audience. Owner: QA._
+3. **Invite twelve people.** Five organizations from Southwest Paraná, three funders (a company taxed on actual profit, a cooperative's social fund and a foundation), two accountants and two lawyers. It is the pilot's make-up, at a smaller size. _What comes out: Twelve sessions booked. Owner: Founder._
+4. **Run the sessions.** The person does the task on their own screen and thinks out loud. Whoever runs the session does not explain the screen or correct them: they watch and note where the person got stuck. At the end, three questions: what was confusing, what is missing and what would have to be true for them to use it. _What comes out: One page per session, with no personal names. Owner: Founder._
+5. **Measure and decide what changes.** Add up what happened: how many finished, how long it took and where they got stuck. Whatever blocked three people becomes a change in the product. _What comes out: Results table and list of changes. Owner: Data._
+6. **Ask for the commitment.** Ask those who said they would use it for a one-page letter of intent to join the pilot. Praise is not proof; a signature is. _What comes out: Signed letters of intent. Owner: Founder._
+7. **Publish the proof.** The numbers, the date and what changed go to the investors page and into the grant proposal. Testimonials only with written permission. _What comes out: Validation section on the investors page. Owner: Dev._
+
+### What each audience does on the demo
+
+| Audience | Task | Screen |
+|---|---|---|
+| Social organization | Answer the assessment with their real situation and say whether the result is fair | [Assessment](https://wesleyzilva.github.io/ONGanizator/diagnostico) |
+| Social organization | Read the risk list and point out what they have already fixed and what they did not know | [Risk](https://wesleyzilva.github.io/ONGanizator/risco) |
+| Social organization | Register a real project: objectives, targets, budget and milestones | [New project](https://wesleyzilva.github.io/ONGanizator/projetos/novo) |
+| Funder | Open a project, its audit package and its sponsorship proposal, and say whether they work as a first screening | [Projects](https://wesleyzilva.github.io/ONGanizator/projetos) |
+| Funder | Simulate the tax incentive with their own company's numbers | [Tax Incentives](https://wesleyzilva.github.io/ONGanizator/captacao) |
+| Accountant and lawyer | Check each calculator rule against the law and point out what is wrong | [Tax Incentives](https://wesleyzilva.github.io/ONGanizator/captacao) |
+| Accountant and lawyer | Read a project's annual report and say whether they would sign an opinion on it | [Projects](https://wesleyzilva.github.io/ONGanizator/projetos) |
+
+### What counts as validated
+
+Starting targets. The founder adjusts them before the first session, never after.
+
+| Criterion | Starting target |
+|---|---|
+| Main task completed without help | 8 out of 10 people |
+| Assessment answered from start to finish | Within 20 minutes, at the median |
+| The organization recognizes its own situation in the result | 4 out of 5 organizations, each naming one action it would take |
+| The funder accepts the dossier as a first screening | 2 out of 3 funders |
+| Tax rule checked by a professional | Every calculator rule reviewed, with no error left open |
+| Signed commitment for the pilot | 3 letters of intent |
+
+### Proof to keep
+
+- Signed letters of intent, kept outside the public repository.
+- One page per session: audience, task, where it got stuck and what was asked for. No personal names.
+- Results table: sessions held, tasks completed, time taken and sticking points.
+- List of what changed in the product because of the sessions, with a link to each change.
+- Written permission for every testimonial that goes public.
+
+### Watch out for
+
+- The demo does not keep what people type: close the page and it is gone. Say so at the start of the session.
+- Data protection: a simple consent form, and numbers only in the results table.
+- Do not promise a feature that does not exist. The data is sample data, and the calculator is a simulation until an accountant and a lawyer review it.
+- Whoever runs the session does not sell. A session where the founder explains the screen measures the founder, not the product.
+- January is a holiday month for many organizations. Invite in December, for sessions from the second half of January onward.
+
+### Validation calendar
+
+| Deadline | Action | Owner |
+|---|---|---|
+| 21 Dec 2026 | Write the hypotheses, the criteria and the script for validating the prototype | QA |
+| 15 Jan 2027 | Twelve invitations accepted and validation sessions booked | Founder |
+| 22 Jan 2027 | First three validation sessions, in time for the PIPE pre-proposal | Founder |
+| 26 Feb 2027 | Twelve validation sessions held | Founder |
+| 19 Mar 2027 | Validation results table, list of changes and letters of intent | Data |
+| 31 Mar 2027 | Foundation phase gate: prototype validated, or what changes before the backend | Founder |
+
+## 5. Squad
 
 One person leads a squad of AI agents with five fixed roles. Domain knowledge lives in skills. The role cards are the same for an agent, a student on a grant or a hire: the squad grows without changing its design.
 
@@ -48,7 +272,7 @@ One person leads a squad of AI agents with five fixed roles. Domain knowledge li
 - **Acquirer and security assessor:** Have the final word on PCI.
 - **Students (grant or outreach):** Join a squad role with the same card, next to the agent. QA still runs in a separate session.
 
-## 3. OKRs
+## 6. OKRs
 
 ### 2026 closeout and preparation (December to January)
 
@@ -76,11 +300,11 @@ What has to be true by the first gate, on 26 Jan 2027.
 
 Starting targets. They are reviewed against the pilot numbers at the end of each quarter.
 
-**O1. Real data.** The journey works end to end with real organisations.
+**O1. Real data.** The journey works end to end with real organizations.
 
-- [ ] **KR1.** 5 organisations, 2 foundations and 3 donor companies using it with their own data by 30 Jun 2027. _To do._
+- [ ] **KR1.** 5 organizations, 2 foundations and 3 donor companies using it with their own data by 30 Jun 2027. _To do._
 - [ ] **KR2.** Database, real login and privacy policy live. _To do._
-- [ ] **KR3.** 4 indicators measured from day one: active organisations, published projects, time from submission to match, approved documents. _To do._
+- [ ] **KR3.** 4 indicators measured from day one: active organizations, published projects, time from submission to match, approved documents. _To do._
 
 **O2. Revenue.** Someone pays, and card donations come in without the platform touching the money.
 
@@ -90,11 +314,11 @@ Starting targets. They are reviewed against the pilot numbers at the end of each
 
 **O3. Money and people for the squad.** The project stops depending on a single person.
 
-- [ ] **KR1.** 1 grant signed or 1 acceleration programme completed in 2027. _To do._
+- [ ] **KR1.** 1 grant signed or 1 acceleration program completed in 2027. _To do._
 - [ ] **KR2.** 2 students in squad roles, through a grant or university outreach, by 30 Jun 2027. _To do._
 - [ ] **KR3.** 10 conversations with impact investors on record, 2 of them in English. _To do._
 
-## 4. Execution phases and gates
+## 7. Execution phases and gates
 
 ### Phase 1. Closeout and preparation: Dec 2026 to Jan 2027 (current)
 
@@ -104,12 +328,13 @@ A product presentable in both languages, the squad on paper and the first propos
 - Squad, payments architecture and this panel.
 - Company decision and application to an incubator or tech park.
 - Technical challenge written on one page, and the PIPE pre-proposal.
+- Hypotheses, criteria and script for validating the prototype, and the first three sessions.
 
 | Role | Delivers |
 |---|---|
 | Architect | Design for languages and payments; the technical challenge for the grant call. |
 | Dev | Language switch and screen texts. |
-| QA | Checking every screen in both languages. |
+| QA | Checking every screen in both languages; validation criteria and script. |
 | SRE | Publishing both languages; the dependency with a security alert. |
 | Data | Definition of the four pilot indicators. |
 
@@ -117,12 +342,13 @@ A product presentable in both languages, the squad on paper and the first propos
 
 ### Phase 2. Foundation: Feb 2027 to Mar 2027
 
-Everything ready for the pilot to start: people, address, backend design and confirmed organisations.
+Everything ready for the pilot to start: people, address, backend design and confirmed organizations.
 
 - The remaining 30 pages built with the blocks; a page for investors.
 - Full PIPE proposal, if the pre-proposal is accepted.
 - Admission to an incubator or tech park; first conversation with a university about students.
 - Design for the database, login and privacy.
+- Validated prototype: twelve sessions with organizations, funders and professionals, and three letters of intent.
 
 | Role | Delivers |
 |---|---|
@@ -130,18 +356,18 @@ Everything ready for the pilot to start: people, address, backend design and con
 | Dev | Remaining pages on the blocks; form and table blocks. |
 | QA | Page ratchet down to zero; pilot test script. |
 | SRE | Choice of hosting and database; estimated monthly cost. |
-| Data | Pilot data model and baseline for the indicators. |
+| Data | Pilot data model, baseline for the indicators and the validation results table. |
 
-**Gate (31 Mar 2027):** Full proposal submitted, or the recorded decision not to submit. Pilot organisations confirmed.
+**Gate (31 Mar 2027):** Full proposal submitted, or the recorded decision not to submit. Prototype validated against the criteria, or a record of what changes before the backend. Pilot organizations confirmed.
 
 ### Phase 3. Real data: Apr 2027 to Jun 2027
 
-The pilot organisations use the product with their own data.
+The pilot organizations use the product with their own data.
 
 - Database, production API and real login.
 - Data protection (LGPD): legal basis, privacy policy and access by profile.
 - Tax review by an accountant and a lawyer.
-- Pilot with 5 organisations, 2 foundations, 3 donor companies, 2 lawyers and 2 accountants.
+- Pilot with 5 organizations, 2 foundations, 3 donor companies, 2 lawyers and 2 accountants.
 
 | Role | Delivers |
 |---|---|
@@ -186,44 +412,44 @@ Money for the squad to stop being a single person.
 | Architect | Integration design and yearly architecture review. |
 | Dev | Integrations and white label for partner foundations. |
 | QA | Automated regression tests for the full journey. |
-| SRE | Cost per organisation and capacity plan. |
+| SRE | Cost per organization and capacity plan. |
 | Data | Data room numbers, with source and date. |
 
 **Gate (17 Dec 2027):** Round closed, grant signed, or the conscious decision to carry on with own revenue.
 
-## 5. Payments and PCI
+## 8. Payments and PCI
 
-To accept card terminals, the right architecture keeps card data and money out of the platform. PCI then sits with the provider and the organisation, and the platform needs no Central Bank licence.
+To accept card terminals, the right architecture keeps card data and money out of the platform. PCI then sits with the provider and the organization, and the platform needs no Central Bank license.
 
 1. The terminal belongs to the provider, is certified, and talks to the provider directly.
-2. Each organisation is the payee, with its own account at the provider.
+2. Each organization is the payee, with its own account at the provider.
 3. The platform only sends the amount to the terminal and gets back "paid" or "declined".
 4. The platform stores the payment identifier, never the card number.
 
 | Design | How it works | The money | When to use |
 |---|---|---|---|
-| A. Stand-alone terminal | The organisation charges on its own terminal and records the donation on the platform. | Does not go through the platform | For the pilot |
+| A. Stand-alone terminal | The organization charges on its own terminal and records the donation on the platform. | Does not go through the platform | For the pilot |
 | B. Terminal integrated by API | The platform sends the charge through the provider's API and receives a signed confirmation. | Does not go through the platform | Recommended |
 | C. Platform collects and pays out | Money lands in the platform's account, which takes its fee and pays out. | Goes through the platform | Do not do it: a role regulated by the Central Bank |
 
 **What to watch**
 
-- PCI DSS 4.0.1 is the version in use. The organisation's questionnaire depends on the terminal: shorter with validated point-to-point encryption. ([source](https://trustedsec.com/blog/pci-p2pe-vs-e2ee-scoping-it-out))
+- PCI DSS 4.0.1 is the version in use. The organization's questionnaire depends on the terminal: shorter with validated point-to-point encryption. ([source](https://trustedsec.com/blog/pci-p2pe-vs-e2ee-scoping-it-out))
 - A server that administers the terminal takes the merchant out of the short questionnaire. Integration has to go through the provider's cloud. ([source](https://www.pcisecuritystandards.org/faqs/1442))
 - The Central Bank is studying measures for card and Pix intermediaries. Marketplaces operating as sub-acquirers may be affected. ([source](https://www.letsmoney.com.br/noticias/bc-medidas-intermediarios-pagamento-cartao-pix/))
 
 This is neither legal advice nor a PCI assessment. The acquirer, a security assessor and a lawyer have the final word. Full architecture (in Portuguese): [`Arquitetura-Pagamentos-PCI.md`](Arquitetura-Pagamentos-PCI.md).
 
-## 6. Grant calls and fundraising
+## 9. Grant calls and fundraising
 
-Checked against the sources on 14 Dec 2026. Deadlines and rules change: the call text has the final word. The same project fits all of them: a measured pilot of the platform with social organisations. What changes is who signs the proposal and what the money pays for.
+Checked against the sources on 14 Dec 2026. Deadlines and rules change: the call text has the final word. The same project fits all of them: a measured pilot of the platform with social organizations. What changes is who signs the proposal and what the money pays for.
 
 ### Who signs the proposal
 
 | Who signs | What it can access | Watch out |
 |---|---|---|
 | **Company** | Grants and acceleration: Paraná Anjo Inovador, Tecnova, Finep and, with a unit in São Paulo, PIPE. | It has to be a for-profit company, and some calls require it to exist months before the deadline. Set it up early. |
-| **Partner social organisation** | Social funds and private social investment: Itaipu, credit unions, foundations. | A social call pays for strengthening the organisation's management, with the platform as the tool; it does not pay for a company's product. The code stays open, and the agreement between the organisation and the company is written down and reviewed by a lawyer. |
+| **Partner social organization** | Social funds and private social investment: Itaipu, credit unions, foundations. | A social call pays for strengthening the organization's management, with the platform as the tool; it does not pay for a company's product. The code stays open, and the agreement between the organization and the company is written down and reviewed by a lawyer. |
 | **University** | Fundação Araucária, student grants and outreach. A professor is the applicant. | Intellectual property and publication go into the agreement before starting. |
 | **Individual** | Incubation: the Pato Branco incubator selects individuals, alone or in a group. | It receives no grant. It is the step before the company. |
 
@@ -232,12 +458,12 @@ Checked against the sources on 14 Dec 2026. Deadlines and rules change: the call
 | Call | Who | Where | Who signs | Amount | Deadline | Status |
 |---|---|---|---|---|---|---|
 | **Incubadora Tecnológica de Pato Branco** | Prefeitura de Pato Branco, no Parque Tecnológico | PR | Individual, Company | Incubation, no cash | No date | Confirm at the source |
-| **Fundo Social da Sicredi Parque das Araucárias** | Cooperativa Sicredi que atua em Pato Branco | PR | Social organisation | In 2024, more than R$ 750,000 in total; in the Pato Branco examples, R$ 7,000 to R$ 9,000 per project | No date | Awaiting the call |
-| **Fundo Social da Cresol** | Cooperativas Cresol, com um edital por cooperativa | PR | Social organisation | In 2026, one credit union's call totalled R$ 1.5 million, with a minimum request of R$ 1,000 | No date | Confirm at the source |
+| **Fundo Social da Sicredi Parque das Araucárias** | Cooperativa Sicredi que atua em Pato Branco | PR | Social organization | In 2024, more than R$ 750,000 in total; in the Pato Branco examples, R$ 7,000 to R$ 9,000 per project | No date | Awaiting the call |
+| **Fundo Social da Cresol** | Cooperativas Cresol, com um edital por cooperativa | PR | Social organization | In 2026, one credit union's call totalled R$ 1.5 million, with a minimum request of R$ 1,000 | No date | Confirm at the source |
 
 - **Incubadora Tecnológica de Pato Branco.** The city's page lists a rolling selection call; the last dated call, for non-residents, closed on 25 May 2026. It selects individuals, alone or in a group, with a technology-based project. The non-resident track does not require taking a room, which suits someone living elsewhere. Confirm the place with the incubator. Source: [Prefeitura de Pato Branco](https://patobranco.pr.gov.br/licitacao/edital-de-selecao-e-chamadas-itecpb-incubadoras/), checked on 14 Dec 2026.
-- **Fundo Social da Sicredi Parque das Araucárias.** For organisations in the credit union's area. In 2024 projects could be registered until 15 October. The amount is small: it pays for one stage of the pilot inside an organisation, not for the platform. Source: [Sicredi](https://www.sicredi.com.br/coop/soma/noticias/projetos-sociais/sicredi-entrega-recursos-do-fundo-social-para-entidades-de-pato-branco/), checked on 14 Dec 2026.
-- **Fundo Social da Cresol.** Requires an organisation with an active registration. Check which credit union serves the partner organisation's town and when the 2027 call opens. Source: [Cresol](https://cresol.com.br/wp-content/uploads/2026/02/Edital-Fundo-Social-Cresol-Pioneira-2026-Assinado.pdf), checked on 14 Dec 2026.
+- **Fundo Social da Sicredi Parque das Araucárias.** For organizations in the credit union's area. In 2024 projects could be registered until 15 October. The amount is small: it pays for one stage of the pilot inside an organization, not for the platform. Source: [Sicredi](https://www.sicredi.com.br/coop/soma/noticias/projetos-sociais/sicredi-entrega-recursos-do-fundo-social-para-entidades-de-pato-branco/), checked on 14 Dec 2026.
+- **Fundo Social da Cresol.** Requires an organization with an active registration. Check which credit union serves the partner organization's town and when the 2027 call opens. Source: [Cresol](https://cresol.com.br/wp-content/uploads/2026/02/Edital-Fundo-Social-Cresol-Pioneira-2026-Assinado.pdf), checked on 14 Dec 2026.
 
 ### Paraná state
 
@@ -247,16 +473,16 @@ Checked against the sources on 14 Dec 2026. Deadlines and rules change: the call
 | **Acelera Oeste, inovação aberta** | Itaipu Parquetec | PR | Company | R$ 75,000 per startup, for up to two | 10 Jan 2027 | Open |
 | **Paraná Anjo Inovador** | Secretaria da Inovação e Inteligência Artificial do Paraná | PR | Company | Up to R$ 250,000 per startup, not paid back | No date | Awaiting the call |
 | **Tecnova Paraná** | Finep e Fundação Araucária | PR | Company | Not checked for the new round | No date | Awaiting the call |
-| **Edital da Itaipu para organizações sociais** | Itaipu Binacional | PR | Social organisation | R$ 100 million in the 2026 call, for Paraná and southern Mato Grosso do Sul | No date | Awaiting the call |
+| **Edital da Itaipu para organizações sociais** | Itaipu Binacional | PR | Social organization | R$ 100 million in the 2026 call, for Paraná and southern Mato Grosso do Sul | No date | Awaiting the call |
 | **Chamadas da Fundação Araucária** | Fundação Araucária | PR | University | Varies by call | No date | Confirm at the source |
-| **Parques e incubadoras credenciados no Separtec** | Secretaria da Ciência, Tecnologia e Ensino Superior do Paraná | PR | Park or incubator | R$ 25 million from the Arandu programme for 489 environments in 64 municipalities | No date | Awaiting the call |
+| **Parques e incubadoras credenciados no Separtec** | Secretaria da Ciência, Tecnologia e Ensino Superior do Paraná | PR | Park or incubator | R$ 25 million from the Arandu program for 489 environments in 64 municipalities | No date | Awaiting the call |
 
-- **Hub GovTech Paraná, 2º edital de aceleração.** Open to startups from all over Brazil with solutions for public administration. The first cycle lasted four months, with in-person and online classes. In 2026 the Hub ran a programme with six towns in the southwest, with the final in Pato Branco. The possible fit is accountability for partnerships between city governments and organisations. Source: [Consecti](https://consecti.org.br/hub-govtech-parana-gradua-57-startups-no-primeiro-ciclo-do-seu-programa-de-aceleracao/), checked on 14 Dec 2026.
+- **Hub GovTech Paraná, 2º edital de aceleração.** Open to startups from all over Brazil with solutions for public administration. The first cycle lasted four months, with in-person and online classes. In 2026 the Hub ran a program with six towns in the southwest, with the final in Pato Branco. The possible fit is accountability for partnerships between city governments and organizations. Source: [Consecti](https://consecti.org.br/hub-govtech-parana-gradua-57-startups-no-primeiro-ciclo-do-seu-programa-de-aceleracao/), checked on 14 Dec 2026.
 - **Acelera Oeste, inovação aberta.** Two fixed challenges: maintenance management and tracking startup indicators. Requires residency in Marechal Cândido Rondon during the project. Only worth it if one of the challenges is of interest as a service. Source: [TI Inside](https://tiinside.com.br/11/12/2026/edital-do-itaipu-parquetec-oferece-ate-r-75-mil-para-startups-desenvolverem-solucoes-tecnologicas-no-oeste-do-parana/), checked on 14 Dec 2026.
 - **Paraná Anjo Inovador.** The third edition came out in May 2026 and the result, with 40 startups, on 26 Nov 2026. The fourth has no date yet. Only for startups from Paraná. The first edition approved projects from Pato Branco, Francisco Beltrão and Dois Vizinhos. Source: [Diário do Sudoeste](https://diariodosudoeste.com.br/parana-anjo-inovador-seleciona-40-startups-em-nova-edicao/), checked on 14 Dec 2026.
 - **Tecnova Paraná.** The national round came out in June 2026; the Paraná call has no date yet. In the previous edition, the company had to be based in Paraná, have revenue up to R$ 16 million and be registered nine months before the deadline. That is the reason to set the company up early. Source: [Fundação CERTI](https://insights.certi.org.br/tecnova-parana/), checked on 14 Dec 2026.
-- **Edital da Itaipu para organizações sociais.** The 2026 call took proposals until 20 February. There is no date for 2027: look in January. Organisations funded in the previous call were excluded from the next one. Source: [Revista Especiais](https://revistaespeciais.com.br/noticia/5813/itaipu-abre-novo-edital-para-apoiar-projetos-de-organizacoes-sociais), checked on 14 Dec 2026.
-- **Chamadas da Fundação Araucária.** The applicant must be employed by a non-profit teaching or research institution in Paraná. The way in is a partner professor. In December 2026 the page listed no open call for startups or for social organisations. Source: [Fundação Araucária](https://www.fappr.pr.gov.br/Programas-Abertos), checked on 14 Dec 2026.
+- **Edital da Itaipu para organizações sociais.** The 2026 call took proposals until 20 February. There is no date for 2027: look in January. Organizations funded in the previous call were excluded from the next one. Source: [Revista Especiais](https://revistaespeciais.com.br/noticia/5813/itaipu-abre-novo-edital-para-apoiar-projetos-de-organizacoes-sociais), checked on 14 Dec 2026.
+- **Chamadas da Fundação Araucária.** The applicant must be employed by a non-profit teaching or research institution in Paraná. The way in is a partner professor. In December 2026 the page listed no open call for startups or for social organizations. Source: [Fundação Araucária](https://www.fappr.pr.gov.br/Programas-Abertos), checked on 14 Dec 2026.
 - **Parques e incubadoras credenciados no Separtec.** The money goes to the parks and incubators, not to the company. It is the cue to ask the regional park about the 2027 incubation or residency call and about student grants. Source: [Brasil Inovador](https://brasilinovador.com.br/parana-celebra-uma-decada-de-separtec-e-anuncia-aporte-de-r-25-mi-para-ambientes-de-inovacao/), checked on 14 Dec 2026.
 
 ### National
@@ -265,17 +491,17 @@ Checked against the sources on 14 Dec 2026. Deadlines and rules change: the call
 |---|---|---|---|---|---|---|
 | **COOPERAMAIS Brasil Tecnologias, Empresas** | Finep e MCTI | National | Company | Not checked | 30 Apr 2027 | Open |
 | **Pequenos negócios e startups em unidade EMBRAPII** | EMBRAPII e Sebrae | National | Company | EMBRAPII funds up to 50% of the project; Sebrae covers up to 70% of the company's share | No date | Rolling |
-| **Programa de Apoio a Projetos Sociais** | Fundação Salvador Arena | National | Social organisation | Up to R$ 380,000 per project, in the 2027 edition | No date | Awaiting the call |
-| **Edital Impactarte** | Instituto Impactarte | National | Social organisation | Not checked | No date | Confirm at the source |
+| **Programa de Apoio a Projetos Sociais** | Fundação Salvador Arena | National | Social organization | Up to R$ 380,000 per project, in the 2027 edition | No date | Awaiting the call |
+| **Edital Impactarte** | Instituto Impactarte | National | Social organization | Not checked | No date | Confirm at the source |
 | **BNDES Garagem, Negócios de Impacto** | BNDES, com execução do Quintessa | National | Company | Acceleration | No date | Awaiting the call |
 | **AWS Activate, Google for Startups e Microsoft for Startups** | Fornecedores de nuvem | National | Company | Usage credits, not cash | No date | Rolling |
 
 - **COOPERAMAIS Brasil Tecnologias, Empresas.** Open until 30 Apr 2027. Whether the project fits has not yet been checked against the call. Source: [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos), checked on 14 Dec 2026.
 - **Pequenos negócios e startups em unidade EMBRAPII.** The project is carried out by an accredited unit, usually a university lab, with researchers and students. The money stays with the unit; the company receives no transfer. Open to companies with an IT activity code. Percentages come from 2023 reports: confirm with the unit. Source: [Agência Sebrae](https://agenciasebrae.com.br/inovacao-e-tecnologia/sebrae-e-embrapii-garantem-r-116-milhoes-para-pequenas-empresas-e-startups-desenvolverem-projetos-de-inovacao), checked on 14 Dec 2026.
-- **Programa de Apoio a Projetos Sociais.** For organisations across the country, in social assistance, education, health and access to rights. The 2027 edition took applications from 15 Jun to 13 Jul 2026 and received 671 proposals. If the calendar repeats, the next one opens in June 2027. Source: [Fundação Salvador Arena](https://www.papsfsa.com.br/), checked on 14 Dec 2026.
+- **Programa de Apoio a Projetos Sociais.** For organizations across the country, in social assistance, education, health and access to rights. The 2027 edition took applications from 15 Jun to 13 Jul 2026 and received 671 proposals. If the calendar repeats, the next one opens in June 2027. Source: [Fundação Salvador Arena](https://www.papsfsa.com.br/), checked on 14 Dec 2026.
 - **Edital Impactarte.** Rolling throughout 2026, for support in 2026 and 2027. Check whether it stays open in 2027. Source: [Capta, da ABCR](https://capta.org.br/fontes-de-financiamento/oportunidades/), checked on 14 Dec 2026.
 - **BNDES Garagem, Negócios de Impacto.** Cycle 3 of 2026 has already taken applications. Watch for the next cycle to open. Source: [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos), checked on 14 Dec 2026.
-- **AWS Activate, Google for Startups e Microsoft for Startups.** For the database and hosting in the real-data phase. Eligibility to be checked per programme; the cloud choice must not lock the product into one vendor. Source: [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos), checked on 14 Dec 2026.
+- **AWS Activate, Google for Startups e Microsoft for Startups.** For the database and hosting in the real-data phase. Eligibility to be checked per program; the cloud choice must not lock the product into one vendor. Source: [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos), checked on 14 Dec 2026.
 
 ### São Paulo state
 
@@ -293,32 +519,32 @@ Checked against the sources on 14 Dec 2026. Deadlines and rules change: the call
 - **Tecnova São Paulo.** National round launched in June 2026 for companies with revenue up to R$ 16 million. The São Paulo call has no date yet. Source: [Dino, no Terra (conteúdo comercial)](https://www.terra.com.br/noticias/governo-libera-r-33-bilhoes-a-fundo-perdido-para-empresas,a5977e47165d47991061bbaac910c4bcqt8kbz6d.html), checked on 14 Dec 2026.
 - **Incubadora USP/IPEN, 5ª chamada do Programa DNA.** No cap on places, for science and technology based projects and young companies. There is also a rolling call, for resident and non-resident companies. It gives an address on the university campus and access to students. Source: [Nidde Digital](https://niddedigital.com/incubadora-usp-ipen-abre-chamada-para-apoiar-novas-deep-techs-inscricoes-ate-20-de-janeiro/), checked on 14 Dec 2026.
 - **Parque Tecnológico Santana de Parnaíba.** Incubation does not require a registered company and lasts six months. Result on 25 Feb 2027, start on 8 Mar 2027. Source: [Visão Oeste](https://visaooeste.com.br/parque-tecnologico-santana-de-parnaiba-abre-edital-com-ate-30-vagas-para-startups/), checked on 14 Dec 2026.
-- **Vai Tec.** The last two editions opened applications in January. The programme asks for a pair of founders and targets low-income young people in the city: check whether the profile fits before counting on it. Source: [Prefeitura de São Paulo](https://prefeitura.sp.gov.br/w/prefeitura-abre-inscri%C3%A7%C3%B5es-para-programa-de-acelera%C3%A7%C3%A3o-que-destina-r-52-mil-e-suporte-t%C3%A9cnico-a-neg%C3%B3cios-de-tecnologia), checked on 14 Dec 2026.
+- **Vai Tec.** The last two editions opened applications in January. The program asks for a pair of founders and targets low-income young people in the city: check whether the profile fits before counting on it. Source: [Prefeitura de São Paulo](https://prefeitura.sp.gov.br/w/prefeitura-abre-inscri%C3%A7%C3%B5es-para-programa-de-acelera%C3%A7%C3%A3o-que-destina-r-52-mil-e-suporte-t%C3%A9cnico-a-neg%C3%B3cios-de-tecnologia), checked on 14 Dec 2026.
 
 ### Three ways to have students on the project
 
 1. **A grant inside a funded project.** In São Paulo, a PIPE project can request Technical Training grants: level TT-1 is for undergraduates, at 15 hours a week, with no employment; TT-3 is for graduates. In Paraná, Fundação Araucária pays grants through universities and parks, and the state's Centelha 3 call provides up to R$ 50,000 in grants. Source: [FAPESP, bolsas TT](https://fapesp.br/bolsas/tt).
 2. **A project carried out by a university lab.** Under the EMBRAPII model with Sebrae, the accredited unit runs the research with its own team and students, and the company pays a small share. Source: [Agência Sebrae](https://agenciasebrae.com.br/inovacao-e-tecnologia/sebrae-e-embrapii-garantem-r-116-milhoes-para-pequenas-empresas-e-startups-desenvolverem-projetos-de-inovacao).
-3. **University outreach.** Undergraduate courses must devote at least 10% of their hours to outreach (CNE/CES Resolution 7/2018). A project in which students help social organisations get their house in order with the platform serves the university, the organisation and the pilot. It brings no money; it brings people and real use. The conversation is with the university's outreach office.
+3. **University outreach.** Undergraduate courses must devote at least 10% of their hours to outreach (CNE/CES Resolution 7/2018). A project in which students help social organizations get their house in order with the platform serves the university, the organization and the pilot. It brings no money; it brings people and real use. The conversation is with the university's outreach office.
 
 Suggested order: the incubator or park first, which gives an address, a network and the way in to students; then the grant call. In Paraná, the starting point is the Pato Branco incubator. In São Paulo, a physical address is a PIPE requirement, and the incubation fee can be paid from the project's own infrastructure portion.
 
 **Where to look every week:** [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos) and [Capitaai, para startups](https://capitaai.com.br/editais-abertos/para-startup) and [Capitaai, para organizações sociais](https://capitaai.com.br/editais-abertos/para-ong) and [Capta, da ABCR](https://capta.org.br/fontes-de-financiamento/oportunidades/).
 
-## 7. Events for networking
+## 10. Events for networking
 
-Where to meet the people who decide: the innovation community of southwest Paraná, city governments, those who run social organisations and those who fund them. Dates checked on 14 Dec 2026; events with no announced date are shown by the month of the last edition.
+Where to meet the people who decide: the innovation community of southwest Paraná, city governments, those who run social organizations and those who fund them. Dates checked on 14 Dec 2026; events with no announced date are shown by the month of the last edition.
 
 | When | Event | Where | Why go |
 |---|---|---|---|
 | 1–5 Feb 2027 | **Show Rural Coopavel** | Cascavel, PR | The fair of the western co-operatives, with 430,000 visitors in 2026. It is where the credit unions that run social funds are. ([source](https://inovasimples.com.br/materia/evento-show-rural-coopavel-2027)) |
 | Mar 2027, date not announced | **Startup Day do Sebrae** | Pato Branco e Realeza, PR | The startup meeting of the southwest. In 2026 it took place on 17 and 21 March and gathered more than 120 people from several towns in the region. ([source](https://jornaldebeltrao.com.br/geral/pato-branco-e-realeza-sediam-evento-de-empreendedorismo-e-inovacao/)) |
 | 17–19 Mar 2027 | **Smart City Expo Curitiba** | Curitiba, PR | City governments and government technology suppliers: the audience for the fit with partnership accountability. ([source](https://smartcityexpocuritiba.com/)) |
-| 13–16 Apr 2027 | **FIFE, Fórum Interamericano de Filantropia Estratégica** | Gramado, RS | The main third-sector management meeting, with about 2,000 organisation managers: the product's customer. ([source](https://fife.org.br/)) |
+| 13–16 Apr 2027 | **FIFE, Fórum Interamericano de Filantropia Estratégica** | Gramado, RS | The main third-sector management meeting, with about 2,000 organization managers: the product's customer. ([source](https://fife.org.br/)) |
 | 8–10 Jun 2027 | **Congresso GIFE** | Salvador, BA | Institutes, foundations and companies that fund the sector: those who pay for transparency. ([source](https://gife.org.br/14-congresso-gife-2027-salvador-ba-inscricoes-abertas/)) |
-| 28–29 Jun 2027 | **Festival ABCR** | São Paulo, SP | Fundraisers from organisations across the country. Registration costs R$ 800 to R$ 880 in pre-sale. Another source gives 26 to 29 June: check. ([source](https://relacionamento.captadores.org.br/inscreva-se-no-festival-abcr-2027)) |
+| 28–29 Jun 2027 | **Festival ABCR** | São Paulo, SP | Fundraisers from organizations across the country. Registration costs R$ 800 to R$ 880 in pre-sale. Another source gives 26 to 29 June: check. ([source](https://relacionamento.captadores.org.br/inscreva-se-no-festival-abcr-2027)) |
 | 16–22 Oct 2027 | **Semana de Inovação do Paraná** | Paraná, com eventos no interior | The state government's yearly week, by rule from 16 to 22 October. In 2026 it was moved to November because of the election. ([source](https://www.semanadeinovacao.pr.gov.br/)) |
-| Nov 2027, date not announced | **Inventum** | Pato Branco, PR | The city's science, technology and innovation fair. In 2026 it ran from 4 to 8 November, with free entry, an innovation award and the regional final of the Hub GovTech programme. It is where the whole southwest community is. ([source](https://inventum.org.br/)) |
+| Nov 2027, date not announced | **Inventum** | Pato Branco, PR | The city's science, technology and innovation fair. In 2026 it ran from 4 to 8 November, with free entry, an innovation award and the regional final of the Hub GovTech program. It is where the whole southwest community is. ([source](https://inventum.org.br/)) |
 
 ### Who to talk to first in the southwest
 
@@ -326,9 +552,9 @@ Where to meet the people who decide: the innovation community of southwest Paran
 - UTFPR in Pato Branco: students, professors to apply to Fundação Araucária, and outreach.
 - Sebrae Paraná in the region: Startup Day and the regional innovation system.
 - Hub GovTech Paraná: it already works with six towns in the southwest.
-- The region's credit unions: social funds for partner organisations.
+- The region's credit unions: social funds for partner organizations.
 
-## 8. Budget
+## 11. Budget
 
 No figure in this section is a quote. The ceilings come from the grant calls. Cost lines are marked "to be quoted" on purpose: they get real quotes before any proposal.
 
@@ -350,20 +576,20 @@ No figure in this section is a quote. The ceilings come from the grant calls. Co
 | Database, hosting, e-mail and monitoring | 3 | SRE | To be quoted | Cloud credits; grant running costs |
 | Tax, legal and privacy review | 3 | Data | To be quoted | Third-party services under a grant |
 | Payments and PCI opinion | 4 | Architect | To be quoted | Revenue or round |
-| Terminals and provider fees in the pilot | 4 | SRE | To be quoted | Payee organisation |
+| Terminals and provider fees in the pilot | 4 | SRE | To be quoted | Payee organization |
 | The founder's time | 3 | Founder | To be quoted | PIPE Small Business Research grant, which requires full-time commitment |
 | First role filled by a hire | 5 | Founder | To be quoted | Round |
 
-## 9. Next steps
+## 12. Next steps
 
 ### Waiting for the founder's decision
 
 | Action | Owner | Status |
 |---|---|---|
-| Publish this delivery to main | Founder | Pending |
+| Approve the starting targets for validating the prototype, before the first session | Founder | Pending |
 | Company: set one up, or use an existing one, to apply for grant calls | Founder | Pending |
 | Choose where the project is based: the Pato Branco incubator, an incubator or park in São Paulo, or both | Founder | Pending |
-| Choose the social organisation in the southwest that signs the social project, if that is the route | Founder | Pending |
+| Choose the social organization in the southwest that signs the social project, if that is the route | Founder | Pending |
 | Choose the target call: PIPE Jornada Tecnológica, with a January deadline, or PIPE Fase 1, with none | Founder | Pending |
 | Approve the payments design and the fee route: separate billing or split payout at the provider | Founder | Pending |
 | Review the founder's note and the identity texts, which went live as drafts | Founder | Pending |
@@ -373,13 +599,16 @@ No figure in this section is a quote. The ceilings come from the grant calls. Co
 | Action | Owner | Deadline |
 |---|---|---|
 | Decide whether to apply to the Santana de Parnaíba tech park | Founder | 16 Dec 2026 |
+| Write the hypotheses, the criteria and the script for validating the prototype | QA | 21 Dec 2026 |
 | Write the technical challenge on one page: the question, the risk and how to tell whether it worked | Architect | 5 Jan 2027 |
 | Talk to the Pato Branco incubator about a non-resident place | Founder | 15 Jan 2027 |
 | Application to the USP/IPEN incubator | Founder | 20 Jan 2027 |
-| Check whether Itaipu has opened its 2027 call for social organisations | Data | 20 Jan 2027 |
+| Check whether Itaipu has opened its 2027 call for social organizations | Data | 20 Jan 2027 |
 | Request the company's registration with FAPESP, which needs two working days' notice | Founder | 21 Jan 2027 |
 | PIPE Jornada Tecnológica pre-proposal | Founder | 26 Jan 2027 |
 | Update the dependency with a security alert | SRE | 15 Jan 2027 |
+| Twelve invitations accepted and validation sessions booked | Founder | 15 Jan 2027 |
+| First three validation sessions, in time for the PIPE pre-proposal | Founder | 22 Jan 2027 |
 | Check the grant calls every week and update this panel | Data | Every week |
 
 ### 2027 actions
@@ -387,31 +616,35 @@ No figure in this section is a quote. The ceilings come from the grant calls. Co
 | Action | Owner | Deadline |
 |---|---|---|
 | Application to the Hub GovTech Paraná acceleration, if the fit with city governments makes sense | Founder | 26 Feb 2027 |
+| Twelve validation sessions held | Founder | 26 Feb 2027 |
 | Conversation with the outreach office of one university in São Paulo and one in Paraná | Founder | 15 Mar 2027 |
+| Validation results table, list of changes and letters of intent | Data | 19 Mar 2027 |
 | Full PIPE proposal, if accepted | Founder | 29 Mar 2027 |
-| Foundation phase gate | Founder | 31 Mar 2027 |
+| Foundation phase gate: prototype validated, or what changes before the backend | Founder | 31 Mar 2027 |
 | Pilot on real data | Dev | 30 Jun 2027 |
 | First card-terminal donation reconciled | Data | 30 Sep 2027 |
 | Data room and round | Founder | 17 Dec 2027 |
 
-## 10. What can change this plan
+## 13. What can change this plan
 
 | If this happens | What changes |
 |---|---|
+| The prototype validation does not meet the criteria | The backend waits. The product or the audience changes, and the sessions are repeated before phase 3 |
 | The call requires a time commitment or company type that does not exist today | Switch the target call to PIPE Fase 1, with no deadline, or wait for Tecnova |
 | The tax review rejects the incentive estimate | The real-data phase slips until the rule is fixed |
 | The name cannot be registered | A name change, which is one line of code |
-| The pilot shows that the company pays, not the organisation | The revenue phase starts with the sponsoring company's subscription |
+| The pilot shows that the company pays, not the organization | The revenue phase starts with the sponsoring company's subscription |
 | The Central Bank changes the rules for payment intermediaries | The design with no money on the platform still holds; the split-payout route is reviewed |
 | A grant or students arrive before the pilot | The real-data phase starts before the foundation phase ends |
 
-## 11. Decisions that belong to the founder
+## 14. Decisions that belong to the founder
 
+- The starting targets for the validation and who joins the sessions.
 - The company: when to set it up, what type and in which city.
 - Which grant call to go for, and the weekly hours it requires.
-- Who signs each proposal: the company, a partner social organisation or a university.
+- Who signs each proposal: the company, a partner social organization or a university.
 - The incubator or park, in São Paulo and in Paraná.
-- Which organisations join the pilot.
+- Which organizations join the pilot.
 - The payment provider and the fee route.
 - The size and format of the round.
 - Which squad role becomes a person first.

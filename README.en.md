@@ -115,7 +115,7 @@ The tests cover five things:
 - **Identity and design:** every theme has every token, the colors used on screen have reading contrast, the fonts are installed, and the product name is written only in `brand.ts`.
 - **The structure of the screens:** the menu and the access of each profile, the rule that every page belongs to a module, and the count of what is still written by hand.
 - **The documents in two languages:** README and roadmap keep the same sections in Portuguese and in English.
-- **The squad and the roadmap:** every role card exists and is complete, the generated roadmap is up to date with its source, every text has both languages, and every grant call and event has a source and a checked-on date.
+- **The squad and the roadmap:** every role card exists and is complete, the generated roadmap is up to date with its source, every text has both languages, every grant call, event and market figure has a source and a checked-on date, and every screen the roadmap mentions exists.
 
 ---
 
@@ -135,7 +135,7 @@ If `npm test` fails, publishing stops before the build and the site stays as it 
 |---|---|
 | Live | Static site on GitHub Pages, on sample data |
 | Size | 37 pages, 21 features in the menu, 6 profiles |
-| Tests | 179, run before every publication |
+| Tests | 184, run before every publication |
 | Not there yet | Database, real login and a backend in production |
 | Awaiting professional review | The tax-incentive estimate. Rates and calculation bases must be reviewed by an accountant or a lawyer, with the legal source |
 | Open | Trademark search (INPI, Brazil) and domain search for the name SinergIA |
@@ -145,7 +145,7 @@ If `npm test` fails, publishing stops before the build and the site stays as it 
 
 ## What comes next
 
-The full plan, phase by phase and with a decision gate for each, is in the **[roadmap](ROADMAP.en.md)**. The same plan exists as an [operating panel](apps/web/public/painel.html), with OKRs, squad, grant calls and budget, to present and print. In short:
+The full plan, phase by phase and with a decision gate for each, is in the **[roadmap](ROADMAP.en.md)**. The same plan exists as an [operating panel](apps/web/public/painel.html), with OKRs, prototype validation, market, squad, grant calls and budget, to present and print. In short:
 
 1. **Closeout and preparation:** a product that can be presented in Portuguese and in English, the squad on paper and the first grant proposal.
 2. **Foundation:** an incubator or tech park, students on the project and the backend design.
@@ -174,7 +174,7 @@ The reference tables (routes, what each profile sees, local API endpoints and th
 ## Documentation
 
 - [`ROADMAP.en.md`](ROADMAP.en.md): where the project is going, phase by phase
-- [`painel.html`](apps/web/public/painel.html): the roadmap as an operating panel, with phases, OKRs, squad, grant calls, payments, budget and next steps, in both languages
+- [`painel.html`](apps/web/public/painel.html): the roadmap as an operating panel, with phases, OKRs, prototype validation, market, how a grant call works, squad, grant calls, payments, budget and next steps, in both languages
 - [`squad/`](squad/README.md): the five squad roles and the domain skills (Portuguese)
 - [`Arquitetura-Pagamentos-PCI.md`](Arquitetura-Pagamentos-PCI.md): how to accept card terminals without storing card data or holding money (Portuguese)
 - [`Arquitetura-IA-Independencia.md`](Arquitetura-IA-Independencia.md): what depends on AI and what does not (Portuguese)

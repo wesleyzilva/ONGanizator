@@ -1,13 +1,15 @@
 // Testes do roadmap. Rodar com: npm test
 //
 // O roadmap tem uma fonte (roadmap/roadmap.json) e três saídas geradas. Estes testes acusam
-// saída que ficou para trás, texto sem tradução, dono sem ficha na squad e edital sem fonte.
+// saída que ficou para trás, texto sem tradução, dono sem ficha na squad, edital e número de
+// mercado sem fonte, e etapa que aponta para tela que não existe.
 
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { IDENTIDADES } from '../apps/web/src/lib/brand';
-import { ROTULOS, carregarDados, contexto, marcos, preencher } from '../roadmap/base';
+import { MODULOS } from '../apps/web/src/lib/perspective';
+import { ROTULOS, acoesDoTema, carregarDados, contexto, diasEntre, indiceDaFase, marcos, preencher, rotasComPagina } from '../roadmap/base';
 import { desatualizadas, saidas } from '../roadmap/gerar';
 
 const dados = carregarDados();
@@ -116,6 +118,95 @@ describe('roadmap gerado de uma fonte só', () => {
       if (comData) assert.ok(evento.inicio <= evento.fim && evento.inicio >= dados.atualizado_em, `${evento.nome}: datas`);
       else assert.match(evento.previsao, /^\d{4}-\d{2}$/, `${evento.nome}: previsão`);
     }
+  });
+
+  it('todo número de mercado e toda regra de edital tem fonte e data de conferência', () => {
+    const { mercado, jornada_edital: jornada, validacao } = dados;
+    const comFonte: { onde: string; fonte?: { rotulo?: string; url?: string } }[] = [
+      ...mercado.porque.flatMap((bloco: { id: string; fatos: { fonte: object }[] }) => bloco.fatos.map((fato, i) => ({ onde: `porque.${bloco.id}[${i}]`, fonte: fato.fonte }))),
+      ...mercado.serie.linhas.map((linha: { indicador: { pt: string }; fonte: object }) => ({ onde: linha.indicador.pt, fonte: linha.fonte })),
+      ...mercado.seis_meses.itens.map((item: { quando: string; fonte: object }) => ({ onde: `seis meses ${item.quando}`, fonte: item.fonte })),
+      ...mercado.regras.itens.map((item: { fonte: object }, i: number) => ({ onde: `regras[${i}]`, fonte: item.fonte })),
+      ...mercado.regiao.fontes.map((fonte: object, i: number) => ({ onde: `região[${i}]`, fonte })),
+      ...jornada.tipos.map((tipo: { tipo: { pt: string }; fonte: object }) => ({ onde: tipo.tipo.pt, fonte: tipo.fonte })),
+      ...jornada.etapas.filter((etapa: { fonte?: object }) => etapa.fonte).map((etapa: { etapa: { pt: string }; fonte: object }) => ({ onde: etapa.etapa.pt, fonte: etapa.fonte })),
+      ...validacao.escala.fontes.map((fonte: object, i: number) => ({ onde: `régua[${i}]`, fonte })),
+    ];
+    assert.ok(comFonte.length > 30, 'o mercado ficou sem fontes?');
+    for (const { onde, fonte } of comFonte) {
+      assert.match(fonte?.url ?? '', /^https:\/\//, `${onde}: fonte`);
+      assert.ok(fonte?.rotulo?.trim(), `${onde}: nome da fonte`);
+    }
+    const conferidos = [
+      ...mercado.serie.linhas.map((linha: { conferido_em: string }) => linha.conferido_em),
+      mercado.regiao.conferido_em,
+      jornada.conferido_em,
+      validacao.escala.conferido_em,
+    ];
+    for (const conferidoEm of conferidos) {
+      assert.match(conferidoEm, /^\d{4}-\d{2}-\d{2}$/);
+      assert.ok(conferidoEm <= dados.atualizado_em, `conferido depois da data do roadmap: ${conferidoEm}`);
+    }
+  });
+
+  it('a série do mercado traz os mesmos anos em toda linha, e os seis meses são mesmo os últimos seis', () => {
+    const anos = dados.mercado.serie.anos as string[];
+    assert.ok(anos.length >= 3, 'a série cobre pelo menos três anos');
+    for (const linha of dados.mercado.serie.linhas) assert.deepEqual(Object.keys(linha.valores), anos, linha.indicador.pt);
+    for (const linha of dados.mercado.regiao.linhas) assert.deepEqual(Object.keys(linha.repasses), dados.mercado.regiao.anos, linha.lugar.pt);
+    for (const item of dados.mercado.seis_meses.itens) {
+      assert.match(item.quando, /^\d{4}-\d{2}(-\d{2})?$/, 'quando');
+      const dia = item.quando.length === 7 ? `${item.quando}-01` : item.quando;
+      const dias = diasEntre(dia, dados.atualizado_em);
+      assert.ok(dias >= 0 && dias <= 184, `${item.quando}: fora dos últimos seis meses`);
+    }
+  });
+
+  it('toda etapa do edital e toda tarefa da validação aponta para uma tela que existe, com o nome do menu', () => {
+    const paginas = new Set(rotasComPagina());
+    const telas: { rota: string; nome: { pt: string } }[] = [
+      ...dados.jornada_edital.etapas.flatMap((etapa: { onde: object[] }) => etapa.onde),
+      ...dados.validacao.tarefas,
+    ];
+    assert.ok(telas.length > 10);
+    for (const tela of telas) {
+      assert.ok(paginas.has(tela.rota), `não existe página em ${tela.rota}`);
+      const modulo = MODULOS.find((m) => m.href === tela.rota);
+      if (modulo) assert.equal(tela.nome.pt, modulo.label, `${tela.rota}: use o nome que está no menu`);
+    }
+    for (const etapa of dados.jornada_edital.etapas) {
+      assert.ok(etapa.situacao in ROTULOS.situacaoEtapa, `${etapa.etapa.pt}: situação ${etapa.situacao}`);
+      assert.ok(etapa.onde.length > 0, `${etapa.etapa.pt}: falta a tela`);
+    }
+  });
+
+  it('a régua da validação está em ordem, com um só próximo passo, e todo passo tem dono', () => {
+    const niveis = dados.validacao.escala.niveis as { trl: number; situacao: string; fase?: string }[];
+    niveis.forEach((nivel, i) => {
+      if (i > 0) assert.ok(niveis[i - 1].trl < nivel.trl, `TRL ${nivel.trl} fora de ordem`);
+    });
+    const proximo = niveis.findIndex((nivel) => nivel.situacao === 'proximo');
+    assert.equal(niveis.filter((nivel) => nivel.situacao === 'proximo').length, 1, 'um próximo passo, nem mais nem menos');
+    niveis.forEach((nivel, i) => {
+      if (i < proximo) assert.equal(nivel.situacao, 'feito', `TRL ${nivel.trl}: antes do próximo passo, só o que está feito`);
+      if (i > proximo) {
+        assert.equal(nivel.situacao, 'fase', `TRL ${nivel.trl}: depois do próximo passo, a fase em que acontece`);
+        assert.ok(indiceDaFase(dados, nivel.fase!) > indiceDaFase(dados, dados.fase_atual), `TRL ${nivel.trl}: fase que já passou`);
+      }
+    });
+    const validos = new Set(['founder', ...(dados.squad.papeis as { id: string }[]).map((papel) => papel.id)]);
+    for (const passo of dados.validacao.passos) assert.ok(validos.has(passo.dono), `dono desconhecido: ${passo.dono}`);
+  });
+
+  it('o calendário da validação tem prazo futuro e termina em uma porta de fase', () => {
+    const acoes = acoesDoTema(dados, 'validacao');
+    assert.ok(acoes.length >= 4, 'a validação precisa de um calendário');
+    for (const acao of acoes) {
+      assert.match(acao.prazo, /^\d{4}-\d{2}-\d{2}$/, acao.acao.pt);
+      assert.ok(acao.prazo >= dados.atualizado_em && acao.prazo <= '2027-12-31', `${acao.acao.pt}: ${acao.prazo}`);
+    }
+    const portas = new Set((dados.fases as { porta: { data: string } }[]).map((fase) => fase.porta.data));
+    assert.ok(portas.has(acoes[acoes.length - 1].prazo), 'a última ação da validação é a decisão em uma porta');
   });
 
   it('o painel traz todas as abas e os dois idiomas em quantidades iguais', () => {
