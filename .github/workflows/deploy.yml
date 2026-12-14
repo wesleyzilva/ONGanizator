@@ -25,6 +25,9 @@ jobs:
       - name: Install dependencies
         run: npm install --workspaces --include-workspace-root --legacy-peer-deps
 
+      - name: Run tests (business rules)
+        run: npm test
+
       - name: Build Next.js (static export)
         working-directory: apps/web
         run: npm run build

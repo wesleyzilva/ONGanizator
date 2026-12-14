@@ -166,8 +166,10 @@ Cobre as regras de negócio em `packages/shared/src/regras/`: match investidor �
 Deploy automático via GitHub Actions a cada push em `main`.
 
 ```
-push → main → GitHub Actions → build estático → branch gh-pages → GitHub Pages
+push → main → GitHub Actions → testes → build estático → branch gh-pages → GitHub Pages
 ```
+
+Se `npm test` falhar, o deploy para antes do build e o site publicado fica como estava.
 
 Workflow: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
 
