@@ -1,0 +1,989 @@
+{
+  "atualizado_em": "2026-12-14",
+  "fase_atual": "f1",
+  "titulo": { "pt": "Painel operacional", "en": "Operating panel" },
+  "resumo": {
+    "pt": "Para onde {oNome} vai, em que ordem, com quem e com que dinheiro.",
+    "en": "Where {nome} is going, in what order, with whom and with what money."
+  },
+  "aviso": {
+    "pt": "Datas e metas são proposta de planejamento, não compromisso. Quem decide é o founder, e elas são revistas a cada porta.",
+    "en": "Dates and targets are planning proposals, not commitments. The founder decides, and they are reviewed at every gate."
+  },
+
+  "onde_estamos": {
+    "linhas": [
+      {
+        "feito": { "pt": "Demonstração no ar: {paginas} páginas, {modulos} funções no menu e {perfis} perfis", "en": "Live demo: {paginas} pages, {modulos} features in the menu and {perfis} user profiles" },
+        "conferir": { "pt": "[Demonstração](https://wesleyzilva.github.io/ONGanizator/)", "en": "[Demo](https://wesleyzilva.github.io/ONGanizator/)" }
+      },
+      {
+        "feito": { "pt": "Regras de negócio em um lugar só, com teste", "en": "Business rules in one place, with tests" },
+        "conferir": { "pt": "`npm test`", "en": "`npm test`" }
+      },
+      {
+        "feito": { "pt": "Produto que roda com a IA desligada", "en": "A product that runs with AI switched off" },
+        "conferir": { "pt": "[`Arquitetura-IA-Independencia.md`](Arquitetura-IA-Independencia.md)", "en": "[`Arquitetura-IA-Independencia.md`](Arquitetura-IA-Independencia.md) (in Portuguese)" }
+      },
+      {
+        "feito": { "pt": "Nome, tema, funções e blocos de página em um lugar só", "en": "Name, theme, features and page blocks in one place" },
+        "conferir": { "pt": "[`Arquitetura-Design.md`](Arquitetura-Design.md)", "en": "[`Arquitetura-Design.md`](Arquitetura-Design.md) (in Portuguese)" }
+      },
+      {
+        "feito": { "pt": "Squad com cinco papéis e duas skills, em fichas que servem para agente e para gente", "en": "A squad of five roles and two skills, on cards that work for agents and for people" },
+        "conferir": { "pt": "[`squad/`](squad/README.md)", "en": "[`squad/`](squad/README.md) (in Portuguese)" }
+      },
+      {
+        "feito": { "pt": "Arquitetura de pagamentos e PCI decidida no papel", "en": "Payments and PCI architecture decided on paper" },
+        "conferir": { "pt": "[`Arquitetura-Pagamentos-PCI.md`](Arquitetura-Pagamentos-PCI.md)", "en": "[`Arquitetura-Pagamentos-PCI.md`](Arquitetura-Pagamentos-PCI.md) (in Portuguese)" }
+      },
+      {
+        "feito": { "pt": "Publicação só com os testes passando", "en": "Publishing only when the tests pass" },
+        "conferir": { "pt": "[`deploy.yml`](.github/workflows/deploy.yml)", "en": "[`deploy.yml`](.github/workflows/deploy.yml)" }
+      }
+    ],
+    "ainda_exemplo": {
+      "pt": "O que ainda é de exemplo: os dados, o login e a API. Não há banco de dados nem backend em produção.",
+      "en": "What is still sample data: the data, the login and the API. There is no database or production backend yet."
+    }
+  },
+
+  "squad": {
+    "intro": {
+      "pt": "Uma pessoa dirige uma squad de agentes de IA com cinco papéis fixos. O conhecimento de domínio fica em skills. As fichas são as mesmas para agente, aluno bolsista e contratado: a squad cresce sem mudar de desenho.",
+      "en": "One person leads a squad of AI agents with five fixed roles. Domain knowledge lives in skills. The role cards are the same for an agent, a student on a grant or a hire: the squad grows without changing its design."
+    },
+    "papeis": [
+      {
+        "id": "arquiteto",
+        "nome": { "pt": "Arquiteto", "en": "Architect" },
+        "cuida": { "pt": "O desenho antes do código: onde cada coisa mora e como se desfaz", "en": "The design before the code: where each thing lives and how to undo it" },
+        "porta": { "pt": "O founder aprovou o desenho", "en": "The founder approved the design" }
+      },
+      {
+        "id": "dev",
+        "nome": { "pt": "Dev", "en": "Dev" },
+        "cuida": { "pt": "O código e o teste ao lado", "en": "The code and the test next to it" },
+        "porta": { "pt": "Os testes e o build passam", "en": "Tests and build pass" }
+      },
+      {
+        "id": "qa",
+        "nome": { "pt": "QA", "en": "QA" },
+        "cuida": { "pt": "A prova de que o pedido foi entregue e o resto não mudou", "en": "Proof that the request was delivered and nothing else changed" },
+        "porta": { "pt": "Não sobrou diferença sem explicação", "en": "No unexplained difference is left" }
+      },
+      {
+        "id": "sre",
+        "nome": { "pt": "SRE", "en": "SRE" },
+        "cuida": { "pt": "A publicação, as dependências, os segredos e o caminho de volta", "en": "Publishing, dependencies, secrets and the way back" },
+        "porta": { "pt": "O que saiu é o que foi aprovado", "en": "What shipped is what was approved" }
+      },
+      {
+        "id": "dados",
+        "nome": { "pt": "Dados", "en": "Data" },
+        "cuida": { "pt": "Os números: métricas, resultados-chave e conciliação", "en": "The numbers: metrics, key results and reconciliation" },
+        "porta": { "pt": "Nenhum número ficou sem fonte", "en": "No number is left without a source" }
+      }
+    ],
+    "skills": [
+      {
+        "id": "pagamentos-pci",
+        "nome": { "pt": "Pagamentos e PCI", "en": "Payments and PCI" },
+        "quando": { "pt": "Qualquer mudança que encoste em cobrança, maquininha, Pix, repasse ou dado de cartão", "en": "Any change that touches charging, card terminals, Pix, payouts or card data" }
+      },
+      {
+        "id": "captacao-editais",
+        "nome": { "pt": "Captação e editais", "en": "Fundraising and grant calls" },
+        "quando": { "pt": "Acompanhar editais, conferir enquadramento e montar proposta", "en": "Tracking grant calls, checking eligibility and writing proposals" }
+      }
+    ],
+    "gente": [
+      {
+        "quem": { "pt": "Founder", "en": "Founder" },
+        "o_que": { "pt": "Decide produto, dinheiro e publicação. Aprova cada porta.", "en": "Decides product, money and publishing. Approves every gate." }
+      },
+      {
+        "quem": { "pt": "Contador e advogado", "en": "Accountant and lawyer" },
+        "o_que": { "pt": "Revisam regra legal, fiscal e contábil, com a fonte.", "en": "Review legal, tax and accounting rules, with the source." }
+      },
+      {
+        "quem": { "pt": "Credenciador e avaliador de segurança", "en": "Acquirer and security assessor" },
+        "o_que": { "pt": "Dão a palavra final sobre PCI.", "en": "Have the final word on PCI." }
+      },
+      {
+        "quem": { "pt": "Alunos (bolsa ou extensão)", "en": "Students (grant or outreach)" },
+        "o_que": { "pt": "Entram num papel da squad com a mesma ficha, ao lado do agente. O QA continua em sessão separada.", "en": "Join a squad role with the same card, next to the agent. QA still runs in a separate session." }
+      }
+    ]
+  },
+
+  "okrs": [
+    {
+      "id": "fechamento",
+      "titulo": { "pt": "Fechamento de 2026 e preparação (dezembro a janeiro)", "en": "2026 closeout and preparation (December to January)" },
+      "nota": {
+        "pt": "O que precisa estar verdadeiro até a primeira porta, em 26/01/2027.",
+        "en": "What has to be true by the first gate, on 26 Jan 2027."
+      },
+      "objetivos": [
+        {
+          "id": "O1",
+          "tema": { "pt": "Produto apresentável", "en": "A presentable product" },
+          "objetivo": { "pt": "Qualquer pessoa entende o produto em cinco minutos, em português ou em inglês", "en": "Anyone understands the product in five minutes, in Portuguese or in English" },
+          "krs": [
+            { "texto": { "pt": "Todas as telas da demonstração nos dois idiomas, com a troca no topo", "en": "Every demo screen in both languages, with the switch at the top" }, "situacao": "andamento" },
+            { "texto": { "pt": "Página pública para investidores, com a fonte de cada número", "en": "A public page for investors, with the source of every number" }, "situacao": "a_fazer" },
+            { "texto": { "pt": "Pesquisa de marca no INPI e de domínio feita para o nome", "en": "Trademark (INPI) and domain search done for the name" }, "situacao": "founder" }
+          ]
+        },
+        {
+          "id": "O2",
+          "tema": { "pt": "Squad e arquitetura", "en": "Squad and architecture" },
+          "objetivo": { "pt": "A base está pronta para mais gente trabalhar sem quebrar o que existe", "en": "The foundation is ready for more people to work without breaking what exists" },
+          "krs": [
+            { "texto": { "pt": "5 fichas de papel e 2 skills no repositório, guardadas por teste", "en": "5 role cards and 2 skills in the repository, guarded by a test" }, "situacao": "feito" },
+            { "texto": { "pt": "Roadmap gerado de uma fonte única, em 2 idiomas e 3 saídas", "en": "Roadmap generated from a single source, in 2 languages and 3 outputs" }, "situacao": "feito" },
+            { "texto": { "pt": "Desenho de pagamentos aprovado pelo founder e registrado", "en": "Payments design approved by the founder and recorded" }, "situacao": "founder" }
+          ]
+        },
+        {
+          "id": "O3",
+          "tema": { "pt": "Primeira captação encaminhada", "en": "First fundraising under way" },
+          "objetivo": { "pt": "Há empresa, endereço e uma proposta na rua", "en": "There is a company, an address and a proposal out the door" },
+          "krs": [
+            { "texto": { "pt": "Empresa decidida até 10/01/2027: constituir uma sociedade ou usar uma que já exista", "en": "Company decided by 10 Jan 2027: set up a company or use an existing one" }, "situacao": "founder" },
+            { "texto": { "pt": "Inscrição em 1 incubadora ou parque ligado a universidade até 20/01/2027", "en": "Application to 1 university-linked incubator or tech park by 20 Jan 2027" }, "situacao": "a_fazer" },
+            { "texto": { "pt": "Pré-proposta do PIPE Jornada Tecnológica enviada até 26/01/2027", "en": "PIPE Jornada Tecnológica pre-proposal submitted by 26 Jan 2027" }, "situacao": "a_fazer" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2027",
+      "titulo": { "pt": "OKRs de 2027", "en": "2027 OKRs" },
+      "nota": {
+        "pt": "Metas de partida. São revistas com os números do piloto, ao fim de cada trimestre.",
+        "en": "Starting targets. They are reviewed against the pilot numbers at the end of each quarter."
+      },
+      "objetivos": [
+        {
+          "id": "O1",
+          "tema": { "pt": "Dados de verdade", "en": "Real data" },
+          "objetivo": { "pt": "A jornada funciona de ponta a ponta com organizações reais", "en": "The journey works end to end with real organisations" },
+          "krs": [
+            { "texto": { "pt": "5 organizações, 2 fundações e 3 empresas doadoras usando com os próprios dados até 30/06/2027", "en": "5 organisations, 2 foundations and 3 donor companies using it with their own data by 30 Jun 2027" }, "situacao": "a_fazer" },
+            { "texto": { "pt": "Banco de dados, login real e política de privacidade no ar", "en": "Database, real login and privacy policy live" }, "situacao": "a_fazer" },
+            { "texto": { "pt": "4 indicadores medidos desde o primeiro dia: organizações ativas, projetos publicados, tempo da submissão ao match e documentos aprovados", "en": "4 indicators measured from day one: active organisations, published projects, time from submission to match, approved documents" }, "situacao": "a_fazer" }
+          ]
+        },
+        {
+          "id": "O2",
+          "tema": { "pt": "Receita", "en": "Revenue" },
+          "objetivo": { "pt": "Alguém paga, e a doação por cartão entra sem a plataforma tocar no dinheiro", "en": "Someone pays, and card donations come in without the platform touching the money" },
+          "krs": [
+            { "texto": { "pt": "Primeiro pagante, ou 3 cartas de intenção assinadas, até 30/09/2027", "en": "First paying customer, or 3 signed letters of intent, by 30 Sep 2027" }, "situacao": "a_fazer" },
+            { "texto": { "pt": "Doação por maquininha registrada de ponta a ponta no piloto, com 30 dias de conciliação sem diferença aberta", "en": "A card-terminal donation recorded end to end in the pilot, with 30 days of reconciliation and no open difference" }, "situacao": "a_fazer" },
+            { "texto": { "pt": "Cada regra da calculadora fiscal revisada por contador e advogado, com a fonte legal", "en": "Every rule in the tax calculator reviewed by an accountant and a lawyer, with the legal source" }, "situacao": "a_fazer" }
+          ]
+        },
+        {
+          "id": "O3",
+          "tema": { "pt": "Dinheiro e gente para a squad", "en": "Money and people for the squad" },
+          "objetivo": { "pt": "O projeto deixa de depender de uma pessoa só", "en": "The project stops depending on a single person" },
+          "krs": [
+            { "texto": { "pt": "1 subvenção contratada ou 1 aceleração concluída em 2027", "en": "1 grant signed or 1 acceleration programme completed in 2027" }, "situacao": "a_fazer" },
+            { "texto": { "pt": "2 alunos em papéis da squad, por bolsa ou por extensão, até 30/06/2027", "en": "2 students in squad roles, through a grant or university outreach, by 30 Jun 2027" }, "situacao": "a_fazer" },
+            { "texto": { "pt": "10 conversas com investidores de impacto registradas, 2 delas em inglês", "en": "10 conversations with impact investors on record, 2 of them in English" }, "situacao": "a_fazer" }
+          ]
+        }
+      ]
+    }
+  ],
+
+  "fases": [
+    {
+      "id": "f1",
+      "nome": { "pt": "Fechamento e preparação", "en": "Closeout and preparation" },
+      "inicio": "2026-12",
+      "fim": "2027-01",
+      "objetivo": { "pt": "Produto apresentável nos dois idiomas, squad no papel e a primeira proposta encaminhada.", "en": "A product presentable in both languages, the squad on paper and the first proposal under way." },
+      "entregas": [
+        { "pt": "Telas em português e em inglês, com troca de idioma.", "en": "Screens in Portuguese and English, with a language switch." },
+        { "pt": "Squad, arquitetura de pagamentos e este painel.", "en": "Squad, payments architecture and this panel." },
+        { "pt": "Decisão da empresa e inscrição em incubadora ou parque.", "en": "Company decision and application to an incubator or tech park." },
+        { "pt": "Desafio técnico escrito em uma página e pré-proposta do PIPE.", "en": "Technical challenge written on one page, and the PIPE pre-proposal." }
+      ],
+      "papeis": {
+        "arquiteto": { "pt": "Desenho dos idiomas e dos pagamentos; desafio técnico do edital.", "en": "Design for languages and payments; the technical challenge for the grant call." },
+        "dev": { "pt": "Troca de idioma e textos das telas.", "en": "Language switch and screen texts." },
+        "qa": { "pt": "Conferência das telas nos dois idiomas.", "en": "Checking every screen in both languages." },
+        "sre": { "pt": "Publicação dos dois idiomas; dependência com alerta de segurança.", "en": "Publishing both languages; the dependency with a security alert." },
+        "dados": { "pt": "Definição dos quatro indicadores do piloto.", "en": "Definition of the four pilot indicators." }
+      },
+      "porta": {
+        "data": "2027-01-26",
+        "texto": { "pt": "O founder aprova a empresa, o edital a disputar e o desenho de pagamentos. É o dia do prazo da pré-proposta do PIPE.", "en": "The founder approves the company, the grant call to go for and the payments design. It is the PIPE pre-proposal deadline." }
+      }
+    },
+    {
+      "id": "f2",
+      "nome": { "pt": "Fundação", "en": "Foundation" },
+      "inicio": "2027-02",
+      "fim": "2027-03",
+      "objetivo": { "pt": "Tudo pronto para o piloto começar: gente, endereço, desenho do backend e organizações confirmadas.", "en": "Everything ready for the pilot to start: people, address, backend design and confirmed organisations." },
+      "entregas": [
+        { "pt": "As 30 páginas restantes montadas com os blocos; página para investidores.", "en": "The remaining 30 pages built with the blocks; a page for investors." },
+        { "pt": "Proposta completa do PIPE, se a pré-proposta for enquadrada.", "en": "Full PIPE proposal, if the pre-proposal is accepted." },
+        { "pt": "Entrada em incubadora ou parque; primeira conversa com universidade sobre alunos.", "en": "Admission to an incubator or tech park; first conversation with a university about students." },
+        { "pt": "Desenho do banco de dados, do login e da privacidade.", "en": "Design for the database, login and privacy." }
+      ],
+      "papeis": {
+        "arquiteto": { "pt": "Desenho do backend: banco, login, perfis e privacidade.", "en": "Backend design: database, login, profiles and privacy." },
+        "dev": { "pt": "Páginas restantes nos blocos; blocos de formulário e de tabela.", "en": "Remaining pages on the blocks; form and table blocks." },
+        "qa": { "pt": "Catraca das páginas em zero; roteiro de teste do piloto.", "en": "Page ratchet down to zero; pilot test script." },
+        "sre": { "pt": "Escolha de hospedagem e de banco; custo mensal estimado.", "en": "Choice of hosting and database; estimated monthly cost." },
+        "dados": { "pt": "Modelo de dados do piloto e linha de base dos indicadores.", "en": "Pilot data model and baseline for the indicators." }
+      },
+      "porta": {
+        "data": "2027-03-31",
+        "texto": { "pt": "Proposta completa enviada, ou a decisão registrada de não enviar. Organizações do piloto confirmadas.", "en": "Full proposal submitted, or the recorded decision not to submit. Pilot organisations confirmed." }
+      }
+    },
+    {
+      "id": "f3",
+      "nome": { "pt": "Dados de verdade", "en": "Real data" },
+      "inicio": "2027-04",
+      "fim": "2027-06",
+      "objetivo": { "pt": "As organizações do piloto usam o produto com os próprios dados.", "en": "The pilot organisations use the product with their own data." },
+      "entregas": [
+        { "pt": "Banco de dados, API em produção e login real.", "en": "Database, production API and real login." },
+        { "pt": "LGPD: base legal, política de privacidade e acesso por perfil.", "en": "Data protection (LGPD): legal basis, privacy policy and access by profile." },
+        { "pt": "Revisão fiscal por contador e advogado.", "en": "Tax review by an accountant and a lawyer." },
+        { "pt": "Piloto com 5 organizações, 2 fundações, 3 empresas doadoras, 2 advogados e 2 contadores.", "en": "Pilot with 5 organisations, 2 foundations, 3 donor companies, 2 lawyers and 2 accountants." }
+      ],
+      "papeis": {
+        "arquiteto": { "pt": "Revisão de segurança e de privacidade antes de entrar dado real.", "en": "Security and privacy review before real data comes in." },
+        "dev": { "pt": "API, login, envio de documentos.", "en": "API, login, document upload." },
+        "qa": { "pt": "Jornada completa por perfil, com dado real de teste.", "en": "Full journey per profile, with real test data." },
+        "sre": { "pt": "Ambientes, backup, alertas e roteiro de incidente.", "en": "Environments, backup, alerts and incident runbook." },
+        "dados": { "pt": "Medição semanal dos quatro indicadores.", "en": "Weekly measurement of the four indicators." }
+      },
+      "porta": {
+        "data": "2027-06-30",
+        "texto": { "pt": "Piloto rodando com dado real e indicadores medidos. O resultado do PIPE sai a partir de junho.", "en": "Pilot running on real data with indicators measured. The PIPE result is due from June." }
+      }
+    },
+    {
+      "id": "f4",
+      "nome": { "pt": "Receita e pagamentos", "en": "Revenue and payments" },
+      "inicio": "2027-07",
+      "fim": "2027-09",
+      "objetivo": { "pt": "Alguém paga, e a doação por cartão é registrada sem a plataforma tocar no dinheiro.", "en": "Someone pays, and card donations are recorded without the platform touching the money." },
+      "entregas": [
+        { "pt": "Teste de preço das fontes de receita previstas.", "en": "Price test of the planned revenue sources." },
+        { "pt": "Fluxo de documentos e contratos em PDF, com trilha de aceite.", "en": "Document workflow and PDF contracts, with an acceptance trail." },
+        { "pt": "Módulo de pagamentos: maquininha solta no piloto, depois integrada por API do provedor.", "en": "Payments module: stand-alone terminal in the pilot, then integrated through the provider's API." },
+        { "pt": "Lista de verificação de pagamentos cumprida.", "en": "Payments checklist completed." }
+      ],
+      "papeis": {
+        "arquiteto": { "pt": "Interface do módulo de pagamentos e matriz de responsabilidades com o provedor.", "en": "Payments module interface and responsibility matrix with the provider." },
+        "dev": { "pt": "Adaptador do provedor, aviso assinado, tela de cobrança e recibo.", "en": "Provider adapter, signed notifications, charge screen and receipt." },
+        "qa": { "pt": "Roteiro no ambiente de teste do provedor, do aprovado ao contestado.", "en": "Script in the provider's test environment, from approved to disputed." },
+        "sre": { "pt": "Segredos, log sem dado de cartão e alerta de aviso que falha.", "en": "Secrets, logs with no card data, and alerts for failed notifications." },
+        "dados": { "pt": "Conciliação diária e métricas de doação, só em agregado.", "en": "Daily reconciliation and donation metrics, aggregates only." }
+      },
+      "porta": {
+        "data": "2027-09-30",
+        "texto": { "pt": "Primeiro pagante ou cartas de intenção assinadas, e a lista de pagamentos cumprida.", "en": "First paying customer or signed letters of intent, and the payments checklist completed." }
+      }
+    },
+    {
+      "id": "f5",
+      "nome": { "pt": "Captação e escala", "en": "Fundraising and scale" },
+      "inicio": "2027-10",
+      "fim": "2027-12",
+      "objetivo": { "pt": "Dinheiro para a squad deixar de ser de uma pessoa só.", "en": "Money for the squad to stop being a single person." },
+      "entregas": [
+        { "pt": "Sala de dados: contrato social, participação, métricas do piloto e marca.", "en": "Data room: articles of association, cap table, pilot metrics and trademark." },
+        { "pt": "Rodada com anjos e fundos de impacto, em português e em inglês.", "en": "Round with impact angels and funds, in Portuguese and in English." },
+        { "pt": "Integrações: CNPJ e certidões, assinatura digital e sistemas contábeis.", "en": "Integrations: company registry and certificates, digital signature and accounting systems." },
+        { "pt": "Primeiro papel da squad ocupado por gente contratada.", "en": "First squad role filled by a hired person." }
+      ],
+      "papeis": {
+        "arquiteto": { "pt": "Desenho das integrações e revisão anual da arquitetura.", "en": "Integration design and yearly architecture review." },
+        "dev": { "pt": "Integrações e marca própria para fundações parceiras.", "en": "Integrations and white label for partner foundations." },
+        "qa": { "pt": "Testes de regressão automáticos da jornada completa.", "en": "Automated regression tests for the full journey." },
+        "sre": { "pt": "Custo por organização e plano de capacidade.", "en": "Cost per organisation and capacity plan." },
+        "dados": { "pt": "Números da sala de dados, com fonte e data.", "en": "Data room numbers, with source and date." }
+      },
+      "porta": {
+        "data": "2027-12-17",
+        "texto": { "pt": "Rodada fechada, subvenção contratada, ou a decisão consciente de seguir com receita própria.", "en": "Round closed, grant signed, or the conscious decision to carry on with own revenue." }
+      }
+    }
+  ],
+
+  "pagamentos": {
+    "resumo": {
+      "pt": "Para aceitar maquininha, a arquitetura certa mantém o dado do cartão e o dinheiro fora da plataforma. Assim o PCI fica com o provedor e com a organização, e a plataforma não precisa de autorização do Banco Central.",
+      "en": "To accept card terminals, the right architecture keeps card data and money out of the platform. PCI then sits with the provider and the organisation, and the platform needs no Central Bank licence."
+    },
+    "regras": [
+      { "pt": "A maquininha é do provedor, certificada, e fala direto com ele.", "en": "The terminal belongs to the provider, is certified, and talks to the provider directly." },
+      { "pt": "Cada organização é a recebedora, com conta própria no provedor.", "en": "Each organisation is the payee, with its own account at the provider." },
+      { "pt": "A plataforma só manda o valor para a maquininha e recebe \"pago\" ou \"recusado\".", "en": "The platform only sends the amount to the terminal and gets back \"paid\" or \"declined\"." },
+      { "pt": "A plataforma guarda o identificador do pagamento, nunca o número do cartão.", "en": "The platform stores the payment identifier, never the card number." }
+    ],
+    "desenhos": [
+      {
+        "nome": { "pt": "A. Maquininha solta", "en": "A. Stand-alone terminal" },
+        "como": { "pt": "A organização cobra na maquininha dela e lança a doação na plataforma.", "en": "The organisation charges on its own terminal and records the donation on the platform." },
+        "dinheiro": { "pt": "Não passa pela plataforma", "en": "Does not go through the platform" },
+        "veredito": { "pt": "Para o piloto", "en": "For the pilot" }
+      },
+      {
+        "nome": { "pt": "B. Maquininha integrada por API", "en": "B. Terminal integrated by API" },
+        "como": { "pt": "A plataforma envia a cobrança pela API do provedor e recebe a confirmação assinada.", "en": "The platform sends the charge through the provider's API and receives a signed confirmation." },
+        "dinheiro": { "pt": "Não passa pela plataforma", "en": "Does not go through the platform" },
+        "veredito": { "pt": "Recomendado", "en": "Recommended" }
+      },
+      {
+        "nome": { "pt": "C. Plataforma recebe e repassa", "en": "C. Platform collects and pays out" },
+        "como": { "pt": "O dinheiro entra na conta da plataforma, que desconta a taxa e repassa.", "en": "Money lands in the platform's account, which takes its fee and pays out." },
+        "dinheiro": { "pt": "Passa pela plataforma", "en": "Goes through the platform" },
+        "veredito": { "pt": "Não fazer: papel regulado pelo Banco Central", "en": "Do not do it: a role regulated by the Central Bank" }
+      }
+    ],
+    "radar": [
+      {
+        "texto": { "pt": "PCI DSS 4.0.1 é a versão em uso. O questionário da organização depende do terminal: mais curto com criptografia ponto a ponto validada.", "en": "PCI DSS 4.0.1 is the version in use. The organisation's questionnaire depends on the terminal: shorter with validated point-to-point encryption." },
+        "fonte": "https://trustedsec.com/blog/pci-p2pe-vs-e2ee-scoping-it-out"
+      },
+      {
+        "texto": { "pt": "Um servidor que administra a maquininha tira o comerciante do questionário curto. A integração tem de ser pela nuvem do provedor.", "en": "A server that administers the terminal takes the merchant out of the short questionnaire. Integration has to go through the provider's cloud." },
+        "fonte": "https://www.pcisecuritystandards.org/faqs/1442"
+      },
+      {
+        "texto": { "pt": "O Banco Central estuda medidas para intermediários de cartão e de Pix. Marketplaces que operam como subcredenciadores podem ser afetados.", "en": "The Central Bank is studying measures for card and Pix intermediaries. Marketplaces operating as sub-acquirers may be affected." },
+        "fonte": "https://www.letsmoney.com.br/noticias/bc-medidas-intermediarios-pagamento-cartao-pix/"
+      }
+    ],
+    "documento": "Arquitetura-Pagamentos-PCI.md",
+    "aviso": {
+      "pt": "Não é parecer jurídico nem avaliação de PCI. O credenciador, um avaliador de segurança e um advogado dão a palavra final.",
+      "en": "This is neither legal advice nor a PCI assessment. The acquirer, a security assessor and a lawyer have the final word."
+    }
+  },
+
+  "editais": {
+    "intro": {
+      "pt": "Conferido nas fontes em 14/12/2026. Prazo e regra mudam: a palavra final é do edital. O mesmo projeto serve a todos: um piloto da plataforma com organizações sociais, medido. O que muda é quem assina a proposta e o que o dinheiro paga.",
+      "en": "Checked against the sources on 14 Dec 2026. Deadlines and rules change: the call text has the final word. The same project fits all of them: a measured pilot of the platform with social organisations. What changes is who signs the proposal and what the money pays for."
+    },
+    "veiculos": [
+      {
+        "quem": { "pt": "Empresa", "en": "Company" },
+        "acessa": { "pt": "Subvenção e aceleração: Paraná Anjo Inovador, Tecnova, Finep e, com unidade em São Paulo, o PIPE.", "en": "Grants and acceleration: Paraná Anjo Inovador, Tecnova, Finep and, with a unit in São Paulo, PIPE." },
+        "cuidado": { "pt": "Tem de ser sociedade com fins lucrativos, e alguns editais pedem que a empresa já exista meses antes do prazo. Constituir cedo.", "en": "It has to be a for-profit company, and some calls require it to exist months before the deadline. Set it up early." }
+      },
+      {
+        "quem": { "pt": "Organização social parceira", "en": "Partner social organisation" },
+        "acessa": { "pt": "Fundos sociais e investimento social privado: Itaipu, cooperativas de crédito, fundações.", "en": "Social funds and private social investment: Itaipu, credit unions, foundations." },
+        "cuidado": { "pt": "Edital social paga o fortalecimento da gestão da organização, com a plataforma como ferramenta; não paga produto de empresa. O código segue aberto, e o acordo entre a organização e a empresa é escrito e revisto por advogado.", "en": "A social call pays for strengthening the organisation's management, with the platform as the tool; it does not pay for a company's product. The code stays open, and the agreement between the organisation and the company is written down and reviewed by a lawyer." }
+      },
+      {
+        "quem": { "pt": "Universidade", "en": "University" },
+        "acessa": { "pt": "Fundação Araucária, bolsas para alunos e extensão. Quem propõe é um professor.", "en": "Fundação Araucária, student grants and outreach. A professor is the applicant." },
+        "cuidado": { "pt": "Propriedade intelectual e publicação entram no convênio antes de começar.", "en": "Intellectual property and publication go into the agreement before starting." }
+      },
+      {
+        "quem": { "pt": "Pessoa física", "en": "Individual" },
+        "acessa": { "pt": "Incubação: a incubadora de Pato Branco seleciona pessoa física, sozinha ou em grupo.", "en": "Incubation: the Pato Branco incubator selects individuals, alone or in a group." },
+        "cuidado": { "pt": "Não recebe subvenção. É o passo anterior à empresa.", "en": "It receives no grant. It is the step before the company." }
+      }
+    ],
+    "grupos": [
+      {
+        "id": "pato-branco",
+        "nome": { "pt": "Pato Branco e Sudoeste do Paraná", "en": "Pato Branco and southwest Paraná" },
+        "itens": [
+          {
+            "nome": "Incubadora Tecnológica de Pato Branco",
+            "orgao": "Prefeitura de Pato Branco, no Parque Tecnológico",
+            "uf": "PR",
+            "proponente": ["pessoa", "empresa"],
+            "valor": { "pt": "Incubação, sem aporte", "en": "Incubation, no cash" },
+            "prazos": [],
+            "situacao": "confirmar",
+            "nota": {
+              "pt": "A página da prefeitura lista um edital de seleção em fluxo contínuo; a última chamada com data, para não residentes, fechou em 25/05/2026. Seleciona pessoa física, sozinha ou em grupo, com projeto de base tecnológica. A modalidade não residente dispensa ocupar sala, o que serve a quem mora fora. Confirmar a vaga com a incubadora.",
+              "en": "The city's page lists a rolling selection call; the last dated call, for non-residents, closed on 25 May 2026. It selects individuals, alone or in a group, with a technology-based project. The non-resident track does not require taking a room, which suits someone living elsewhere. Confirm the place with the incubator."
+            },
+            "fonte": { "rotulo": "Prefeitura de Pato Branco", "url": "https://patobranco.pr.gov.br/licitacao/edital-de-selecao-e-chamadas-itecpb-incubadoras/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Fundo Social da Sicredi Parque das Araucárias",
+            "orgao": "Cooperativa Sicredi que atua em Pato Branco",
+            "uf": "PR",
+            "proponente": ["osc"],
+            "valor": { "pt": "Em 2024, mais de R$ 750 mil no total; nos exemplos de Pato Branco, de R$ 7 mil a R$ 9 mil por projeto", "en": "In 2024, more than R$ 750,000 in total; in the Pato Branco examples, R$ 7,000 to R$ 9,000 per project" },
+            "prazos": [],
+            "situacao": "aguardando",
+            "nota": {
+              "pt": "Para entidade da área da cooperativa. Em 2024 o cadastro de projetos foi até 15 de outubro. O valor é pequeno: paga uma etapa do piloto dentro de uma organização, não a plataforma.",
+              "en": "For organisations in the credit union's area. In 2024 projects could be registered until 15 October. The amount is small: it pays for one stage of the pilot inside an organisation, not for the platform."
+            },
+            "fonte": { "rotulo": "Sicredi", "url": "https://www.sicredi.com.br/coop/soma/noticias/projetos-sociais/sicredi-entrega-recursos-do-fundo-social-para-entidades-de-pato-branco/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Fundo Social da Cresol",
+            "orgao": "Cooperativas Cresol, com um edital por cooperativa",
+            "uf": "PR",
+            "proponente": ["osc"],
+            "valor": { "pt": "Em 2026, o edital de uma das cooperativas somou R$ 1,5 milhão, com pedido mínimo de R$ 1 mil", "en": "In 2026, one credit union's call totalled R$ 1.5 million, with a minimum request of R$ 1,000" },
+            "prazos": [],
+            "situacao": "confirmar",
+            "nota": {
+              "pt": "Pede entidade com CNPJ ativo. Conferir qual cooperativa atende o município da organização parceira e quando abre o edital de 2027.",
+              "en": "Requires an organisation with an active registration. Check which credit union serves the partner organisation's town and when the 2027 call opens."
+            },
+            "fonte": { "rotulo": "Cresol", "url": "https://cresol.com.br/wp-content/uploads/2026/02/Edital-Fundo-Social-Cresol-Pioneira-2026-Assinado.pdf" },
+            "conferido_em": "2026-12-14"
+          }
+        ]
+      },
+      {
+        "id": "parana",
+        "nome": { "pt": "Paraná", "en": "Paraná state" },
+        "itens": [
+          {
+            "nome": "Hub GovTech Paraná, 2º edital de aceleração",
+            "orgao": "Governo do Paraná, operado pelo Parque Tecnológico de São José dos Campos",
+            "uf": "PR",
+            "proponente": ["empresa"],
+            "valor": { "pt": "Sem informação de aporte", "en": "No information on cash" },
+            "prazos": [
+              { "data": "2027-02-26", "rotulo": { "pt": "Hub GovTech Paraná", "en": "Hub GovTech Paraná" } }
+            ],
+            "situacao": "aberto",
+            "nota": {
+              "pt": "Aberto a startups de todo o Brasil com solução para a gestão pública. O primeiro ciclo durou quatro meses, com turmas presenciais e on-line. Em 2026 o Hub fez uma jornada com seis municípios do Sudoeste, com final em Pato Branco. O encaixe possível é a prestação de contas de parcerias entre prefeituras e organizações.",
+              "en": "Open to startups from all over Brazil with solutions for public administration. The first cycle lasted four months, with in-person and online classes. In 2026 the Hub ran a programme with six towns in the southwest, with the final in Pato Branco. The possible fit is accountability for partnerships between city governments and organisations."
+            },
+            "fonte": { "rotulo": "Consecti", "url": "https://consecti.org.br/hub-govtech-parana-gradua-57-startups-no-primeiro-ciclo-do-seu-programa-de-aceleracao/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Acelera Oeste, inovação aberta",
+            "orgao": "Itaipu Parquetec",
+            "uf": "PR",
+            "proponente": ["empresa"],
+            "valor": { "pt": "R$ 75 mil por startup, para até duas", "en": "R$ 75,000 per startup, for up to two" },
+            "prazos": [
+              { "data": "2027-01-10", "rotulo": { "pt": "Itaipu Parquetec", "en": "Itaipu Parquetec" } }
+            ],
+            "situacao": "aberto",
+            "nota": {
+              "pt": "Dois desafios fechados: gestão de manutenção e acompanhamento de indicadores de startups. Exige residência em Marechal Cândido Rondon durante o projeto. Só vale se um dos desafios interessar como serviço.",
+              "en": "Two fixed challenges: maintenance management and tracking startup indicators. Requires residency in Marechal Cândido Rondon during the project. Only worth it if one of the challenges is of interest as a service."
+            },
+            "fonte": { "rotulo": "TI Inside", "url": "https://tiinside.com.br/11/12/2026/edital-do-itaipu-parquetec-oferece-ate-r-75-mil-para-startups-desenvolverem-solucoes-tecnologicas-no-oeste-do-parana/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Paraná Anjo Inovador",
+            "orgao": "Secretaria da Inovação e Inteligência Artificial do Paraná",
+            "uf": "PR",
+            "proponente": ["empresa"],
+            "valor": { "pt": "Até R$ 250 mil por startup, sem devolução", "en": "Up to R$ 250,000 per startup, not paid back" },
+            "prazos": [],
+            "situacao": "aguardando",
+            "nota": {
+              "pt": "A terceira edição saiu em maio de 2026 e o resultado, com 40 startups, em 26/11/2026. A quarta ainda não tem data. Só para startup do Paraná. A primeira edição aprovou projetos de Pato Branco, Francisco Beltrão e Dois Vizinhos.",
+              "en": "The third edition came out in May 2026 and the result, with 40 startups, on 26 Nov 2026. The fourth has no date yet. Only for startups from Paraná. The first edition approved projects from Pato Branco, Francisco Beltrão and Dois Vizinhos."
+            },
+            "fonte": { "rotulo": "Diário do Sudoeste", "url": "https://diariodosudoeste.com.br/parana-anjo-inovador-seleciona-40-startups-em-nova-edicao/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Tecnova Paraná",
+            "orgao": "Finep e Fundação Araucária",
+            "uf": "PR",
+            "proponente": ["empresa"],
+            "valor": { "pt": "Não conferido para a nova rodada", "en": "Not checked for the new round" },
+            "prazos": [],
+            "situacao": "aguardando",
+            "nota": {
+              "pt": "A rodada nacional saiu em junho de 2026; o edital do Paraná ainda não tem data. Na edição anterior, a empresa precisava ter sede no Paraná, faturar até R$ 16 milhões e estar registrada nove meses antes do prazo. É o motivo para constituir a empresa cedo.",
+              "en": "The national round came out in June 2026; the Paraná call has no date yet. In the previous edition, the company had to be based in Paraná, have revenue up to R$ 16 million and be registered nine months before the deadline. That is the reason to set the company up early."
+            },
+            "fonte": { "rotulo": "Fundação CERTI", "url": "https://insights.certi.org.br/tecnova-parana/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Edital da Itaipu para organizações sociais",
+            "orgao": "Itaipu Binacional",
+            "uf": "PR",
+            "proponente": ["osc"],
+            "valor": { "pt": "R$ 100 milhões no edital de 2026, para o Paraná e o sul de Mato Grosso do Sul", "en": "R$ 100 million in the 2026 call, for Paraná and southern Mato Grosso do Sul" },
+            "prazos": [],
+            "situacao": "aguardando",
+            "nota": {
+              "pt": "O edital de 2026 recebeu propostas até 20 de fevereiro. Não há data para 2027: olhar em janeiro. Organização contemplada no edital anterior ficou de fora da chamada seguinte.",
+              "en": "The 2026 call took proposals until 20 February. There is no date for 2027: look in January. Organisations funded in the previous call were excluded from the next one."
+            },
+            "fonte": { "rotulo": "Revista Especiais", "url": "https://revistaespeciais.com.br/noticia/5813/itaipu-abre-novo-edital-para-apoiar-projetos-de-organizacoes-sociais" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Chamadas da Fundação Araucária",
+            "orgao": "Fundação Araucária",
+            "uf": "PR",
+            "proponente": ["universidade"],
+            "valor": { "pt": "Varia por chamada", "en": "Varies by call" },
+            "prazos": [],
+            "situacao": "confirmar",
+            "nota": {
+              "pt": "Quem propõe precisa ter vínculo de emprego com instituição de ensino ou pesquisa sem fins lucrativos do Paraná. O caminho é um professor parceiro. Em dezembro de 2026 a página não listava chamada aberta para startups nem para organizações sociais.",
+              "en": "The applicant must be employed by a non-profit teaching or research institution in Paraná. The way in is a partner professor. In December 2026 the page listed no open call for startups or for social organisations."
+            },
+            "fonte": { "rotulo": "Fundação Araucária", "url": "https://www.fappr.pr.gov.br/Programas-Abertos" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Parques e incubadoras credenciados no Separtec",
+            "orgao": "Secretaria da Ciência, Tecnologia e Ensino Superior do Paraná",
+            "uf": "PR",
+            "proponente": ["ambiente"],
+            "valor": { "pt": "R$ 25 milhões do Programa Arandu para 489 ambientes em 64 municípios", "en": "R$ 25 million from the Arandu programme for 489 environments in 64 municipalities" },
+            "prazos": [],
+            "situacao": "aguardando",
+            "nota": {
+              "pt": "O dinheiro vai para os parques e incubadoras, não para a empresa. É o sinal para perguntar ao parque da região pelo edital de incubação ou residência de 2027 e pelas bolsas para alunos.",
+              "en": "The money goes to the parks and incubators, not to the company. It is the cue to ask the regional park about the 2027 incubation or residency call and about student grants."
+            },
+            "fonte": { "rotulo": "Brasil Inovador", "url": "https://brasilinovador.com.br/parana-celebra-uma-decada-de-separtec-e-anuncia-aporte-de-r-25-mi-para-ambientes-de-inovacao/" },
+            "conferido_em": "2026-12-14"
+          }
+        ]
+      },
+      {
+        "id": "nacional",
+        "nome": { "pt": "Nacionais", "en": "National" },
+        "itens": [
+          {
+            "nome": "COOPERAMAIS Brasil Tecnologias, Empresas",
+            "orgao": "Finep e MCTI",
+            "uf": "BR",
+            "proponente": ["empresa"],
+            "valor": { "pt": "Não conferido", "en": "Not checked" },
+            "prazos": [
+              { "data": "2027-04-30", "rotulo": { "pt": "Finep COOPERAMAIS", "en": "Finep COOPERAMAIS" } }
+            ],
+            "situacao": "aberto",
+            "nota": {
+              "pt": "Aberto até 30/04/2027. O enquadramento do projeto ainda não foi conferido no edital.",
+              "en": "Open until 30 Apr 2027. Whether the project fits has not yet been checked against the call."
+            },
+            "fonte": { "rotulo": "Atlas do Fomento", "url": "https://www.atlasdofomento.com.br/editais-abertos" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Pequenos negócios e startups em unidade EMBRAPII",
+            "orgao": "EMBRAPII e Sebrae",
+            "uf": "BR",
+            "proponente": ["empresa"],
+            "valor": { "pt": "EMBRAPII entra com até 50% do projeto; o Sebrae cobre até 70% da parte da empresa", "en": "EMBRAPII funds up to 50% of the project; Sebrae covers up to 70% of the company's share" },
+            "prazos": [],
+            "situacao": "continuo",
+            "nota": {
+              "pt": "O projeto é executado por uma unidade credenciada, em geral um laboratório de universidade, com pesquisadores e alunos. O dinheiro fica na unidade; a empresa não recebe repasse. Vale para empresa com atividade de tecnologia da informação. Percentuais de notícias de 2023: conferir com a unidade.",
+              "en": "The project is carried out by an accredited unit, usually a university lab, with researchers and students. The money stays with the unit; the company receives no transfer. Open to companies with an IT activity code. Percentages come from 2023 reports: confirm with the unit."
+            },
+            "fonte": { "rotulo": "Agência Sebrae", "url": "https://agenciasebrae.com.br/inovacao-e-tecnologia/sebrae-e-embrapii-garantem-r-116-milhoes-para-pequenas-empresas-e-startups-desenvolverem-projetos-de-inovacao" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Programa de Apoio a Projetos Sociais",
+            "orgao": "Fundação Salvador Arena",
+            "uf": "BR",
+            "proponente": ["osc"],
+            "valor": { "pt": "Até R$ 380 mil por projeto, na edição de 2027", "en": "Up to R$ 380,000 per project, in the 2027 edition" },
+            "prazos": [],
+            "situacao": "aguardando",
+            "nota": {
+              "pt": "Para organizações de todo o país, em assistência social, educação, saúde e acesso a direitos. A edição de 2027 recebeu inscrições de 15/06 a 13/07/2026 e teve 671 propostas. Se o calendário se repetir, a próxima abre em junho de 2027.",
+              "en": "For organisations across the country, in social assistance, education, health and access to rights. The 2027 edition took applications from 15 Jun to 13 Jul 2026 and received 671 proposals. If the calendar repeats, the next one opens in June 2027."
+            },
+            "fonte": { "rotulo": "Fundação Salvador Arena", "url": "https://www.papsfsa.com.br/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Edital Impactarte",
+            "orgao": "Instituto Impactarte",
+            "uf": "BR",
+            "proponente": ["osc"],
+            "valor": { "pt": "Não conferido", "en": "Not checked" },
+            "prazos": [],
+            "situacao": "confirmar",
+            "nota": {
+              "pt": "Fluxo contínuo ao longo de 2026, para apoios em 2026 e 2027. Conferir se segue aberto em 2027.",
+              "en": "Rolling throughout 2026, for support in 2026 and 2027. Check whether it stays open in 2027."
+            },
+            "fonte": { "rotulo": "Capta, da ABCR", "url": "https://capta.org.br/fontes-de-financiamento/oportunidades/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "BNDES Garagem, Negócios de Impacto",
+            "orgao": "BNDES, com execução do Quintessa",
+            "uf": "BR",
+            "proponente": ["empresa"],
+            "valor": { "pt": "Aceleração", "en": "Acceleration" },
+            "prazos": [],
+            "situacao": "aguardando",
+            "nota": {
+              "pt": "O ciclo 3 de 2026 já recebeu inscrições. Acompanhar a abertura do próximo ciclo.",
+              "en": "Cycle 3 of 2026 has already taken applications. Watch for the next cycle to open."
+            },
+            "fonte": { "rotulo": "Atlas do Fomento", "url": "https://www.atlasdofomento.com.br/editais-abertos" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "AWS Activate, Google for Startups e Microsoft for Startups",
+            "orgao": "Fornecedores de nuvem",
+            "uf": "BR",
+            "proponente": ["empresa"],
+            "valor": { "pt": "Créditos de uso, não dinheiro", "en": "Usage credits, not cash" },
+            "prazos": [],
+            "situacao": "continuo",
+            "nota": {
+              "pt": "Para o banco de dados e a hospedagem da fase de dados de verdade. Elegibilidade a conferir em cada programa; a escolha de nuvem não pode prender o produto a um fornecedor.",
+              "en": "For the database and hosting in the real-data phase. Eligibility to be checked per programme; the cloud choice must not lock the product into one vendor."
+            },
+            "fonte": { "rotulo": "Atlas do Fomento", "url": "https://www.atlasdofomento.com.br/editais-abertos" },
+            "conferido_em": "2026-12-14"
+          }
+        ]
+      },
+      {
+        "id": "sao-paulo",
+        "nome": { "pt": "São Paulo", "en": "São Paulo state" },
+        "itens": [
+          {
+            "nome": "PIPE Jornada Tecnológica, 2ª rodada",
+            "orgao": "FAPESP",
+            "uf": "SP",
+            "proponente": ["empresa"],
+            "valor": { "pt": "Até R$ 500 mil por projeto", "en": "Up to R$ 500,000 per project" },
+            "prazos": [
+              { "data": "2027-01-26", "rotulo": { "pt": "PIPE: pré-proposta", "en": "PIPE: pre-proposal" }, "etapa": { "pt": "pré-proposta", "en": "pre-proposal" } },
+              { "data": "2027-03-29", "rotulo": { "pt": "PIPE: proposta completa", "en": "PIPE: full proposal" }, "etapa": { "pt": "proposta completa", "en": "full proposal" } }
+            ],
+            "situacao": "aberto",
+            "nota": {
+              "pt": "Todas as áreas. Empresa com fins lucrativos, até 250 empregados, com sede ou unidade de pesquisa no estado de São Paulo e endereço físico. MEI e empresário individual não entram; empresa ainda a constituir é aceita. O responsável é sócio e mora em SP. Quem detém o conhecimento técnico dedica pelo menos 24 horas por semana. Resultado a partir de junho de 2027.",
+              "en": "All fields. For-profit company, up to 250 employees, with headquarters or a research unit in São Paulo state and a physical address. Sole traders are not eligible; a company still to be set up is accepted. The lead is a partner and lives in SP. Whoever holds the technical knowledge commits at least 24 hours a week. Results from June 2027."
+            },
+            "fonte": { "rotulo": "Alora Tecnologia", "url": "https://aloratecnologia.com.br/pipe-jornada-tecnologica-2a-rodada" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "PIPE Fase 1",
+            "orgao": "FAPESP",
+            "uf": "SP",
+            "proponente": ["empresa"],
+            "valor": { "pt": "Até R$ 300 mil, em até 9 meses", "en": "Up to R$ 300,000, over up to 9 months" },
+            "prazos": [],
+            "situacao": "continuo",
+            "nota": {
+              "pt": "Mesmas exigências de empresa, sem data de corte. É a alternativa se o prazo de janeiro não der. Paga pesquisa com incerteza técnica, não a construção do produto.",
+              "en": "Same company requirements, with no cut-off date. It is the alternative if the January deadline is too tight. It pays for research with technical uncertainty, not for building the product."
+            },
+            "fonte": { "rotulo": "FAPESP", "url": "https://fapesp.br/pipe/normas/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Tecnova São Paulo",
+            "orgao": "Finep e FAPESP",
+            "uf": "SP",
+            "proponente": ["empresa"],
+            "valor": { "pt": "Na última edição paulista, de R$ 470 mil a R$ 702 mil por empresa, com contrapartida de 2,5% a 10%", "en": "In the latest São Paulo edition, R$ 470,000 to R$ 702,000 per company, with a 2.5% to 10% match" },
+            "prazos": [],
+            "situacao": "aguardando",
+            "nota": {
+              "pt": "Rodada nacional lançada em junho de 2026 para empresas com faturamento de até R$ 16 milhões. O edital paulista ainda não tem data.",
+              "en": "National round launched in June 2026 for companies with revenue up to R$ 16 million. The São Paulo call has no date yet."
+            },
+            "fonte": { "rotulo": "Dino, no Terra (conteúdo comercial)", "url": "https://www.terra.com.br/noticias/governo-libera-r-33-bilhoes-a-fundo-perdido-para-empresas,a5977e47165d47991061bbaac910c4bcqt8kbz6d.html" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Incubadora USP/IPEN, 5ª chamada do Programa DNA",
+            "orgao": "Cietec, com a FIESP",
+            "uf": "SP",
+            "proponente": ["empresa", "pessoa"],
+            "valor": { "pt": "Incubação, sem aporte", "en": "Incubation, no cash" },
+            "prazos": [
+              { "data": "2027-01-20", "rotulo": { "pt": "Incubadora USP/IPEN", "en": "USP/IPEN incubator" } }
+            ],
+            "situacao": "aberto",
+            "nota": {
+              "pt": "Sem limite de vagas, para projetos e empresas nascentes de base científica e tecnológica. Há também um edital de fluxo contínuo, para residentes e não residentes. Dá endereço na Cidade Universitária e acesso a alunos.",
+              "en": "No cap on places, for science and technology based projects and young companies. There is also a rolling call, for resident and non-resident companies. It gives an address on the university campus and access to students."
+            },
+            "fonte": { "rotulo": "Nidde Digital", "url": "https://niddedigital.com/incubadora-usp-ipen-abre-chamada-para-apoiar-novas-deep-techs-inscricoes-ate-20-de-janeiro/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Parque Tecnológico Santana de Parnaíba",
+            "orgao": "Prefeitura, com gestão do Parque Tecnológico de São José dos Campos",
+            "uf": "SP",
+            "proponente": ["pessoa", "empresa"],
+            "valor": { "pt": "20 vagas de incubação gratuita e 10 de residência paga; sem aporte", "en": "20 free incubation places and 10 paid residency places; no cash" },
+            "prazos": [
+              { "data": "2026-12-16", "rotulo": { "pt": "Parque de Santana de Parnaíba", "en": "Santana de Parnaíba park" } }
+            ],
+            "situacao": "fechando",
+            "nota": {
+              "pt": "A incubação não pede CNPJ e dura seis meses. Resultado em 25/02/2027 e início em 08/03/2027.",
+              "en": "Incubation does not require a registered company and lasts six months. Result on 25 Feb 2027, start on 8 Mar 2027."
+            },
+            "fonte": { "rotulo": "Visão Oeste", "url": "https://visaooeste.com.br/parque-tecnologico-santana-de-parnaiba-abre-edital-com-ate-30-vagas-para-startups/" },
+            "conferido_em": "2026-12-14"
+          },
+          {
+            "nome": "Vai Tec",
+            "orgao": "Ade Sampa, Prefeitura de São Paulo",
+            "uf": "SP",
+            "proponente": ["pessoa", "empresa"],
+            "valor": { "pt": "Na 11ª edição, de 2026: R$ 52 mil e seis meses de aceleração para 25 negócios", "en": "In the 11th edition, in 2026: R$ 52,000 and six months of acceleration for 25 businesses" },
+            "prazos": [],
+            "situacao": "aguardando",
+            "nota": {
+              "pt": "As duas últimas edições abriram inscrição em janeiro. O programa pede dupla de empreendedores e é voltado a jovens de baixa renda da cidade: conferir se o perfil se enquadra antes de contar com ele.",
+              "en": "The last two editions opened applications in January. The programme asks for a pair of founders and targets low-income young people in the city: check whether the profile fits before counting on it."
+            },
+            "fonte": { "rotulo": "Prefeitura de São Paulo", "url": "https://prefeitura.sp.gov.br/w/prefeitura-abre-inscri%C3%A7%C3%B5es-para-programa-de-acelera%C3%A7%C3%A3o-que-destina-r-52-mil-e-suporte-t%C3%A9cnico-a-neg%C3%B3cios-de-tecnologia" },
+            "conferido_em": "2026-12-14"
+          }
+        ]
+      }
+    ],
+    "alunos": {
+      "titulo": { "pt": "Três formas de ter alunos no projeto", "en": "Three ways to have students on the project" },
+      "vias": [
+        {
+          "via": { "pt": "Bolsa dentro de um projeto de fomento", "en": "A grant inside a funded project" },
+          "como": {
+            "pt": "Em São Paulo, um projeto PIPE pode pedir bolsas de Treinamento Técnico: o nível TT-1 é para aluno de graduação, com 15 horas por semana, sem vínculo de emprego; o TT-3 é para graduado. No Paraná, a Fundação Araucária paga bolsas por meio de universidades e parques, e o edital do Centelha 3 do estado prevê até R$ 50 mil em bolsas.",
+            "en": "In São Paulo, a PIPE project can request Technical Training grants: level TT-1 is for undergraduates, at 15 hours a week, with no employment; TT-3 is for graduates. In Paraná, Fundação Araucária pays grants through universities and parks, and the state's Centelha 3 call provides up to R$ 50,000 in grants."
+          },
+          "fonte": { "rotulo": "FAPESP, bolsas TT", "url": "https://fapesp.br/bolsas/tt" }
+        },
+        {
+          "via": { "pt": "Projeto executado por laboratório de universidade", "en": "A project carried out by a university lab" },
+          "como": {
+            "pt": "Pelo modelo EMBRAPII com o Sebrae, a unidade credenciada executa a pesquisa com a equipe e os alunos dela, e a empresa paga uma parte pequena.",
+            "en": "Under the EMBRAPII model with Sebrae, the accredited unit runs the research with its own team and students, and the company pays a small share."
+          },
+          "fonte": { "rotulo": "Agência Sebrae", "url": "https://agenciasebrae.com.br/inovacao-e-tecnologia/sebrae-e-embrapii-garantem-r-116-milhoes-para-pequenas-empresas-e-startups-desenvolverem-projetos-de-inovacao" }
+        },
+        {
+          "via": { "pt": "Extensão universitária", "en": "University outreach" },
+          "como": {
+            "pt": "Os cursos de graduação têm de cumprir ao menos 10% da carga horária em extensão (Resolução CNE/CES nº 7/2018). Um projeto em que alunos ajudam organizações sociais a pôr a casa em ordem com a plataforma serve à universidade, à organização e ao piloto. Não traz dinheiro; traz gente e uso real. A conversa é com a pró-reitoria de extensão.",
+            "en": "Undergraduate courses must devote at least 10% of their hours to outreach (CNE/CES Resolution 7/2018). A project in which students help social organisations get their house in order with the platform serves the university, the organisation and the pilot. It brings no money; it brings people and real use. The conversation is with the university's outreach office."
+          },
+          "fonte": null
+        }
+      ],
+      "ordem": {
+        "pt": "Ordem sugerida: primeiro a incubadora ou o parque, que dá endereço, rede e a porta de entrada para os alunos; depois o edital. No Paraná, o ponto de partida é a incubadora de Pato Branco. Em São Paulo, o endereço físico é exigência do PIPE, e a taxa de incubação pode ser paga com a parcela de infraestrutura do próprio projeto.",
+        "en": "Suggested order: the incubator or park first, which gives an address, a network and the way in to students; then the grant call. In Paraná, the starting point is the Pato Branco incubator. In São Paulo, a physical address is a PIPE requirement, and the incubation fee can be paid from the project's own infrastructure portion."
+      }
+    },
+    "agregadores": [
+      { "nome": "Atlas do Fomento", "url": "https://www.atlasdofomento.com.br/editais-abertos" },
+      { "nome": "Capitaai, para startups", "url": "https://capitaai.com.br/editais-abertos/para-startup" },
+      { "nome": "Capitaai, para organizações sociais", "url": "https://capitaai.com.br/editais-abertos/para-ong" },
+      { "nome": "Capta, da ABCR", "url": "https://capta.org.br/fontes-de-financiamento/oportunidades/" }
+    ]
+  },
+
+  "eventos": {
+    "intro": {
+      "pt": "Onde encontrar quem decide: o ecossistema do Sudoeste do Paraná, as prefeituras, quem cuida de organizações sociais e quem as financia. Datas conferidas em 14/12/2026; evento sem data anunciada aparece pelo mês da última edição.",
+      "en": "Where to meet the people who decide: the innovation community of southwest Paraná, city governments, those who run social organisations and those who fund them. Dates checked on 14 Dec 2026; events with no announced date are shown by the month of the last edition."
+    },
+    "itens": [
+      {
+        "nome": "Show Rural Coopavel",
+        "local": "Cascavel, PR",
+        "inicio": "2027-02-01",
+        "fim": "2027-02-05",
+        "por_que": { "pt": "A feira das cooperativas do Oeste, com 430 mil visitantes em 2026. É onde estão as cooperativas de crédito que mantêm fundos sociais.", "en": "The fair of the western co-operatives, with 430,000 visitors in 2026. It is where the credit unions that run social funds are." },
+        "fonte": { "rotulo": "Inova Simples", "url": "https://inovasimples.com.br/materia/evento-show-rural-coopavel-2027" }
+      },
+      {
+        "nome": "Startup Day do Sebrae",
+        "local": "Pato Branco e Realeza, PR",
+        "previsao": "2027-03",
+        "por_que": { "pt": "O encontro de startups do Sudoeste. Em 2026 foi em 17 e 21 de março e reuniu mais de 120 pessoas de várias cidades da região.", "en": "The startup meeting of the southwest. In 2026 it took place on 17 and 21 March and gathered more than 120 people from several towns in the region." },
+        "fonte": { "rotulo": "Jornal de Beltrão", "url": "https://jornaldebeltrao.com.br/geral/pato-branco-e-realeza-sediam-evento-de-empreendedorismo-e-inovacao/" }
+      },
+      {
+        "nome": "Smart City Expo Curitiba",
+        "local": "Curitiba, PR",
+        "inicio": "2027-03-17",
+        "fim": "2027-03-19",
+        "por_que": { "pt": "Prefeituras e fornecedores de tecnologia para governo: o público do encaixe com prestação de contas de parcerias.", "en": "City governments and government technology suppliers: the audience for the fit with partnership accountability." },
+        "fonte": { "rotulo": "Smart City Expo Curitiba", "url": "https://smartcityexpocuritiba.com/" }
+      },
+      {
+        "nome": "FIFE, Fórum Interamericano de Filantropia Estratégica",
+        "local": "Gramado, RS",
+        "inicio": "2027-04-13",
+        "fim": "2027-04-16",
+        "por_que": { "pt": "O principal encontro de gestão do terceiro setor, com cerca de 2 mil gestores de organizações: o cliente do produto.", "en": "The main third-sector management meeting, with about 2,000 organisation managers: the product's customer." },
+        "fonte": { "rotulo": "FIFE", "url": "https://fife.org.br/" }
+      },
+      {
+        "nome": "Congresso GIFE",
+        "local": "Salvador, BA",
+        "inicio": "2027-06-08",
+        "fim": "2027-06-10",
+        "por_que": { "pt": "Institutos, fundações e empresas que financiam o setor: quem paga pela transparência.", "en": "Institutes, foundations and companies that fund the sector: those who pay for transparency." },
+        "fonte": { "rotulo": "GIFE", "url": "https://gife.org.br/14-congresso-gife-2027-salvador-ba-inscricoes-abertas/" }
+      },
+      {
+        "nome": "Festival ABCR",
+        "local": "São Paulo, SP",
+        "inicio": "2027-06-28",
+        "fim": "2027-06-29",
+        "por_que": { "pt": "Captadores de recursos de organizações de todo o país. Inscrição de R$ 800 a R$ 880 na pré-venda. Outra fonte fala em 26 a 29 de junho: conferir.", "en": "Fundraisers from organisations across the country. Registration costs R$ 800 to R$ 880 in pre-sale. Another source gives 26 to 29 June: check." },
+        "fonte": { "rotulo": "ABCR", "url": "https://relacionamento.captadores.org.br/inscreva-se-no-festival-abcr-2027" }
+      },
+      {
+        "nome": "Semana de Inovação do Paraná",
+        "local": "Paraná, com eventos no interior",
+        "inicio": "2027-10-16",
+        "fim": "2027-10-22",
+        "por_que": { "pt": "Semana anual do governo do estado, pela regra de 16 a 22 de outubro. Em 2026 foi adiada para novembro por causa da eleição.", "en": "The state government's yearly week, by rule from 16 to 22 October. In 2026 it was moved to November because of the election." },
+        "fonte": { "rotulo": "Governo do Paraná", "url": "https://www.semanadeinovacao.pr.gov.br/" }
+      },
+      {
+        "nome": "Inventum",
+        "local": "Pato Branco, PR",
+        "previsao": "2027-11",
+        "por_que": { "pt": "A feira de ciência, tecnologia e inovação da cidade. Em 2026 foi de 4 a 8 de novembro, com entrada gratuita, prêmio de inovação e a final regional da jornada do Hub GovTech. É onde está todo o ecossistema do Sudoeste.", "en": "The city's science, technology and innovation fair. In 2026 it ran from 4 to 8 November, with free entry, an innovation award and the regional final of the Hub GovTech programme. It is where the whole southwest community is." },
+        "fonte": { "rotulo": "Inventum", "url": "https://inventum.org.br/" }
+      }
+    ],
+    "rede": {
+      "titulo": { "pt": "Com quem falar primeiro no Sudoeste", "en": "Who to talk to first in the southwest" },
+      "itens": [
+        { "pt": "Secretaria de Ciência, Tecnologia e Inovação de Pato Branco: cuida da incubadora, do parque tecnológico e da Inventum.", "en": "Pato Branco's Science, Technology and Innovation department: it runs the incubator, the tech park and Inventum." },
+        { "pt": "UTFPR de Pato Branco: alunos, professores para propor à Fundação Araucária e extensão.", "en": "UTFPR in Pato Branco: students, professors to apply to Fundação Araucária, and outreach." },
+        { "pt": "Sebrae do Paraná na região: Startup Day e o sistema regional de inovação.", "en": "Sebrae Paraná in the region: Startup Day and the regional innovation system." },
+        { "pt": "Hub GovTech Paraná: já trabalha com seis municípios do Sudoeste.", "en": "Hub GovTech Paraná: it already works with six towns in the southwest." },
+        { "pt": "Cooperativas de crédito da região: fundos sociais para as organizações parceiras.", "en": "The region's credit unions: social funds for partner organisations." }
+      ]
+    }
+  },
+
+  "orcamento": {
+    "nota": {
+      "pt": "Nenhum valor desta seção é cotação. Os tetos vêm dos editais. As linhas de custo estão como \"a cotar\" de propósito: entram com orçamento real antes de qualquer proposta.",
+      "en": "No figure in this section is a quote. The ceilings come from the grant calls. Cost lines are marked \"to be quoted\" on purpose: they get real quotes before any proposal."
+    },
+    "tetos": [
+      { "fonte": { "pt": "PIPE Jornada Tecnológica", "en": "PIPE Jornada Tecnológica" }, "valor": { "pt": "até R$ 500 mil", "en": "up to R$ 500,000" } },
+      { "fonte": { "pt": "PIPE Fase 1", "en": "PIPE Fase 1" }, "valor": { "pt": "até R$ 300 mil", "en": "up to R$ 300,000" } },
+      { "fonte": { "pt": "Tecnova (última edição paulista)", "en": "Tecnova (latest São Paulo edition)" }, "valor": { "pt": "R$ 470 mil a R$ 702 mil, com contrapartida", "en": "R$ 470,000 to R$ 702,000, with a match" } },
+      { "fonte": { "pt": "Acelera Oeste", "en": "Acelera Oeste" }, "valor": { "pt": "R$ 75 mil", "en": "R$ 75,000" } },
+      { "fonte": { "pt": "Vai Tec (edição de 2026)", "en": "Vai Tec (2026 edition)" }, "valor": { "pt": "R$ 52 mil", "en": "R$ 52,000" } }
+    ],
+    "linhas": [
+      { "item": { "pt": "Constituição da empresa e contabilidade mensal", "en": "Company set-up and monthly accounting" }, "fase": "f1", "papel": null, "paga": { "pt": "Recurso próprio", "en": "Own funds" } },
+      { "item": { "pt": "Pesquisa e registro de marca; domínio", "en": "Trademark search and registration; domain" }, "fase": "f1", "papel": null, "paga": { "pt": "Recurso próprio", "en": "Own funds" } },
+      { "item": { "pt": "Assinaturas de IA da squad", "en": "AI subscriptions for the squad" }, "fase": "f1", "papel": "dev", "paga": { "pt": "Recurso próprio; depois, custeio de edital", "en": "Own funds; later, grant running costs" } },
+      { "item": { "pt": "Taxa de incubação ou residência", "en": "Incubation or residency fee" }, "fase": "f2", "papel": null, "paga": { "pt": "Parcela de infraestrutura do PIPE", "en": "PIPE infrastructure portion" } },
+      { "item": { "pt": "Bolsas de alunos e de graduados", "en": "Grants for students and graduates" }, "fase": "f3", "papel": "dev", "paga": { "pt": "Bolsas TT do PIPE; bolsas da Fundação Araucária", "en": "PIPE TT grants; Fundação Araucária grants" } },
+      { "item": { "pt": "Banco de dados, hospedagem, e-mail e monitoramento", "en": "Database, hosting, e-mail and monitoring" }, "fase": "f3", "papel": "sre", "paga": { "pt": "Créditos de nuvem; custeio de edital", "en": "Cloud credits; grant running costs" } },
+      { "item": { "pt": "Revisão fiscal, jurídica e de privacidade", "en": "Tax, legal and privacy review" }, "fase": "f3", "papel": "dados", "paga": { "pt": "Serviços de terceiros em edital", "en": "Third-party services under a grant" } },
+      { "item": { "pt": "Parecer de meios de pagamento e de PCI", "en": "Payments and PCI opinion" }, "fase": "f4", "papel": "arquiteto", "paga": { "pt": "Receita ou rodada", "en": "Revenue or round" } },
+      { "item": { "pt": "Maquininhas e taxas do provedor no piloto", "en": "Terminals and provider fees in the pilot" }, "fase": "f4", "papel": "sre", "paga": { "pt": "Organização recebedora", "en": "Payee organisation" } },
+      { "item": { "pt": "Dedicação do founder", "en": "The founder's time" }, "fase": "f3", "papel": null, "paga": { "pt": "Bolsa de Pesquisa em Pequena Empresa do PIPE, que exige dedicação exclusiva", "en": "PIPE Small Business Research grant, which requires full-time commitment" } },
+      { "item": { "pt": "Primeiro papel ocupado por gente contratada", "en": "First role filled by a hire" }, "fase": "f5", "papel": null, "paga": { "pt": "Rodada", "en": "Round" } }
+    ]
+  },
+
+  "proximos_passos": [
+    {
+      "id": "founder",
+      "titulo": { "pt": "Esperando decisão do founder", "en": "Waiting for the founder's decision" },
+      "coluna": "situacao",
+      "itens": [
+        { "acao": { "pt": "Publicar esta entrega na main", "en": "Publish this delivery to main" }, "dono": "founder", "situacao": "pendente" },
+        { "acao": { "pt": "Empresa: constituir uma sociedade, ou usar uma que já exista, para disputar edital", "en": "Company: set one up, or use an existing one, to apply for grant calls" }, "dono": "founder", "situacao": "pendente" },
+        { "acao": { "pt": "Escolher onde o projeto se instala: incubadora de Pato Branco, incubadora ou parque em São Paulo, ou os dois", "en": "Choose where the project is based: the Pato Branco incubator, an incubator or park in São Paulo, or both" }, "dono": "founder", "situacao": "pendente" },
+        { "acao": { "pt": "Escolher a organização social do Sudoeste que assina o projeto social, se esse for o caminho", "en": "Choose the social organisation in the southwest that signs the social project, if that is the route" }, "dono": "founder", "situacao": "pendente" },
+        { "acao": { "pt": "Escolher o edital alvo: PIPE Jornada Tecnológica, com prazo em janeiro, ou PIPE Fase 1, sem prazo", "en": "Choose the target call: PIPE Jornada Tecnológica, with a January deadline, or PIPE Fase 1, with none" }, "dono": "founder", "situacao": "pendente" },
+        { "acao": { "pt": "Aprovar o desenho de pagamentos e a via da taxa: cobrança separada ou repasse dividido no provedor", "en": "Approve the payments design and the fee route: separate billing or split payout at the provider" }, "dono": "founder", "situacao": "pendente" },
+        { "acao": { "pt": "Revisar a carta do founder e os textos da identidade, que foram ao ar como rascunho", "en": "Review the founder's note and the identity texts, which went live as drafts" }, "dono": "founder", "situacao": "pendente" }
+      ]
+    },
+    {
+      "id": "imediato",
+      "titulo": { "pt": "Ações imediatas (dezembro e janeiro)", "en": "Immediate actions (December and January)" },
+      "coluna": "prazo",
+      "itens": [
+        { "acao": { "pt": "Decidir se vale a inscrição no Parque Tecnológico Santana de Parnaíba", "en": "Decide whether to apply to the Santana de Parnaíba tech park" }, "dono": "founder", "prazo": "2026-12-16" },
+        { "acao": { "pt": "Escrever o desafio técnico em uma página: a pergunta, o risco e como saber se deu certo", "en": "Write the technical challenge on one page: the question, the risk and how to tell whether it worked" }, "dono": "arquiteto", "prazo": "2027-01-05" },
+        { "acao": { "pt": "Falar com a incubadora de Pato Branco sobre vaga para não residente", "en": "Talk to the Pato Branco incubator about a non-resident place" }, "dono": "founder", "prazo": "2027-01-15" },
+        { "acao": { "pt": "Inscrição na Incubadora USP/IPEN", "en": "Application to the USP/IPEN incubator" }, "dono": "founder", "prazo": "2027-01-20" },
+        { "acao": { "pt": "Olhar se a Itaipu abriu o edital de 2027 para organizações sociais", "en": "Check whether Itaipu has opened its 2027 call for social organisations" }, "dono": "dados", "prazo": "2027-01-20" },
+        { "acao": { "pt": "Pedir o cadastro da empresa na FAPESP, que precisa de dois dias úteis de antecedência", "en": "Request the company's registration with FAPESP, which needs two working days' notice" }, "dono": "founder", "prazo": "2027-01-21" },
+        { "acao": { "pt": "Pré-proposta do PIPE Jornada Tecnológica", "en": "PIPE Jornada Tecnológica pre-proposal" }, "dono": "founder", "prazo": "2027-01-26" },
+        { "acao": { "pt": "Atualizar a dependência com alerta de segurança", "en": "Update the dependency with a security alert" }, "dono": "sre", "prazo": "2027-01-15" },
+        { "acao": { "pt": "Conferir os editais toda semana e atualizar este painel", "en": "Check the grant calls every week and update this panel" }, "dono": "dados", "prazo": null }
+      ]
+    },
+    {
+      "id": "2027",
+      "titulo": { "pt": "Ações de 2027", "en": "2027 actions" },
+      "coluna": "prazo",
+      "itens": [
+        { "acao": { "pt": "Inscrição na aceleração do Hub GovTech Paraná, se o encaixe com prefeituras fizer sentido", "en": "Application to the Hub GovTech Paraná acceleration, if the fit with city governments makes sense" }, "dono": "founder", "prazo": "2027-02-26" },
+        { "acao": { "pt": "Conversa com a pró-reitoria de extensão de uma universidade em São Paulo e de uma no Paraná", "en": "Conversation with the outreach office of one university in São Paulo and one in Paraná" }, "dono": "founder", "prazo": "2027-03-15" },
+        { "acao": { "pt": "Proposta completa do PIPE, se enquadrada", "en": "Full PIPE proposal, if accepted" }, "dono": "founder", "prazo": "2027-03-29" },
+        { "acao": { "pt": "Porta da fase de fundação", "en": "Foundation phase gate" }, "dono": "founder", "prazo": "2027-03-31" },
+        { "acao": { "pt": "Piloto com dado real", "en": "Pilot on real data" }, "dono": "dev", "prazo": "2027-06-30" },
+        { "acao": { "pt": "Primeira doação por maquininha conciliada", "en": "First card-terminal donation reconciled" }, "dono": "dados", "prazo": "2027-09-30" },
+        { "acao": { "pt": "Sala de dados e rodada", "en": "Data room and round" }, "dono": "founder", "prazo": "2027-12-17" }
+      ]
+    }
+  ],
+
+  "pode_mudar": [
+    { "se": { "pt": "O edital exigir dedicação ou tipo de empresa que hoje não existe", "en": "The call requires a time commitment or company type that does not exist today" }, "muda": { "pt": "Troca do edital alvo para o PIPE Fase 1, sem prazo, ou espera pelo Tecnova", "en": "Switch the target call to PIPE Fase 1, with no deadline, or wait for Tecnova" } },
+    { "se": { "pt": "A revisão fiscal reprovar a estimativa de incentivo", "en": "The tax review rejects the incentive estimate" }, "muda": { "pt": "A fase de dados de verdade atrasa até a regra ser corrigida", "en": "The real-data phase slips until the rule is fixed" } },
+    { "se": { "pt": "O nome não puder ser registrado", "en": "The name cannot be registered" }, "muda": { "pt": "Troca de nome, que no código é uma linha", "en": "A name change, which is one line of code" } },
+    { "se": { "pt": "O piloto mostrar que quem paga é a empresa, e não a organização", "en": "The pilot shows that the company pays, not the organisation" }, "muda": { "pt": "A fase de receita começa pela assinatura da empresa patrocinadora", "en": "The revenue phase starts with the sponsoring company's subscription" } },
+    { "se": { "pt": "O Banco Central mudar a regra dos intermediários de pagamento", "en": "The Central Bank changes the rules for payment intermediaries" }, "muda": { "pt": "O desenho sem dinheiro na plataforma continua valendo; revisa-se a via do repasse dividido", "en": "The design with no money on the platform still holds; the split-payout route is reviewed" } },
+    { "se": { "pt": "Entrar subvenção ou aluno antes do piloto", "en": "A grant or students arrive before the pilot" }, "muda": { "pt": "A fase de dados de verdade começa antes de a fundação terminar", "en": "The real-data phase starts before the foundation phase ends" } }
+  ],
+
+  "decisoes_founder": [
+    { "pt": "A empresa: quando constituir, com que tipo e em que cidade.", "en": "The company: when to set it up, what type and in which city." },
+    { "pt": "O edital a disputar e a dedicação de horas que ele exige.", "en": "Which grant call to go for, and the weekly hours it requires." },
+    { "pt": "Quem assina cada proposta: a empresa, uma organização social parceira ou uma universidade.", "en": "Who signs each proposal: the company, a partner social organisation or a university." },
+    { "pt": "A incubadora ou o parque, em São Paulo e no Paraná.", "en": "The incubator or park, in São Paulo and in Paraná." },
+    { "pt": "Quais organizações entram no piloto.", "en": "Which organisations join the pilot." },
+    { "pt": "O provedor de pagamento e a via da taxa.", "en": "The payment provider and the fee route." },
+    { "pt": "O valor e o formato da rodada.", "en": "The size and format of the round." },
+    { "pt": "Qual papel da squad vira gente primeiro.", "en": "Which squad role becomes a person first." }
+  ]
+}

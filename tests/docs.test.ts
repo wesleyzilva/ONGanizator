@@ -3,6 +3,9 @@
 // README e ROADMAP existem em português e em inglês. O que mais acontece com documento
 // em dois idiomas é um andar e o outro ficar para trás. Estes testes acusam:
 // mudou um, mude o outro no mesmo commit.
+//
+// O ROADMAP é gerado de roadmap/roadmap.json (tests/roadmap.test.ts confere se está em dia);
+// o README é escrito à mão nos dois idiomas.
 
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -39,11 +42,14 @@ describe('documentos em português e em inglês', () => {
     });
   }
 
-  it('o roadmap tem as mesmas fases e as mesmas linhas de tabela nos dois idiomas', () => {
+  it('o roadmap tem as mesmas fases, portas e linhas de tabela nos dois idiomas', () => {
     const [pt, en] = [ler('ROADMAP.md'), ler('ROADMAP.en.md')];
-    assert.equal((en.match(/^## Phase \d/gm) ?? []).length, (pt.match(/^## Fase \d/gm) ?? []).length);
+    const fases = (pt.match(/^### Fase \d/gm) ?? []).length;
+    assert.ok(fases >= 5, 'o roadmap em português perdeu as fases');
+    assert.equal((en.match(/^### Phase \d/gm) ?? []).length, fases);
+    assert.equal((pt.match(/^\*\*Porta \(/gm) ?? []).length, fases);
+    assert.equal((en.match(/^\*\*Gate \(/gm) ?? []).length, fases);
     assert.equal(linhasDeTabela(en), linhasDeTabela(pt));
-    assert.equal((en.match(/^\*\*Exit:\*\*/gm) ?? []).length, (pt.match(/^\*\*Saída:\*\*/gm) ?? []).length);
   });
 
   it('os números do README batem com o código, nos dois idiomas', () => {

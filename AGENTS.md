@@ -17,6 +17,7 @@ npm install --workspaces --include-workspace-root --legacy-peer-deps   # instala
 npm run dev                                                            # web em :3000 e API em :3001
 npm test                                                               # testes das regras de negócio e do design (Node 22+)
 npm run build --workspace=apps/web                                     # build estático, o mesmo do deploy
+npm run roadmap                                                        # regrava ROADMAP.md, ROADMAP.en.md e o painel a partir de roadmap/roadmap.json
 ```
 
 ## Estrutura
@@ -27,6 +28,16 @@ npm run build --workspace=apps/web                                     # build e
 | `apps/api` | NestJS 11, API local com dados mock. O site publicado não a usa. |
 | `packages/shared` | Tipos e regras de negócio compartilhados. |
 | `productBacklog/` | Backlog, RAID log e pesquisas. |
+| `squad/` | As fichas dos cinco papéis (Arquiteto, Dev, QA, SRE, Dados) e as skills de domínio. |
+| `roadmap/` | A fonte do roadmap (`roadmap.json`) e o gerador das saídas. |
+
+## Squad
+
+- O trabalho é feito por papéis: Arquiteto, Dev, QA, SRE e Dados. Antes de começar, leia a ficha do seu papel em `squad/` (guia em `squad/README.md`).
+- Quem escreve não aprova o próprio trabalho: QA roda em outra sessão.
+- Assunto de pagamento, cartão, Pix ou repasse: leia antes `squad/skills/pagamentos-pci.md`. A plataforma não guarda dado de cartão nem segura dinheiro (`Arquitetura-Pagamentos-PCI.md`); mudar isso é decisão do founder com advogado.
+- Edital e captação: `squad/skills/captacao-editais.md`. A lista de editais mora só em `roadmap/roadmap.json`.
+- Papel novo ou skill nova entra no `roadmap/roadmap.json` e ganha ficha; `tests/squad.test.ts` confere os dois lados.
 
 ## Antes de entregar
 
@@ -64,8 +75,10 @@ Push na `main` publica o site (GitHub Actions, depois GitHub Pages). O deploy ro
 ## Documentos em dois idiomas
 
 - `README.md` e `ROADMAP.md` têm versão em inglês (`README.en.md`, `ROADMAP.en.md`), para apresentar o projeto a investidores. Mudou um, mude o outro no mesmo commit. O teste `tests/docs.test.ts` acusa seção faltando e número que não bate com o código.
+- O roadmap não se edita à mão. A fonte é `roadmap/roadmap.json`, com cada texto em `pt` e `en`; `npm run roadmap` grava `ROADMAP.md`, `ROADMAP.en.md` e o painel `apps/web/public/painel.html`. O teste `tests/roadmap.test.ts` acusa saída fora de dia, texto sem tradução e edital sem fonte.
+- Data, prazo e valor de edital entram com a fonte e a data da conferência. Não invente; o que não foi conferido fica escrito como não conferido.
 - O português é a fonte. O inglês traduz o sentido, não palavra por palavra, e mantém a voz do founder em primeira pessoa.
-- Os demais documentos e as telas ainda são só em português. Levar as telas para o inglês é a primeira fase do `ROADMAP.md`; não comece sem pedido.
+- Os demais documentos e as telas ainda são só em português. O founder pediu as telas nos dois idiomas em 14/12/2026: é a primeira entrega da fase atual do roadmap, com o desenho aprovado antes de começar.
 
 ## IA no produto
 
