@@ -13,7 +13,7 @@ ONGanizator é uma plataforma de governança, captação e monitoramento de impa
 ```bash
 npm install --workspaces --include-workspace-root --legacy-peer-deps   # instalar
 npm run dev                                                            # web em :3000 e API em :3001
-npm test                                                               # testes das regras de negócio (Node 22+)
+npm test                                                               # testes das regras de negócio e do design (Node 22+)
 npm run build --workspace=apps/web                                     # build estático, o mesmo do deploy
 ```
 
@@ -41,6 +41,15 @@ Push na `main` publica o site (GitHub Actions, depois GitHub Pages). O deploy ro
 - Regra legal ou fiscal (valor, percentual, base de cálculo, elegibilidade, texto de lei) não muda sem fonte legal e revisão de contador ou advogado. Na dúvida, pare e pergunte.
 - Toda tela com regra legal mantém o aviso de revisão profissional.
 - As decisões de produto em aberto estão em `Arquitetura-IA-Independencia.md`. Não as resolva por conta própria.
+
+## Identidade e design
+
+- O nome do produto mora em `apps/web/src/lib/brand.ts`. Tela não escreve o nome: importa `MARCA`. O teste quebra se alguém escrever.
+- Cores, fontes e raios moram em `apps/web/design/temas.json`. Página não leva hex, cor em `style` nem nome de fonte: usa as classes do tema (`brand-*`, `accent-*`, `gray-*`, `font-titulo`, `rounded-*`).
+- Token novo entra em todos os temas. `npm test` confere a estrutura, o contraste de leitura (4,5 para 1) e as fontes. Se o contraste não passar, mude a cor; não ajuste o teste.
+- Ícone de interface é de traço (`lucide-react`). Emoji só como conteúdo.
+- Não troque a identidade publicada (`IDENTIDADE_PADRAO`), o nome, o tema nem os textos das identidades sem pedido explícito: são decisões do founder.
+- Texto de tela segue a seção "Voz" de `Arquitetura-Design.md`. O plano de redesenho e as decisões em aberto estão lá. Não as resolva por conta própria.
 
 ## IA no produto
 

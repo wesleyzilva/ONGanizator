@@ -29,7 +29,7 @@ ONGanizator é uma plataforma digital que conecta organizações de impacto soci
 | Rota | Descrição |
 |------|-----------|
 | `/` | Dashboard executivo com KPIs globais |
-| `/login` | Autenticação e troca de perfil |
+| `/login` | Porta de entrada: apresentação do produto, perfis de demonstração e troca de perfil |
 | `/registro` | Cadastrar novo perfil demo |
 | `/organizacoes` | Catálogo de organizações com scores de maturidade |
 | `/organizacoes/[id]` | Perfil institucional + radar de maturidade |
@@ -61,6 +61,7 @@ ONGanizator é uma plataforma digital que conecta organizações de impacto soci
 | `/para-profissionais` | Jornada advogado + contador: dores, ganhos e módulos |
 | `/permissoes` | Matriz de permissões (22 ações × 7 módulos) — adm only |
 | `/configuracoes` | White-label: logo, cores, fontes, modo escuro, preview ao vivo |
+| `/identidade` | Guia visual: as identidades e temas disponíveis, lado a lado — adm only |
 | `/demo` | Roteiro de demo com 5 perfis, steps e falas sugeridas |
 
 ---
@@ -141,7 +142,11 @@ npm run dev
 npm test
 ```
 
-Cobre as regras de negócio em `packages/shared/src/regras/`: match investidor × projeto, maturidade e selos, estimativa de benefício fiscal. As páginas importam essas funções e não recalculam. Os testes pedem Node.js 22 ou mais novo, a mesma versão do deploy.
+Cobre as regras de negócio em `packages/shared/src/regras/`: match investidor × projeto, maturidade e selos, estimativa de benefício fiscal. As páginas importam essas funções e não recalculam.
+
+Cobre também a identidade e o design: os temas em `apps/web/design/temas.json` (todos os tokens presentes, contraste de leitura, fontes instaladas) e a regra de que o nome do produto só é escrito em `apps/web/src/lib/brand.ts`.
+
+Os testes pedem Node.js 22 ou mais novo, a mesma versão do deploy.
 
 ---
 
@@ -241,6 +246,7 @@ Este projeto conecta ONGs, investidores e captação de recursos — contexto cr
 - [`Overview.md`](Overview.md) — visão geral de módulos e jornadas
 - [`Arquitetura-MVP-Tradeoffs.md`](Arquitetura-MVP-Tradeoffs.md) — decisões técnicas e roadmap
 - [`Arquitetura-IA-Independencia.md`](Arquitetura-IA-Independencia.md) — o que depende de IA, o que não depende e as decisões em aberto
+- [`Arquitetura-Design.md`](Arquitetura-Design.md) — onde moram nome, cores e fontes, as direções visuais e o plano de redesenho
 - [`AGENTS.md`](AGENTS.md) — instruções para agentes de IA e para quem chega ao código
 - [`BenchMark.md`](BenchMark.md) — análise competitiva e posicionamento
 - [`productBacklog/raidLog.md`](productBacklog/raidLog.md) — log de sprints, riscos e decisões
