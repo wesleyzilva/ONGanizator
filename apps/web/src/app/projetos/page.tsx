@@ -1,6 +1,9 @@
 import { api } from '@/lib/api';
 import { SELO_CRITERIOS } from '@/lib/mockData';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { Pagina } from '@/components/ui/Pagina';
+import { Cartao } from '@/components/ui/Cartao';
+import { Botao } from '@/components/ui/Botao';
 import Link from 'next/link';
 
 function SeloBadge({ selo }: { selo: string | null | undefined }) {
@@ -23,16 +26,12 @@ export default async function ProjetosPage() {
       : `R$ ${(n / 1_000).toFixed(0)}K`;
 
   return (
-    <div className="p-8 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Projetos</h1>
-          <p className="text-sm text-gray-500 mt-1">{data.length} projetos cadastrados</p>
-        </div>
-        <Link href="/projetos/novo" className="btn-primary">+ Novo Projeto</Link>
-      </div>
-
-      <div className="card overflow-auto">
+    <Pagina
+      titulo="Projetos"
+      descricao={<>{data.length} projetos cadastrados</>}
+      acoes={<Botao href="/projetos/novo">+ Novo Projeto</Botao>}
+    >
+      <Cartao className="overflow-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-gray-100">
@@ -72,7 +71,7 @@ export default async function ProjetosPage() {
             ))}
           </tbody>
         </table>
-      </div>
-    </div>
+      </Cartao>
+    </Pagina>
   );
 }

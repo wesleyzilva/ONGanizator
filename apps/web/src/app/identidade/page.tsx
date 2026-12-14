@@ -7,6 +7,10 @@
 import temas from '../../../design/temas.json';
 import { contraste } from '../../../design/tokens';
 import { IDENTIDADES, MARCA, type IdIdentidade } from '@/lib/brand';
+import { Pagina } from '@/components/ui/Pagina';
+import { Cartao } from '@/components/ui/Cartao';
+import { Botao } from '@/components/ui/Botao';
+import { Etiqueta } from '@/components/ui/Etiqueta';
 
 type Tema = (typeof temas)[keyof typeof temas];
 
@@ -48,14 +52,12 @@ export default function IdentidadePage() {
   const ids = Object.keys(IDENTIDADES) as IdIdentidade[];
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 p-6">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">Identidade visual</h1>
-        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-gray-600">
-          As identidades disponíveis, lado a lado. A que está em uso é {MARCA.nome}. Para trocar, mude IDENTIDADE_PADRAO em
-          lib/brand.ts; as cores, fontes e raios de cada tema ficam em design/temas.json.
-        </p>
-      </div>
+    <Pagina
+      titulo="Identidade visual"
+      descricao={`As identidades disponíveis, lado a lado, desenhadas com os blocos e os tokens de verdade. A que está em uso é ${MARCA.nome}.`}
+      largura="media"
+      espaco="amplo"
+    >
 
       {ids.map((id) => {
         const identidade = IDENTIDADES[id];
@@ -76,26 +78,25 @@ export default function IdentidadePage() {
                     {identidade.sigla}
                   </span>
                   <span className="font-titulo text-lg font-bold">{identidade.nome}</span>
-                  {emUso && (
-                    <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-medium text-brand-700">em uso</span>
-                  )}
+                  {emUso && <Etiqueta tom="marca">em uso</Etiqueta>}
                 </div>
 
                 <h2 className="mt-6 max-w-[18ch] text-3xl font-bold leading-[1.12] tracking-tight">{identidade.chamada}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-gray-600">{tema.ideia}</p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-2.5">
-                  <span className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white">Botão principal</span>
-                  <span className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700">Secundário</span>
-                  <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-medium text-brand-700">Etiqueta</span>
-                  <span className="rounded-full bg-accent-100 px-2.5 py-0.5 text-xs font-medium text-accent-800">Destaque</span>
+                  <Botao>Botão principal</Botao>
+                  <Botao variante="secundario">Secundário</Botao>
+                  <Etiqueta tom="marca">Etiqueta</Etiqueta>
+                  <Etiqueta tom="destaque">Destaque</Etiqueta>
+                  <Etiqueta>Neutra</Etiqueta>
                 </div>
 
-                <div className="mt-5 max-w-xs rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
+                <Cartao className="mt-5 max-w-xs">
                   <p className="text-sm font-medium text-gray-500">Total captado</p>
                   <p className="mt-2 text-3xl font-bold">R$ 1,5 mi</p>
                   <p className="mt-1 text-xs text-gray-400">54% da meta total</p>
-                </div>
+                </Cartao>
               </div>
 
               {/* De que a identidade é feita */}
@@ -145,6 +146,6 @@ export default function IdentidadePage() {
           </section>
         );
       })}
-    </div>
+    </Pagina>
   );
 }

@@ -1,5 +1,9 @@
 import { api } from '@/lib/api';
 import Link from 'next/link';
+import { Pagina } from '@/components/ui/Pagina';
+import { Cartao } from '@/components/ui/Cartao';
+import { Botao } from '@/components/ui/Botao';
+import { Etiqueta } from '@/components/ui/Etiqueta';
 
 export default async function InvestidoresPage() {
   const { data } = await api.investidores();
@@ -17,18 +21,15 @@ export default async function InvestidoresPage() {
       : `R$ ${(n / 1_000).toFixed(0)}K`;
 
   return (
-    <div className="p-8 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Investidores & Patrocinadores</h1>
-          <p className="text-sm text-gray-500 mt-1">{data.length} investidores ativos na plataforma</p>
-        </div>
-        <Link href="/investidores/novo/editar" className="btn-primary">+ Cadastrar Investidor</Link>
-      </div>
+    <Pagina
+      titulo="Investidores & Patrocinadores"
+      descricao={<>{data.length} investidores ativos na plataforma</>}
+      acoes={<Botao href="/investidores/novo/editar">+ Cadastrar Investidor</Botao>}
+    >
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {data.map((inv: any) => (
-          <div key={inv.id} className="card">
+          <Cartao key={inv.id}>
             <div className="flex items-start justify-between mb-3">
               <div>
                 <h3 className="font-semibold text-gray-900">{inv.nome}</h3>
@@ -58,7 +59,7 @@ export default async function InvestidoresPage() {
               <p className="text-xs text-gray-400 mb-1.5">ODS de interesse</p>
               <div className="flex flex-wrap gap-1">
                 {inv.ods.map((o: number) => (
-                  <span key={o} className="badge bg-brand-50 text-brand-700">ODS {o}</span>
+                  <Etiqueta key={o} tom="marca">ODS {o}</Etiqueta>
                 ))}
               </div>
             </div>
@@ -67,13 +68,13 @@ export default async function InvestidoresPage() {
               <p className="text-xs text-gray-400 mb-1.5">Regiões</p>
               <div className="flex flex-wrap gap-1">
                 {inv.regioes.map((r: string) => (
-                  <span key={r} className="badge bg-gray-100 text-gray-600">{r}</span>
+                  <Etiqueta key={r}>{r}</Etiqueta>
                 ))}
               </div>
             </div>
-          </div>
+          </Cartao>
         ))}
       </div>
-    </div>
+    </Pagina>
   );
 }

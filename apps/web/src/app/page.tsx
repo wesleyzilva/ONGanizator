@@ -1,6 +1,9 @@
 import { api } from '@/lib/api';
 import { KpiCard } from '@/components/ui/KpiCard';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { Pagina } from '@/components/ui/Pagina';
+import { Cartao } from '@/components/ui/Cartao';
+import { Etiqueta } from '@/components/ui/Etiqueta';
 import { Building2, HandCoins, Sprout, Users } from 'lucide-react';
 
 export default async function DashboardPage() {
@@ -14,11 +17,7 @@ export default async function DashboardPage() {
       : `R$ ${(n / 1_000).toFixed(0)}K`;
 
   return (
-    <div className="p-8 space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">Dashboard Executivo</h1>
-        <p className="text-sm text-gray-500 mt-1">Visão geral do ecossistema de impacto social</p>
-      </div>
+    <Pagina titulo="Dashboard Executivo" descricao="Visão geral do ecossistema de impacto social" espaco="amplo">
 
       {/* KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -30,8 +29,7 @@ export default async function DashboardPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Status dos projetos */}
-        <div className="card">
-          <h2 className="font-semibold text-gray-800 mb-4">Projetos por Status</h2>
+        <Cartao titulo="Projetos por Status">
           <div className="space-y-3">
             {Object.entries(data.projetosPorStatus || {}).map(([status, count]) => (
               <div key={status} className="flex items-center justify-between">
@@ -40,11 +38,10 @@ export default async function DashboardPage() {
               </div>
             ))}
           </div>
-        </div>
+        </Cartao>
 
         {/* Top projetos */}
-        <div className="card">
-          <h2 className="font-semibold text-gray-800 mb-4">Top Projetos por Captação</h2>
+        <Cartao titulo="Top Projetos por Captação">
           <div className="space-y-3">
             {(data.topProjetos || []).map((p: any) => (
               <div key={p.id} className="flex items-center justify-between">
@@ -59,20 +56,19 @@ export default async function DashboardPage() {
               </div>
             ))}
           </div>
-        </div>
+        </Cartao>
       </div>
 
       {/* ODS */}
-      <div className="card">
-        <h2 className="font-semibold text-gray-800 mb-4">Cobertura por ODS</h2>
+      <Cartao titulo="Cobertura por ODS">
         <div className="flex flex-wrap gap-2">
           {Object.entries(data.distribuicaoODS || {}).sort((a, b) => Number(b[1]) - Number(a[1])).map(([ods, count]) => (
-            <span key={ods} className="badge bg-brand-50 text-brand-700 text-xs px-3 py-1">
+            <Etiqueta key={ods} tom="marca" className="px-3 py-1">
               {ods} · {String(count)} projetos
-            </span>
+            </Etiqueta>
           ))}
         </div>
-      </div>
-    </div>
+      </Cartao>
+    </Pagina>
   );
 }
