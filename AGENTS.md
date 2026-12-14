@@ -61,6 +61,12 @@ Push na `main` publica o site (GitHub Actions, depois GitHub Pages). O deploy ro
 - Faltou um bloco? Crie em `components/ui`, só com classes do tema, e use. Não copie o HTML de outra página.
 - `components/ui/blocos.test.ts` conta o que ainda é escrito à mão. O número só cai: reduziu, baixe o teto no mesmo commit. Subiu, use o bloco.
 
+## Documentos em dois idiomas
+
+- `README.md` e `ROADMAP.md` têm versão em inglês (`README.en.md`, `ROADMAP.en.md`), para apresentar o projeto a investidores. Mudou um, mude o outro no mesmo commit. O teste `tests/docs.test.ts` acusa seção faltando e número que não bate com o código.
+- O português é a fonte. O inglês traduz o sentido, não palavra por palavra, e mantém a voz do founder em primeira pessoa.
+- Os demais documentos e as telas ainda são só em português. Levar as telas para o inglês é a primeira fase do `ROADMAP.md`; não comece sem pedido.
+
 ## IA no produto
 
 - O produto roda com a IA desligada. Nenhuma tela, cálculo, score ou decisão depende de chamada a modelo.

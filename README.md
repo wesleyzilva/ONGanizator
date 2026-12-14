@@ -1,5 +1,7 @@
 # SinergIA
 
+**Português** | [English](README.en.md)
+
 **Ninguém faz o bem sozinho.**
 
 A SinergIA põe na mesma mesa as organizações sociais, quem investe nelas e os profissionais que as apoiam. Todos trabalham com as mesmas informações, do diagnóstico à prestação de contas.
@@ -107,11 +109,12 @@ NEXT_PUBLIC_IDENTIDADE=grace npm run dev:web
 npm test
 ```
 
-São 153 testes, e eles cobrem três coisas:
+Os testes cobrem quatro coisas:
 
 - **As regras de negócio** em `packages/shared/src/regras/`: match entre investidor e projeto, maturidade e selos, estimativa de benefício fiscal.
 - **A identidade e o design:** todo tema tem todos os tokens, as cores usadas pelas telas têm contraste de leitura, as fontes estão instaladas, e o nome do produto só é escrito em `brand.ts`.
 - **A estrutura das telas:** o menu e o acesso de cada perfil, a regra de que toda página pertence a um módulo, e a contagem do que ainda é escrito à mão.
+- **Os documentos em dois idiomas:** README e roadmap mantêm as mesmas seções em português e em inglês.
 
 ---
 
@@ -131,22 +134,22 @@ Se `npm test` falhar, a publicação para antes do build e o site fica como esta
 |---|---|
 | No ar | Site estático no GitHub Pages, com dados de exemplo |
 | Tamanho | 37 páginas, 21 funções no menu, 6 perfis |
-| Testes | 153, rodando antes de cada publicação |
+| Testes | 157, rodando antes de cada publicação |
 | Ainda não tem | Banco de dados, login de verdade e backend em produção |
 | Espera revisão profissional | A estimativa de incentivo fiscal. Os percentuais e as bases de cálculo precisam passar por contador ou advogado, com a fonte legal |
 | Em aberto | A pesquisa de marca no INPI e a de domínio para o nome SinergIA |
-| Dívida conhecida | 30 páginas ainda não usam os blocos; cores de estado e ícones ainda são escritos à mão em parte das telas |
+| Dívida conhecida | 30 páginas ainda não usam os blocos; cores de estado e ícones ainda são escritos à mão em parte das telas; as telas só existem em português |
 
 ---
 
 ## O que vem depois
 
-1. **Dados de verdade.** Banco, API em produção e login real, para validar a jornada de ponta a ponta com organizações reais.
-2. **Revisão da parte fiscal** por contador e advogado.
-3. **Página pública para investidores,** com a história, os números e o pedido.
-4. **O resto das páginas nos blocos,** e os blocos de formulário e de tabela.
+O plano completo, fase por fase e com a condição de saída de cada uma, está no **[roadmap](ROADMAP.md)**. Em resumo:
 
-O plano de design está em [`Arquitetura-Design.md`](Arquitetura-Design.md). As decisões técnicas e o roteiro, em [`Arquitetura-MVP-Tradeoffs.md`](Arquitetura-MVP-Tradeoffs.md).
+1. **Produto apresentável,** em português e em inglês.
+2. **Dados de verdade:** banco, API em produção, login real e um piloto com organizações reais.
+3. **Receita:** os primeiros clientes pagantes.
+4. **Captação,** para deixar de ser uma equipe de uma pessoa.
 
 ---
 
@@ -311,6 +314,7 @@ Este projeto conecta ONGs, investidores e captação de recursos — contexto cr
 
 ## Documentação
 
+- [`ROADMAP.md`](ROADMAP.md) — para onde o projeto vai, fase por fase ([English](ROADMAP.en.md))
 - [`Arquitetura-IA-Independencia.md`](Arquitetura-IA-Independencia.md) — o que depende de IA, o que não depende e as decisões em aberto
 - [`Arquitetura-Design.md`](Arquitetura-Design.md) — onde moram nome, cores e fontes, como criar uma função nova e o plano de redesenho
 - [`Arquitetura-MVP-Tradeoffs.md`](Arquitetura-MVP-Tradeoffs.md) — decisões técnicas e roadmap
