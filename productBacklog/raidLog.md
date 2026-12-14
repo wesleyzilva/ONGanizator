@@ -4266,3 +4266,29 @@ Reportagens
 | 2026-12-14 | Publicação da identidade SinergIA (commit `6cbb509`) | GitHub Actions: instalação, 153 testes, build e envio ao `gh-pages` sem erros; a etapa de publicação do GitHub Pages concluiu com sucesso |
 | 2026-12-14 | Conteúdo publicado | Branch `gh-pages` no commit de deploy de `6cbb509`: 106 páginas, `/login` com o tema `sinergia` e o título SinergIA. O endereço público não pôde ser aberto a partir do ambiente de trabalho (rede) |
 | 2026-12-14 | "O que cada perfil vê" no README | Tabela gerada da lista de módulos; a tabela anterior dava ao Advogado a Contabilidade, que ele não acessa |
+
+---
+
+## 2026-12-14 — Roadmap e README em português e em inglês
+
+### Decisões arquiteturais
+
+| # | Decisão | Justificativa |
+|---|---|---|
+| D-28 | `ROADMAP.md` em fases com condição de saída, sem datas fixas | O projeto é de uma pessoa só; o que se pode prometer é ordem e critério. As fases juntam o que já estava no backlog, no documento de arquitetura e na página de investidores |
+| D-29 | README e roadmap em português e em inglês (`*.en.md`), com um teste que acusa quando um fica para trás | Pedido do founder: apresentar o projeto a investidores que leem inglês |
+| D-30 | As tabelas de referência ficam só no README em português | Descrevem telas e regras que hoje só existem em português; duplicar agora dobraria a manutenção |
+
+### Validações executadas
+
+| Data | Item | Resultado |
+|---|---|---|
+| 2026-12-14 | `npm test` | 157 testes, 0 falhas (4 novos, dos documentos em dois idiomas) |
+| 2026-12-14 | Números do README | 37 páginas, 21 funções e 6 perfis conferidos contra o código por teste, nos dois idiomas |
+
+### Pendências abertas
+
+| # | Item | Tipo | Status |
+|---|---|---|---|
+| P-25 | Telas do produto em inglês: hoje só existem em português | Produto | Aberta; é a primeira fase do roadmap |
+| P-26 | `One-Page-ONGanizator.md` está desatualizado (nome antigo e escopo de julho) e só em português | Produto | Aberta |
