@@ -258,6 +258,7 @@ O site sai em português e em inglês. O idioma é escolhido na construção, co
 
 - `npm run build --workspace=apps/web` constrói duas vezes: o inglês vai para `out/en/` e o português para `out/`. O endereço em inglês é o mesmo da página em português, com `/en` depois da raiz do site.
 - Não há troca de idioma em tempo de uso. O botão PT | EN é um link para a mesma página no outro site, e a página já sai pronta no idioma, sem piscar.
+- O botão fica no cabeçalho. Página que abre sem cabeçalho (`PUBLIC_PATHS`, em `Shell.tsx`: a entrada e o registro) leva o próprio `<TrocaDeIdioma />`. O teste confere.
 - Em desenvolvimento, `npm run dev` abre em português e `npm run dev:en --workspace=apps/web` abre em inglês.
 - A regra de negócio e os dados não sabem de idioma: continuam em português. A tradução acontece só na hora de aparecer.
 

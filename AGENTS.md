@@ -90,6 +90,7 @@ Push na `main` publica o site (GitHub Actions, depois GitHub Pages). O deploy ro
 - Dado de exemplo, chave e regra de negócio ficam em português; a tradução acontece ao aparecer. `dados(...)` não traduz o que tem forma de chave (`'pendente'`, `'em_andamento'`).
 - Chave não vai crua para a tela: passe por um rótulo de `apps/web/src/lib/rotulos.ts` (`rotuloDaSituacao`, `rotuloDaFrequencia`, `rotuloDoMatch`). Chave nova nos dados pede rótulo novo ali. `t(variavel)` não passa no teste.
 - A raiz do site muda com o idioma. Não escreva `/ONGanizator` na tela: use `caminhoSemRaiz` e `enderecoNoIdioma` (`apps/web/src/i18n`).
+- A troca PT | EN fica no cabeçalho. Página que abre sem cabeçalho (a entrada e o registro) leva o próprio `<TrocaDeIdioma />`: o teste acusa a que não tiver.
 - Os textos da identidade em inglês moram em `brand.ts`, no campo `en`, ao lado do português; a ideia de cada tema, em `temas.json`, no campo `ideia_en`.
 - O teste não vê se o inglês está bom, nem o que só aparece depois de um clique: texto novo em inglês pede revisão de gente, com o site aberto nos dois idiomas.
 - Detalhes em `Arquitetura-Design.md`, seção 10.

@@ -274,6 +274,14 @@ describe('idiomas das telas', () => {
     assert.equal(enderecoNoIdioma('/', 'en', '/ONGanizator'), '/ONGanizator/en/');
   });
 
+  it('a troca de idioma está em toda tela: no cabeçalho e em cada página que abre sem ele', () => {
+    const ler = (relativo: string) => readFileSync(join(SRC, relativo), 'utf8');
+    const semCabecalho = /PUBLIC_PATHS = \[([^\]]+)\]/.exec(ler('components/layout/Shell.tsx'))?.[1].match(/'[^']+'/g)?.map((rota) => rota.slice(1, -1)) ?? [];
+    assert.ok(semCabecalho.length > 0, 'não achei PUBLIC_PATHS em Shell.tsx');
+    assert.ok(ler('components/layout/Header.tsx').includes('<TrocaDeIdioma'), 'o cabeçalho perdeu a troca de idioma');
+    for (const rota of semCabecalho) assert.ok(ler(`app${rota}/page.tsx`).includes('<TrocaDeIdioma'), `${rota} abre sem cabeçalho e não tem a troca de idioma`);
+  });
+
   it('o caminho dentro do app é o mesmo nos dois idiomas, sem a raiz do site', () => {
     assert.equal(caminhoSemRaiz('/ONGanizator/projetos', 'pt', '/ONGanizator'), '/projetos');
     assert.equal(caminhoSemRaiz('/ONGanizator/en/projetos', 'en', '/ONGanizator'), '/projetos');

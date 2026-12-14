@@ -144,7 +144,7 @@ Se `npm test` falhar, a publicação para antes do build e o site fica como esta
 |---|---|
 | No ar | Site estático no GitHub Pages, com dados de exemplo |
 | Tamanho | 37 páginas, 21 funções no menu, 6 perfis |
-| Testes | 202, rodando antes de cada publicação |
+| Testes | 203, rodando antes de cada publicação |
 | Ainda não tem | Banco de dados, login de verdade e backend em produção |
 | Espera revisão profissional | A estimativa de incentivo fiscal. Os percentuais e as bases de cálculo precisam passar por contador ou advogado, com a fonte legal |
 | Em aberto | A pesquisa de marca no INPI e a de domínio para o nome SinergIA |

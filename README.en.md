@@ -144,7 +144,7 @@ If `npm test` fails, publishing stops before the build and the site stays as it 
 |---|---|
 | Live | Static site on GitHub Pages, on sample data |
 | Size | 37 pages, 21 features in the menu, 6 profiles |
-| Tests | 202, run before every publication |
+| Tests | 203, run before every publication |
 | Not there yet | Database, real login and a backend in production |
 | Awaiting professional review | The tax-incentive estimate. Rates and calculation bases must be reviewed by an accountant or a lawyer, with the legal source |
 | Open | Trademark search (INPI, Brazil) and domain search for the name SinergIA |

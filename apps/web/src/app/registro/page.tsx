@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getUser, ROLE_TO_PERSPECTIVE, setUser, UserProfile, UserRole } from '@/lib/mockAuth';
 import { t } from '@/i18n';
+import { TrocaDeIdioma } from '@/components/ui/TrocaDeIdioma';
 
 const ROLE_LABELS: Record<UserRole, string> = {
   administrador: t('Administrador'),
@@ -56,9 +57,12 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-2xl space-y-8">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900">{t('Registro de perfil')}</h1>
-          <p className="mt-2 text-sm text-gray-600">{t('Cadastre um perfil mockado para explorar as jornadas de ONG, Investidor, Advogado/Contador e ADM.')}</p>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight text-gray-900">{t('Registro de perfil')}</h1>
+            <p className="mt-2 text-sm text-gray-600">{t('Cadastre um perfil mockado para explorar as jornadas de ONG, Investidor, Advogado/Contador e ADM.')}</p>
+          </div>
+          <TrocaDeIdioma />
         </div>
 
         <div className="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm">

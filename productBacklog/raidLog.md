@@ -4413,14 +4413,15 @@ Reportagens
 
 | Data | Item | Resultado |
 |---|---|---|
-| 2026-12-14 | `npm test` | 202 testes, 0 falhas (18 dos idiomas) |
+| 2026-12-14 | `npm test` | 203 testes, 0 falhas (19 dos idiomas) |
 | 2026-12-14 | `npm run build --workspace=apps/web` | Sem erros: 107 páginas em `out/` e 107 em `out/en/`, com `painel.html` nas duas |
 | 2026-12-14 | Português contra a construção de antes dos idiomas, em navegador | 106 páginas, 104 iguais. Diferem `/painel`, que mudou de propósito (D-40), e `/`, em quatro etiquetas: "1 projetos" virou "1 projeto" (D-55). Diagnóstico 15 de 15, onboarding 18 de 18 e calculadora 37 de 37 iguais. Erros de console: 166 e 166 |
-| 2026-12-14 | Inglês contra português, em navegador | 531 estados: 105 páginas, o diagnóstico, o onboarding, a calculadora nos seis mecanismos, os cinco passos do cadastro de projeto e 237 estados depois de um clique em cada botão. Nenhuma tela com números diferentes entre os idiomas, nenhuma com quantidade de linhas diferente e nenhuma falha de percurso |
+| 2026-12-14 | Inglês contra português, em navegador | 533 estados: 105 páginas, o diagnóstico, o onboarding, a calculadora nos seis mecanismos, os cinco passos do cadastro de projeto e 239 estados depois de um clique em cada botão. Nenhuma tela com números diferentes entre os idiomas, nenhuma com quantidade de linhas diferente e nenhuma falha de percurso |
 | 2026-12-14 | Palavra por palavra | Nas 2.450 linhas distintas do site em inglês, toda palavra vem de uma tradução, da lista de iguais ou dos textos da identidade em inglês. O que sobra é e-mail, endereço, código de documento, nome de fonte e nome de arquivo |
-| 2026-12-14 | Telas em inglês, olhadas | Entrada, painel, financiador com match, incentivos, projeto e contabilidade a 1280 px; entrada, painel e match a 390 px |
-| 2026-12-14 | Defeitos achados com o site aberto, e não pelo teste | (1) Site em inglês em branco, pela raiz escrita à mão em `Shell.tsx`. (2) Chave de situação traduzida nos dados, o que quebraria a lógica em inglês. (3) Chave crua na tela: frequência, tipo de módulo, tipo de lançamento, papel e situação. (4) "ODS" mais o número virava "SDGs 13". (5) Plural montado na tela: "6 mechanisms founds". Todos corrigidos; (1), (2) e (3) ganharam teste |
-| 2026-12-14 | Teste de quebra de propósito | Desfeitas duas correções de chave crua, o teste novo acusa as duas. Refeitas, passa |
+| 2026-12-14 | Botão PT \| EN, clicado | Em seis telas (painel, match, projeto, incentivos, entrada e registro): leva à mesma página no outro idioma e volta |
+| 2026-12-14 | Telas em inglês, olhadas | Entrada, registro, painel, financiador com match, incentivos, projeto e contabilidade a 1280 px; entrada, registro, painel e match a 390 px |
+| 2026-12-14 | Defeitos achados com o site aberto, e não pelo teste | (1) Site em inglês em branco, pela raiz escrita à mão em `Shell.tsx`. (2) Chave de situação traduzida nos dados, o que quebraria a lógica em inglês. (3) Chave crua na tela: frequência, tipo de módulo, tipo de lançamento, papel e situação. (4) "ODS" mais o número virava "SDGs 13". (5) Plural montado na tela: "6 mechanisms founds". (6) A tela de registro abria sem a troca de idioma. Todos corrigidos; (1), (2), (3) e (6) ganharam teste |
+| 2026-12-14 | Teste de quebra de propósito | Desfeitas duas correções de chave crua e tirada a troca de idioma do registro, os testes novos acusam as três. Refeitas, passam |
 
 ### Pendências abertas
 
