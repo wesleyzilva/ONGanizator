@@ -24,7 +24,231 @@ Datas e metas são proposta de planejamento, não compromisso. Quem decide é o 
 
 O que ainda é de exemplo: os dados, o login e a API. Não há banco de dados nem backend em produção.
 
-## 2. Squad
+## 2. Por que importa e tamanho do mercado
+
+O dinheiro que passa pelo problema que a SinergIA resolve é grande, cresceu nos últimos três anos e está cada vez mais digital. O que falta ao setor é confiança que se possa conferir.
+
+### Por que importa
+
+**Para a empresa que doa ou patrocina.** Empresa põe dinheiro em projeto social por reputação, por incentivo fiscal e por compromisso público. Nos três casos precisa mostrar para onde o dinheiro foi e o que resultou. Hoje isso é planilha, e-mail e PDF, uma organização de cada vez.
+
+- As empresas, institutos e fundações da pesquisa BISC destinaram R$ 5,76 bilhões em 2025, e 59% das empresas pretendem aumentar em 2026. ([Observatório do 3º Setor (BISC 2026)](https://observatorio3setor.org.br/pesquisa-bisc-2026-aponta-que-investimento-social-corporativo-movimentou-r-576-bilhoes-e-53-das-instituicoes-ampliaram-aportes/))
+- R$ 1,62 bilhão desse total veio de leis de incentivo, que exigem projeto aprovado e prestação de contas. ([Observatório do 3º Setor (BISC 2026)](https://observatorio3setor.org.br/pesquisa-bisc-2026-aponta-que-investimento-social-corporativo-movimentou-r-576-bilhoes-e-53-das-instituicoes-ampliaram-aportes/))
+- O relatório de sustentabilidade no padrão internacional ficou voluntário para companhia aberta em 2026. A partir de 01/01/2027, quem não divulgar precisa comunicar a decisão ao mercado. ([Mayer Brown (CVM 244)](https://www.mayerbrown.com/pt/insights/publications/2026/06/copy-of-cvm-torna-facultativa-a-divulgacao-de-reportes-financeiros-relacionados-a-sustentabilidade-ifrs-s1-e-s2-para-as-companhias-abertas))
+
+A SinergIA entrega o dossiê da organização antes do aporte, a simulação do incentivo, a trilha do que foi feito com o dinheiro e o relatório pronto para o balanço social.
+
+**Para a organização social.** Quase todo edital pede as mesmas três coisas: documento em dia, projeto com meta e orçamento, e prestação de contas. Nossa aposta, a conferir na validação: a organização pequena trava mais no documento e no formulário do que na causa.
+
+- Em 2024, 9.693 organizações receberam repasse federal, de 917.647 existentes: perto de 1 em cada 100 (conta nossa, com os dois números do Ipea). ([Ipea, Perfil das OSCs 2016-2025, cap. 11](https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-transferenciasosc.html))
+- Entre quem doa, 81% dizem que a confiança na organização pesa na decisão, 49% já desistiram de uma doação depois de notícia negativa e só 30% acham que a maioria das organizações é confiável. ([Nossa Causa (Pesquisa Doação Brasil 2024)](https://nossacausa.com/2026/12/dia-de-doar-mobiliza-brasileiros-em-apoio-a-causas-sociais))
+- Uma em cada três organizações usa IA generativa e 39% guardam arquivos na nuvem, mas só 31% treinaram a equipe em proteção de dados. ([Cetic.br, TIC Organizações Sem Fins Lucrativos 2025](https://cetic.br/pt/noticia/um-terco-das-organizacoes-sem-fins-de-lucro-no-brasil-ja-usa-ia-generativa-aponta-pesquisa-do-cetic-br/))
+
+A SinergIA mostra o que falta antes de o edital abrir, guia a escrita do projeto no formato que os editais pedem e junta evidência e relatório enquanto o projeto acontece, não na véspera da prestação de contas.
+
+**Para quem investe na SinergIA.** O dinheiro existe, cresceu nos últimos três anos e o setor está adotando tecnologia. O risco não é de demanda: é de confiança e de execução. O roadmap ataca os dois em ordem, com uma porta de decisão por fase.
+
+- A Lei Rouanet bateu recorde três anos seguidos: R$ 2,35 bilhões em 2023, R$ 3,04 bilhões em 2024 e R$ 3,41 bilhões em 2025. ([Agência Gov (Ministério da Cultura)](https://agenciagov.ebc.com.br/noticias/202601/lei-rouanet-alcanca-r-3-41-bilhoes-em-captacao-e-consolida-politica-de-nacionalizacao-do-incentivo-cultural))
+- As doações de pessoas físicas somaram R$ 24,3 bilhões em 2024, contra R$ 14,8 bilhões em 2022, em valores corrigidos. ([Forbes Brasil (Pesquisa Doação Brasil 2024)](https://forbes.com.br/forbes-money/2026/08/paula-fabiani-familias-ricas-filantropia-brasil-fundos-emergenciais/))
+- O país tinha 917.647 organizações da sociedade civil em 2024, e o número cresce todo ano desde 2010. ([Ipea, Perfil das OSCs 2016-2025, cap. 12](https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-evolucaoquanti.html))
+- As atividades do terceiro setor respondem por 4,27% do PIB, segundo estudo da Fipe publicado em 2023. ([Mapa das OSCs (Fipe)](https://mapaosc.ipea.gov.br/post/164/estudo-analisa-a-importancia-do-terceiro-setor-para-o-pib))
+
+O que este painel ainda não diz é o tamanho em receita: ele depende do preço, que só o piloto e a fase 4 testam. Aqui está o tamanho do dinheiro e das organizações que passam pelo problema.
+
+### Três anos em números
+
+| Indicador | 2023 | 2024 | 2025 | 2026 até agora | Leitura |
+|---|---|---|---|---|---|
+| **Organizações da sociedade civil no país** | 891.222 | 917.647 | Não publicado | Base mensal até agosto, sem total divulgado | Cresce todo ano desde 2010; 3,0% em 2024. Fonte: [Ipea, Perfil das OSCs 2016-2025](https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-evolucaoquanti.html), conferido em 14/12/2026. |
+| **Repasses federais a organizações** | R$ 9,7 bi | R$ 19,4 bi | Não publicado | Não publicado | Dobrou em 2024. A tabela do Ipea não diz se os valores estão corrigidos pela inflação. Fonte: [Ipea, Perfil das OSCs 2016-2025, tab. 11.1](https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-transferenciasosc.html), conferido em 14/12/2026. |
+| **Organizações que receberam repasse federal** | 5.230 | 9.693 | Não publicado | Não publicado | Perto de 1 em cada 100 organizações em 2024 (conta nossa). Fonte: [Ipea, Perfil das OSCs 2016-2025, tab. 11.8](https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-transferenciasosc.html), conferido em 14/12/2026. |
+| **Lei Rouanet, valor captado** | R$ 2,35 bi | R$ 3,04 bi | R$ 3,41 bi | R$ 1,67 bi de janeiro a outubro, 3,5% acima do mesmo período de 2025 | Três recordes seguidos. Fonte: [Agência Gov (Ministério da Cultura)](https://agenciagov.ebc.com.br/noticias/202601/lei-rouanet-alcanca-r-3-41-bilhoes-em-captacao-e-consolida-politica-de-nacionalizacao-do-incentivo-cultural), conferido em 14/12/2026. |
+| **Lei de Incentivo ao Esporte, valor captado** | Não conferido | R$ 1,06 bi | R$ 1,36 bi | Não conferido | A lei, que precisava ser renovada, virou permanente em 2025. Fonte: [Ministério do Esporte](https://www.gov.br/esporte/pt-br/noticias-e-conteudos/esporte/comissao-do-esporte-homenageia-empresas-que-mais-investiram-no-esporte-brasileiro-em-2025), conferido em 14/12/2026. |
+| **Investimento social das empresas (pesquisa BISC, anual)** | Não conferido | R$ 6,2 bi | R$ 5,76 bi | 59% das empresas pretendem aumentar | Recuou depois do pico de 2024, mas 53% das organizações ampliaram os aportes. Fonte: [Comunitas, BISC 2026](https://comunitas.org.br/publicacao/bisc-2026-edicao-completa/), conferido em 14/12/2026. |
+| **Investimento social privado (Censo GIFE, a cada dois anos)** | Sem edição (2022: R$ 4,8 bi) | R$ 5,8 bi | Sem edição | Próxima edição ainda não publicada | Segundo maior valor da série. R$ 1,3 bilhão foi direto para organizações, um recorde. Fonte: [GIFE, Censo 2024-2025](https://sinapse.gife.org.br/dlm_file/sumario-executivo-censo-gife-2024-2025/), conferido em 14/12/2026. |
+| **Doações de pessoas físicas (Pesquisa Doação Brasil, a cada dois anos)** | Sem edição (2022: R$ 14,8 bi, corrigido) | R$ 24,3 bi | Sem edição | Próxima edição ainda não publicada | Maior volume da série. A doação mediana por pessoa subiu de R$ 300 para R$ 480. Fonte: [IDIS, Pesquisa Doação Brasil 2024](https://www.idis.org.br/wp-content/uploads/2025/08/InfograficoDigital_PDB_2024.pdf), conferido em 14/12/2026. |
+
+Cada linha vem de uma pesquisa diferente, com amostra própria. Os valores não se somam: parte do dinheiro das leis de incentivo também aparece no investimento social das empresas. O Ipea avisa que o Mapa conta, de propósito, mais organizações do que as que estão de fato em funcionamento.
+
+### Últimos seis meses: junho a dezembro de 2026
+
+| Quando | O que saiu | O que significa |
+|---|---|---|
+| 04/11/2026 | De janeiro a outubro, a Lei Rouanet captou R$ 1,67 bilhão, 3,5% acima do mesmo período de 2025, e recebeu 25.650 propostas, o maior número desde 1991. ([Gazeta do Povo (Ministério da Cultura)](https://www.gazetadopovo.com.br/republica/lei-rouanet-registra-recorde-de-propostas-e-capta-r-167-bilhao-em-2026/)) | Mais projeto disputando o mesmo patrocinador. Quem prova resultado sai na frente. |
+| out/2026 | O BISC 2026 mostrou R$ 5,76 bilhões de investimento social das empresas em 2025. Institutos e fundações responderam por R$ 2,34 bilhões, e 59% das empresas pretendem aumentar em 2026. ([Comunitas, BISC 2026](https://comunitas.org.br/publicacao/bisc-2026-edicao-completa/)) | O dinheiro das empresas estabilizou em patamar alto e ficou mais seletivo. |
+| 28/08/2026 | O BNDES abriu seleção pública de projetos para os Fundos dos Direitos do Idoso, com inscrição de 28/08 a 25/09 e fases de pré-qualificação, chancela do conselho e habilitação por documentos. ([BNDES, Fundos dos Direitos do Idoso](https://www.bndes.gov.br/editalfundoidoso)) | É o roteiro típico de um edital. Quem tem documento e projeto prontos passa das primeiras fases. |
+| 07/07/2026 | A pesquisa TIC Organizações Sem Fins Lucrativos 2025 saiu: 33% usam IA generativa, 39% guardam arquivos na nuvem (eram 21% em 2022), 66% receberam doação por Pix e 52% têm responsável pela proteção de dados (eram 29%). ([Cetic.br](https://cetic.br/pt/noticia/um-terco-das-organizacoes-sem-fins-de-lucro-no-brasil-ja-usa-ia-generativa-aponta-pesquisa-do-cetic-br/)) | As organizações já estão no digital. Falta a ferramenta que junte governança, projeto e prestação de contas. |
+
+### Regras que mudaram em 2025 e 2026
+
+- A Lei Complementar 227/2026 regulamentou a imunidade do imposto sobre doações para organizações sem fins lucrativos de relevância pública e social. A imunidade vale a partir do protocolo da declaração de que a organização cumpre os requisitos: documento em dia passou a valer dinheiro. ([Oliveira, Augusto, Maaze Advogados](https://www.oam.adv.br/2026/03/reforma-tributaria-nao-ataca-imunidades-mas-preocupa-terceiro-setor/))
+- A reforma tributária manteve as imunidades, mas trouxe obrigações formais novas já em 2026, inclusive para quem é imune. ([DDSA Advogados](https://ddsa.com.br/reforma-tributaria-amplia-obrigacoes-para-o-terceiro-setor/))
+- A Resolução CVM 244, de 29/05/2026, tornou voluntário o relatório de sustentabilidade no padrão internacional. A partir de 01/01/2027, a companhia aberta que não divulgar comunica a decisão ao mercado. ([CVM](https://www.gov.br/cvm/pt-br/assuntos/noticias/2026/cvm-altera-resolucao-193-para-revogar-obrigatoriedade-da-divulgacao-de-informacoes-financeiras-relacionadas-a-sustentabilidade))
+- A Lei de Incentivo ao Esporte deixou de ter prazo de validade em 2025. ([Ministério do Esporte, Relatório de Gestão 2025](https://www.gov.br/esporte/pt-br/acoes-e-programas-1/lei-de-incentivo-ao-esporte/transparencia/relatorio-gestao-2025-dppie.pdf/@@display-file/file))
+
+### Onde o piloto começa
+
+| Estado | Organizações | Por mil habitantes | Repasses de 2022, em R$ milhões | Repasses de 2023, em R$ milhões | Repasses de 2024, em R$ milhões |
+|---|---|---|---|---|---|
+| Paraná | 56.197 | 4,9 | 104,2 | 133,9 | 253,7 |
+| São Paulo | 186.100 | 4,2 | 3.316,0 | 2.860,9 | 6.867,3 |
+
+Organizações em fevereiro de 2025 e repasses federais às organizações de cada estado, em milhões de reais. O número de Pato Branco e do Sudoeste está no Mapa das OSCs, por município, e ainda não foi conferido. Fontes: [Ipea, Perfil das OSCs 2016-2025, tab. 4.1](https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-territorio.html) e [Ipea, Perfil das OSCs 2016-2025, tab. 11.2](https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-transferenciasosc.html), conferido em 14/12/2026.
+
+### O que ainda não está medido
+
+- Quanto as organizações gastam com software de gestão: não achamos número brasileiro. O tamanho do mercado em receita depende do preço, que a fase 4 testa.
+- Investimento de impacto: o último número é de 2021, R$ 18,7 bilhões sob gestão. O estudo seguinte foi adiado para 2026 e não foi conferido.
+- Doações de pessoas físicas em 2025 e o próximo Censo GIFE: ainda não publicados.
+- Organizações de Pato Branco e do Sudoeste do Paraná: a conferir no Mapa das OSCs antes das sessões de validação.
+
+## 3. Como funciona um edital e onde a SinergIA entra
+
+Edital é a forma organizada de dar dinheiro a um projeto social: quem tem o recurso publica as regras, e a organização prova que cumpre. Muda quem paga; o roteiro quase não muda.
+
+### Tipos de edital
+
+| Tipo | Como funciona |
+|---|---|
+| **Parceria com governo** | O governo publica um chamamento público, uma comissão seleciona as propostas, e a organização escolhida apresenta plano de trabalho e documentos. Assina um termo de fomento, quando a ideia é da organização, ou de colaboração, quando é do governo. Depois recebe, executa e presta contas. Fonte: [Transferegov (Lei 13.019/2014)](https://www.gov.br/transferegov/pt-br/noticias/eventos/fntu/ixfntu/apresentacoes/evento-75-transferegov-para-organizacoes-da-sociedade-civil.pdf). |
+| **Lei de incentivo e fundos** | A ordem é outra. Primeiro o projeto é aprovado pelo ministério ou pelo conselho. Depois a organização procura empresas e pessoas que destinem parte do imposto, dentro de um prazo: na Lei do Esporte, até dois anos. Só então executa e presta contas. Fonte: [Secom (Lei de Incentivo ao Esporte)](https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2025/janeiro/lei-de-incentivo-ao-esporte-ultrapassa-r-1-bilhao-na-captacao-de-recursos). |
+| **Edital privado** | Empresa, instituto ou fundação escreve a própria regra, mas o roteiro se repete: requisitos, inscrição, seleção, contrato, relatório e acompanhamento. Fonte: [Instituto Machado Meyer, Edital 2023-2024](https://www.machadomeyer.com.br/images/pdf_ms/Edital_2023-2024_Instituto_Machado_Meyer_v.pdf). |
+
+### O caminho, etapa por etapa
+
+O que pedem vem da lei e dos editais citados. Onde trava é hipótese nossa: as sessões de validação vão confirmar ou derrubar.
+
+**1. Estar em condição de concorrer** (Na demonstração: [Diagnóstico](https://wesleyzilva.github.io/ONGanizator/diagnostico), [Risco](https://wesleyzilva.github.io/ONGanizator/risco))
+
+- **O que pedem:** CNPJ ativo há pelo menos 1 ano para parceria com município, 2 com estado e 3 com a União. Certidões em dia, estatuto registrado, ata da diretoria atual e experiência no tema. Fonte: [Lei 13.019/2014, arts. 33 e 34](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019compilado.htm).
+- **Onde trava:** Certidão vencida, estatuto desatualizado, diretoria sem ata. Costuma aparecer na véspera.
+- **Como a SinergIA ajuda:** O diagnóstico e o painel de risco mostram o que falta e a ação para resolver, antes de o edital abrir.
+
+**2. Achar o edital que serve** (Em parte na demonstração: [Financiadores](https://wesleyzilva.github.io/ONGanizator/investidores), [Marketplace](https://wesleyzilva.github.io/ONGanizator/marketplace))
+
+- **O que pedem:** Tema, território, porte e tipo de organização dentro da regra de cada edital.
+- **Onde trava:** Tempo gasto lendo edital que não serve.
+- **Como a SinergIA ajuda:** O perfil da organização e do projeto (causa, objetivos da ONU, região e valor) fica pronto para comparar com o que o financiador procura, e o match já faz essa conta. A busca de editais abertos ainda não existe.
+
+**3. Escrever o projeto e o plano de trabalho** (Na demonstração: [Novo projeto](https://wesleyzilva.github.io/ONGanizator/projetos/novo), [Projetos](https://wesleyzilva.github.io/ONGanizator/projetos))
+
+- **O que pedem:** A realidade que o projeto muda, metas e atividades, previsão de receitas e despesas, como vai executar e como vai medir. Fonte: [Lei 13.019/2014, art. 22](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019compilado.htm).
+- **Onde trava:** Meta sem número e orçamento que não fecha.
+- **Como a SinergIA ajuda:** O cadastro de projeto pede exatamente isso em cinco passos: dados, objetivos, metas com indicador, orçamento por rubrica e marcos. A proposta de patrocínio sai montada.
+
+**4. Passar pela seleção** (Na demonstração: [Projetos](https://wesleyzilva.github.io/ONGanizator/projetos), [Organizações](https://wesleyzilva.github.io/ONGanizator/organizacoes))
+
+- **O que pedem:** Uma comissão avalia as propostas. Depois confere documentos e requisitos de quem foi escolhido.
+- **Onde trava:** Documento espalhado, versão errada e falta de prova de experiência.
+- **Como a SinergIA ajuda:** O pacote de auditoria reúne documentos, finanças, evidências e relatórios do projeto em um endereço só.
+
+**5. Assinar e receber** (Na demonstração: [Projetos](https://wesleyzilva.github.io/ONGanizator/projetos))
+
+- **O que pedem:** Termo assinado e dinheiro em parcelas, ligadas a entregas.
+- **Onde trava:** Parcela retida por entrega sem comprovação.
+- **Como a SinergIA ajuda:** Cada marco do projeto diz a entrega, a evidência exigida e o valor a liberar. A SinergIA registra; não segura o dinheiro.
+
+**6. Executar e mostrar** (Na demonstração: [Monitoramento](https://wesleyzilva.github.io/ONGanizator/monitoramento), [Impacto & ESG](https://wesleyzilva.github.io/ONGanizator/impacto))
+
+- **O que pedem:** Relatório periódico com indicadores e evidências, e acompanhamento do financiador.
+- **Onde trava:** Evidência guardada no celular de alguém.
+- **Como a SinergIA ajuda:** Relatório periódico com indicadores, finanças e evidências, e painel de monitoramento para o financiador.
+
+**7. Prestar contas** (Na demonstração: [Contabilidade](https://wesleyzilva.github.io/ONGanizator/contabilidade), [Projetos](https://wesleyzilva.github.io/ONGanizator/projetos))
+
+- **O que pedem:** Na parceria com governo, até 90 dias depois do fim, ou de cada ano. Documentos guardados por 10 anos. O que se olha primeiro é o resultado. Fonte: [Lei 13.019/2014, arts. 6, 68 e 69](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019compilado.htm).
+- **Onde trava:** Nota fiscal perdida e relatório refeito do zero para cada financiador.
+- **Como a SinergIA ajuda:** Trilha de auditoria, lançamentos com nota e recibo, e relatório anual consolidado, com lugar para o parecer do contador e do advogado.
+
+**8. Concorrer de novo** (Na demonstração: [Autodiagnóstico](https://wesleyzilva.github.io/ONGanizator/onboarding), [Organizações](https://wesleyzilva.github.io/ONGanizator/organizacoes))
+
+- **O que pedem:** Histórico limpo. Conta rejeitada nos últimos 5 anos, ou julgada irregular por tribunal de contas nos últimos 8, impede nova parceria com governo. Fonte: [Lei 13.019/2014, art. 39](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019compilado.htm).
+- **Onde trava:** Começar do zero a cada edital.
+- **Como a SinergIA ajuda:** O histórico fica: selo de maturidade, projetos entregues e relatórios publicados servem para o próximo edital.
+
+> O que a SinergIA ainda não faz: não procura edital aberto, não envia proposta ao sistema do governo e não guarda documento de verdade. A demonstração usa dados de exemplo. Dado real entra na fase 3; integração com cadastro, certidões e assinatura digital, na fase 5. Conferido em 14/12/2026.
+
+## 4. Protótipo com validação
+
+Validar o protótipo é pôr gente de verdade para fazer tarefas de verdade na demonstração e guardar a prova do que aconteceu. É o próximo passo: vem antes do banco de dados e do backend, porque diz se vale construí-los.
+
+Edital de inovação e investidor medem maturidade pelo que foi provado fora do laboratório. A demonstração prova que as funções existem e que as regras passam nos testes. Falta provar que elas resolvem o problema de quem usa.
+
+### Onde o protótipo está na régua
+
+| Nível | O que é | Aqui | Situação |
+|---|---|---|---|
+| TRL 3 | Prova de conceito | A jornada inteira desenhada e navegável, da organização ao financiador. | **Feito** |
+| TRL 4 | Validação em laboratório | Demonstração no ar com dados de exemplo e regras de negócio com teste. | **Feito** |
+| TRL 5 | Validação em ambiente relevante | Organizações, financiadores e profissionais fazem tarefas reais na demonstração. É o protótipo com validação. | **Próximo passo** |
+| TRL 6 | Protótipo demonstrado em ambiente relevante | Piloto com os dados das próprias organizações. | Fase 3 |
+| TRL 7 | Protótipo demonstrado em operação | Alguém paga, e a doação por cartão é conciliada de ponta a ponta. | Fase 4 |
+
+A régua é a escala de maturidade tecnológica (TRL), de 1 a 9, usada nos editais da Finep. A posição da SinergIA nela é leitura nossa, não classificação oficial: quem classifica é o avaliador de cada edital. Fontes: [Finep (TRL)](https://prppg.ufes.br/sites/prppg.ufes.br/files/field/anexo/anexo_5_nivel_de_maturidade.crdownload.pdf) e [Finep Inovadoc](https://www.inovacao.usp.br/wp-content/uploads/sites/300/2016/05/16_12_2022_Edital_Inova_Doc.pdf), conferido em 14/12/2026.
+
+### Como fazer, passo a passo
+
+1. **Escrever o que precisa ser verdade.** Uma página com as três apostas mais arriscadas e o número que diz se cada uma passou. Critério escrito depois da conversa não vale. _O que sai: Hipóteses e critérios no repositório. Dono: QA._
+2. **Montar o roteiro de tarefas.** Para cada público, duas ou três tarefas que a demonstração já faz do começo ao fim. Tarefa é "descubra o que falta para sua organização concorrer a um edital", não "clique em Diagnóstico". _O que sai: Roteiro de 45 minutos por público. Dono: QA._
+3. **Convidar doze pessoas.** Cinco organizações do Sudoeste do Paraná, três financiadores (uma empresa do lucro real, um fundo social de cooperativa e uma fundação), dois contadores e dois advogados. É a composição do piloto, em tamanho menor. _O que sai: Doze sessões marcadas. Dono: Founder._
+4. **Conduzir as sessões.** A pessoa faz a tarefa na própria tela e fala em voz alta. Quem conduz não explica a tela nem corrige: olha e anota onde ela parou. No fim, três perguntas: o que confundiu, o que falta e o que precisaria ser verdade para usar. _O que sai: Uma página por sessão, sem nome de pessoa. Dono: Founder._
+5. **Medir e decidir o que muda.** Somar o que aconteceu: quantos concluíram, em quanto tempo e onde travaram. O que travou três vezes vira mudança no produto. _O que sai: Tabela de resultados e lista de mudanças. Dono: Dados._
+6. **Pedir o compromisso.** A quem disse que usaria, pedir uma carta de intenção de uma página para entrar no piloto. Elogio não é prova; assinatura é. _O que sai: Cartas de intenção assinadas. Dono: Founder._
+7. **Publicar a prova.** Os números, a data e o que mudou vão para a página de investidores e para a proposta do edital. Depoimento, só com autorização por escrito. _O que sai: Seção de validação na página para investidores. Dono: Dev._
+
+### O que cada público faz na demonstração
+
+| Público | Tarefa | Tela |
+|---|---|---|
+| Organização social | Responder o diagnóstico com a situação real e dizer se o resultado é justo | [Diagnóstico](https://wesleyzilva.github.io/ONGanizator/diagnostico) |
+| Organização social | Ler a lista de riscos e apontar o que já resolveu e o que não sabia | [Risco](https://wesleyzilva.github.io/ONGanizator/risco) |
+| Organização social | Cadastrar um projeto de verdade: objetivos, metas, orçamento e marcos | [Novo projeto](https://wesleyzilva.github.io/ONGanizator/projetos/novo) |
+| Financiador | Abrir um projeto, o pacote de auditoria e a proposta de patrocínio, e dizer se servem como primeira triagem | [Projetos](https://wesleyzilva.github.io/ONGanizator/projetos) |
+| Financiador | Simular o incentivo fiscal com os números da própria empresa | [Incentivos Fiscais](https://wesleyzilva.github.io/ONGanizator/captacao) |
+| Contador e advogado | Conferir cada regra da calculadora contra a lei e apontar o que está errado | [Incentivos Fiscais](https://wesleyzilva.github.io/ONGanizator/captacao) |
+| Contador e advogado | Ler o relatório anual de um projeto e dizer se assinaria um parecer sobre ele | [Projetos](https://wesleyzilva.github.io/ONGanizator/projetos) |
+
+### O que conta como validado
+
+Metas de partida. O founder ajusta antes da primeira sessão, nunca depois.
+
+| Critério | Meta de partida |
+|---|---|
+| Tarefa principal concluída sem ajuda | 8 de cada 10 pessoas |
+| Diagnóstico respondido do começo ao fim | Em até 20 minutos, na mediana |
+| A organização reconhece a própria situação no resultado | 4 de 5 organizações, e cada uma cita uma ação que faria |
+| O financiador aceita o dossiê como primeira triagem | 2 de 3 financiadores |
+| Regra fiscal conferida por profissional | Todas as regras da calculadora revistas, sem erro em aberto |
+| Compromisso assinado para o piloto | 3 cartas de intenção |
+
+### Prova que fica
+
+- Cartas de intenção assinadas, guardadas fora do repositório público.
+- Uma página por sessão: público, tarefa, onde travou e o que pediu. Sem nome de pessoa.
+- Tabela de resultados: sessões feitas, tarefas concluídas, tempo e pontos de trava.
+- Lista do que mudou no produto por causa das sessões, com o endereço de cada mudança.
+- Autorização por escrito para cada depoimento que for a público.
+
+### Cuidados
+
+- A demonstração não guarda o que a pessoa digita: fechou a página, sumiu. Diga isso na abertura da sessão.
+- Proteção de dados: termo de consentimento simples, e só números na tabela de resultados.
+- Não prometa função que não existe. Os dados são de exemplo, e a calculadora é simulação até contador e advogado revisarem.
+- Quem conduz não vende. Sessão em que o founder explica a tela mede o founder, não o produto.
+- Janeiro é mês de recesso em muita organização. Convide em dezembro, para sessões da segunda quinzena de janeiro em diante.
+
+### Calendário da validação
+
+| Prazo | Ação | Dono |
+|---|---|---|
+| 21/12/2026 | Escrever as hipóteses, os critérios e o roteiro da validação do protótipo | QA |
+| 15/01/2027 | Doze convites aceitos e sessões de validação marcadas | Founder |
+| 22/01/2027 | Três primeiras sessões de validação, a tempo da pré-proposta do PIPE | Founder |
+| 26/02/2027 | Doze sessões de validação feitas | Founder |
+| 19/03/2027 | Tabela de resultados da validação, lista de mudanças e cartas de intenção | Dados |
+| 31/03/2027 | Porta da fase de fundação: protótipo validado, ou o que muda antes do backend | Founder |
+
+## 5. Squad
 
 Uma pessoa dirige uma squad de agentes de IA com cinco papéis fixos. O conhecimento de domínio fica em skills. As fichas são as mesmas para agente, aluno bolsista e contratado: a squad cresce sem mudar de desenho.
 
@@ -48,7 +272,7 @@ Uma pessoa dirige uma squad de agentes de IA com cinco papéis fixos. O conhecim
 - **Credenciador e avaliador de segurança:** Dão a palavra final sobre PCI.
 - **Alunos (bolsa ou extensão):** Entram num papel da squad com a mesma ficha, ao lado do agente. O QA continua em sessão separada.
 
-## 3. OKRs
+## 6. OKRs
 
 ### Fechamento de 2026 e preparação (dezembro a janeiro)
 
@@ -94,7 +318,7 @@ Metas de partida. São revistas com os números do piloto, ao fim de cada trimes
 - [ ] **KR2.** 2 alunos em papéis da squad, por bolsa ou por extensão, até 30/06/2027. _A fazer._
 - [ ] **KR3.** 10 conversas com investidores de impacto registradas, 2 delas em inglês. _A fazer._
 
-## 4. Fases de execução e portas
+## 7. Fases de execução e portas
 
 ### Fase 1. Fechamento e preparação: dez/2026 a jan/2027 (atual)
 
@@ -104,12 +328,13 @@ Produto apresentável nos dois idiomas, squad no papel e a primeira proposta enc
 - Squad, arquitetura de pagamentos e este painel.
 - Decisão da empresa e inscrição em incubadora ou parque.
 - Desafio técnico escrito em uma página e pré-proposta do PIPE.
+- Hipóteses, critérios e roteiro da validação do protótipo, e as três primeiras sessões.
 
 | Papel | Entrega |
 |---|---|
 | Arquiteto | Desenho dos idiomas e dos pagamentos; desafio técnico do edital. |
 | Dev | Troca de idioma e textos das telas. |
-| QA | Conferência das telas nos dois idiomas. |
+| QA | Conferência das telas nos dois idiomas; critérios e roteiro da validação. |
 | SRE | Publicação dos dois idiomas; dependência com alerta de segurança. |
 | Dados | Definição dos quatro indicadores do piloto. |
 
@@ -123,6 +348,7 @@ Tudo pronto para o piloto começar: gente, endereço, desenho do backend e organ
 - Proposta completa do PIPE, se a pré-proposta for enquadrada.
 - Entrada em incubadora ou parque; primeira conversa com universidade sobre alunos.
 - Desenho do banco de dados, do login e da privacidade.
+- Protótipo validado: doze sessões com organizações, financiadores e profissionais, e três cartas de intenção.
 
 | Papel | Entrega |
 |---|---|
@@ -130,9 +356,9 @@ Tudo pronto para o piloto começar: gente, endereço, desenho do backend e organ
 | Dev | Páginas restantes nos blocos; blocos de formulário e de tabela. |
 | QA | Catraca das páginas em zero; roteiro de teste do piloto. |
 | SRE | Escolha de hospedagem e de banco; custo mensal estimado. |
-| Dados | Modelo de dados do piloto e linha de base dos indicadores. |
+| Dados | Modelo de dados do piloto, linha de base dos indicadores e tabela de resultados da validação. |
 
-**Porta (31/03/2027):** Proposta completa enviada, ou a decisão registrada de não enviar. Organizações do piloto confirmadas.
+**Porta (31/03/2027):** Proposta completa enviada, ou a decisão registrada de não enviar. Protótipo validado pelos critérios, ou o registro do que muda antes do backend. Organizações do piloto confirmadas.
 
 ### Fase 3. Dados de verdade: abr/2027 a jun/2027
 
@@ -191,7 +417,7 @@ Dinheiro para a squad deixar de ser de uma pessoa só.
 
 **Porta (17/12/2027):** Rodada fechada, subvenção contratada, ou a decisão consciente de seguir com receita própria.
 
-## 5. Pagamentos e PCI
+## 8. Pagamentos e PCI
 
 Para aceitar maquininha, a arquitetura certa mantém o dado do cartão e o dinheiro fora da plataforma. Assim o PCI fica com o provedor e com a organização, e a plataforma não precisa de autorização do Banco Central.
 
@@ -214,7 +440,7 @@ Para aceitar maquininha, a arquitetura certa mantém o dado do cartão e o dinhe
 
 Não é parecer jurídico nem avaliação de PCI. O credenciador, um avaliador de segurança e um advogado dão a palavra final. Arquitetura completa: [`Arquitetura-Pagamentos-PCI.md`](Arquitetura-Pagamentos-PCI.md).
 
-## 6. Editais e captação
+## 9. Editais e captação
 
 Conferido nas fontes em 14/12/2026. Prazo e regra mudam: a palavra final é do edital. O mesmo projeto serve a todos: um piloto da plataforma com organizações sociais, medido. O que muda é quem assina a proposta e o que o dinheiro paga.
 
@@ -305,7 +531,7 @@ Ordem sugerida: primeiro a incubadora ou o parque, que dá endereço, rede e a p
 
 **Onde procurar toda semana:** [Atlas do Fomento](https://www.atlasdofomento.com.br/editais-abertos) e [Capitaai, para startups](https://capitaai.com.br/editais-abertos/para-startup) e [Capitaai, para organizações sociais](https://capitaai.com.br/editais-abertos/para-ong) e [Capta, da ABCR](https://capta.org.br/fontes-de-financiamento/oportunidades/).
 
-## 7. Eventos para fazer rede
+## 10. Eventos para fazer rede
 
 Onde encontrar quem decide: o ecossistema do Sudoeste do Paraná, as prefeituras, quem cuida de organizações sociais e quem as financia. Datas conferidas em 14/12/2026; evento sem data anunciada aparece pelo mês da última edição.
 
@@ -328,7 +554,7 @@ Onde encontrar quem decide: o ecossistema do Sudoeste do Paraná, as prefeituras
 - Hub GovTech Paraná: já trabalha com seis municípios do Sudoeste.
 - Cooperativas de crédito da região: fundos sociais para as organizações parceiras.
 
-## 8. Orçamento
+## 11. Orçamento
 
 Nenhum valor desta seção é cotação. Os tetos vêm dos editais. As linhas de custo estão como "a cotar" de propósito: entram com orçamento real antes de qualquer proposta.
 
@@ -354,13 +580,13 @@ Nenhum valor desta seção é cotação. Os tetos vêm dos editais. As linhas de
 | Dedicação do founder | 3 | Founder | A cotar | Bolsa de Pesquisa em Pequena Empresa do PIPE, que exige dedicação exclusiva |
 | Primeiro papel ocupado por gente contratada | 5 | Founder | A cotar | Rodada |
 
-## 9. Próximos passos
+## 12. Próximos passos
 
 ### Esperando decisão do founder
 
 | Ação | Dono | Situação |
 |---|---|---|
-| Publicar esta entrega na main | Founder | Pendente |
+| Aprovar as metas de partida da validação do protótipo, antes da primeira sessão | Founder | Pendente |
 | Empresa: constituir uma sociedade, ou usar uma que já exista, para disputar edital | Founder | Pendente |
 | Escolher onde o projeto se instala: incubadora de Pato Branco, incubadora ou parque em São Paulo, ou os dois | Founder | Pendente |
 | Escolher a organização social do Sudoeste que assina o projeto social, se esse for o caminho | Founder | Pendente |
@@ -373,6 +599,7 @@ Nenhum valor desta seção é cotação. Os tetos vêm dos editais. As linhas de
 | Ação | Dono | Prazo |
 |---|---|---|
 | Decidir se vale a inscrição no Parque Tecnológico Santana de Parnaíba | Founder | 16/12/2026 |
+| Escrever as hipóteses, os critérios e o roteiro da validação do protótipo | QA | 21/12/2026 |
 | Escrever o desafio técnico em uma página: a pergunta, o risco e como saber se deu certo | Arquiteto | 05/01/2027 |
 | Falar com a incubadora de Pato Branco sobre vaga para não residente | Founder | 15/01/2027 |
 | Inscrição na Incubadora USP/IPEN | Founder | 20/01/2027 |
@@ -380,6 +607,8 @@ Nenhum valor desta seção é cotação. Os tetos vêm dos editais. As linhas de
 | Pedir o cadastro da empresa na FAPESP, que precisa de dois dias úteis de antecedência | Founder | 21/01/2027 |
 | Pré-proposta do PIPE Jornada Tecnológica | Founder | 26/01/2027 |
 | Atualizar a dependência com alerta de segurança | SRE | 15/01/2027 |
+| Doze convites aceitos e sessões de validação marcadas | Founder | 15/01/2027 |
+| Três primeiras sessões de validação, a tempo da pré-proposta do PIPE | Founder | 22/01/2027 |
 | Conferir os editais toda semana e atualizar este painel | Dados | Toda semana |
 
 ### Ações de 2027
@@ -387,17 +616,20 @@ Nenhum valor desta seção é cotação. Os tetos vêm dos editais. As linhas de
 | Ação | Dono | Prazo |
 |---|---|---|
 | Inscrição na aceleração do Hub GovTech Paraná, se o encaixe com prefeituras fizer sentido | Founder | 26/02/2027 |
+| Doze sessões de validação feitas | Founder | 26/02/2027 |
 | Conversa com a pró-reitoria de extensão de uma universidade em São Paulo e de uma no Paraná | Founder | 15/03/2027 |
+| Tabela de resultados da validação, lista de mudanças e cartas de intenção | Dados | 19/03/2027 |
 | Proposta completa do PIPE, se enquadrada | Founder | 29/03/2027 |
-| Porta da fase de fundação | Founder | 31/03/2027 |
+| Porta da fase de fundação: protótipo validado, ou o que muda antes do backend | Founder | 31/03/2027 |
 | Piloto com dado real | Dev | 30/06/2027 |
 | Primeira doação por maquininha conciliada | Dados | 30/09/2027 |
 | Sala de dados e rodada | Founder | 17/12/2027 |
 
-## 10. O que pode mudar este plano
+## 13. O que pode mudar este plano
 
 | Se acontecer | O que muda |
 |---|---|
+| A validação do protótipo não passar pelos critérios | O backend espera. Muda-se o produto ou o público, e as sessões se repetem antes da fase 3 |
 | O edital exigir dedicação ou tipo de empresa que hoje não existe | Troca do edital alvo para o PIPE Fase 1, sem prazo, ou espera pelo Tecnova |
 | A revisão fiscal reprovar a estimativa de incentivo | A fase de dados de verdade atrasa até a regra ser corrigida |
 | O nome não puder ser registrado | Troca de nome, que no código é uma linha |
@@ -405,8 +637,9 @@ Nenhum valor desta seção é cotação. Os tetos vêm dos editais. As linhas de
 | O Banco Central mudar a regra dos intermediários de pagamento | O desenho sem dinheiro na plataforma continua valendo; revisa-se a via do repasse dividido |
 | Entrar subvenção ou aluno antes do piloto | A fase de dados de verdade começa antes de a fundação terminar |
 
-## 11. Decisões que são do founder
+## 14. Decisões que são do founder
 
+- As metas de partida da validação e quem entra nas sessões.
 - A empresa: quando constituir, com que tipo e em que cidade.
 - O edital a disputar e a dedicação de horas que ele exige.
 - Quem assina cada proposta: a empresa, uma organização social parceira ou uma universidade.

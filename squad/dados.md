@@ -13,6 +13,7 @@ Cada decisão com um número, e cada número com fonte.
 
 - Os dados de exemplo (`apps/web/src/lib/mockData.ts`, `apps/api/src/mock/seed.ts`).
 - As métricas do piloto e os resultados-chave do `roadmap/roadmap.json`.
+- Os números de mercado (chave `mercado`) e a tabela de resultados da validação do protótipo.
 - A conciliação entre o que o provedor de pagamento liquidou e o que a plataforma registrou.
 - O cuidado com dado pessoal (LGPD) em qualquer relatório.
 

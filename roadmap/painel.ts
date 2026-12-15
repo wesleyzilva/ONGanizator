@@ -13,10 +13,13 @@ import {
   RAIZ,
   REPO,
   ROTULOS,
+  SITE,
+  acoesDoTema,
   conferenciaVencida,
   eventosEmOrdem,
   fmtData,
   fmtDiaMes,
+  fmtQuando,
   indiceDaFase,
   marcos,
   nomeDoDono,
@@ -68,7 +71,7 @@ const CSS = `
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--fonte-texto);font-size:16px;line-height:1.55}
-h1,h2,h3,h4{font-family:var(--fonte-titulo);line-height:1.2;margin:0;letter-spacing:-.01em}
+h1,h2,h3,h4,h5{font-family:var(--fonte-titulo);line-height:1.2;margin:0;letter-spacing:-.01em}
 p{margin:0}
 a{color:var(--marca-forte);text-underline-offset:2px}
 a:hover{color:var(--tinta)}
@@ -123,7 +126,7 @@ h1{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.15rem);font-weight:700}
 .legenda i.de-hoje{width:0;height:.9rem;border-left:2px dashed var(--tinta)}
 
 .abas{display:flex;gap:.25rem;overflow-x:auto;border-bottom:1px solid var(--linha-forte);margin-top:1.5rem}
-.abas button{border:0;background:transparent;font:inherit;font-family:var(--fonte-titulo);font-weight:600;font-size:.98rem;color:var(--tinta-2);padding:.65rem .8rem;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
+.abas button{border:0;background:transparent;font:inherit;font-family:var(--fonte-titulo);font-weight:600;font-size:.96rem;color:var(--tinta-2);padding:.65rem .68rem;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
 .abas button:hover{color:var(--tinta)}
 .abas button[aria-selected="true"]{color:var(--marca-forte);border-bottom-color:var(--marca)}
 
@@ -199,6 +202,50 @@ ul.lista li,ol.lista li{margin:.25rem 0}
 .vias{margin:.6rem 0 0;padding-left:1.3rem;max-width:85ch}
 .vias li{margin:.5rem 0}
 
+.regua{list-style:none;margin:.9rem 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--niveis),minmax(0,1fr));gap:.6rem}
+.regua li{background:#fff;border:1px solid var(--linha);border-radius:var(--raio-xl);padding:.8rem .9rem;display:flex;flex-direction:column;gap:.3rem}
+.regua li.nivel-feito{background:var(--marca-suave);border-color:var(--marca-suave-2)}
+.regua li.nivel-proximo{border:2px solid var(--marca)}
+.regua li.nivel-feito .chip{background:#fff}
+.regua .trl{font-family:var(--fonte-titulo);font-weight:700;color:var(--marca-forte);font-size:.88rem}
+.regua h4{font-size:.98rem}
+.regua p{font-size:.9rem;color:var(--tinta-2)}
+.regua .chip{align-self:flex-start;margin-top:auto}
+.passos{list-style:none;margin:.6rem 0 0;padding:0;counter-reset:passo}
+.passos li{counter-increment:passo;display:grid;grid-template-columns:1.6rem minmax(0,7fr) minmax(0,4fr);gap:.2rem 1.25rem;padding:.8rem 0;border-top:1px solid var(--linha)}
+.passos li::before{content:counter(passo);font-family:var(--fonte-titulo);font-weight:700;color:var(--marca-forte);font-size:1.05rem;line-height:1.3}
+.passos h4{font-size:1.02rem}
+.passos p{font-size:.95rem;margin-top:.15rem}
+.passos .sai{font-size:.9rem;color:var(--tinta-2);display:flex;flex-direction:column;gap:.35rem;align-items:flex-start}
+.porques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin-top:.8rem}
+.porque{background:#fff;border:1px solid var(--linha);border-radius:var(--raio-xl);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.6rem}
+.porque h4{font-size:1.08rem;color:var(--marca-forte)}
+.porque p{font-size:.95rem}
+.porque ul{margin:0;padding-left:1.1rem;font-size:.92rem}
+.porque li{margin:.35rem 0}
+.porque .ajuda{margin-top:auto;padding-top:.65rem;border-top:1px dashed var(--linha-forte)}
+.fonte-menor{font-size:.82rem;color:var(--tinta-2);margin-top:.15rem}
+table.serie td:first-child{min-width:13rem}
+table.serie td.valor{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+table.serie td.parcial{min-width:11rem}
+table.serie td.sem{color:var(--tinta-2);font-size:.9rem}
+.etapas{list-style:none;margin:.6rem 0 0;padding:0;counter-reset:etapa}
+.etapa{counter-increment:etapa;padding:1rem 0;border-top:1px solid var(--linha)}
+.etapa header{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem}
+.etapa header h4{font-size:1.08rem;margin-right:.3rem}
+.etapa header h4::before{content:counter(etapa) ". ";color:var(--marca-forte)}
+.etapa-corpo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem 1.5rem;margin-top:.6rem}
+.etapa-corpo h5{font-family:var(--fonte-texto);font-size:.82rem;font-weight:600;color:var(--tinta-2);letter-spacing:0;margin-bottom:.15rem}
+.etapa-corpo p{font-size:.95rem}
+.etapa-corpo .como-ajuda{background:var(--marca-suave);border-radius:var(--raio-lg);padding:.6rem .8rem;margin:-.1rem 0}
+.etapa-corpo .como-ajuda h5{color:var(--marca-escura)}
+a.chip.modulo{background:#fff;border-color:var(--marca);color:var(--marca-forte);text-decoration:none;font-weight:500}
+a.chip.modulo:hover{background:var(--marca-suave)}
+.chip.demo{background:var(--marca-suave);color:var(--marca-escura)}
+.chip.parte{background:var(--destaque-suave-2);color:var(--destaque-escura)}
+.chip.depois{background:var(--cinza-1);color:var(--tinta-2)}
+.chip.proximo{background:var(--marca);color:#fff}
+
 .desenhos tr.recomendado td{background:var(--marca-suave)}
 .desenhos tr.recomendado td:first-child{box-shadow:inset 3px 0 0 var(--marca);padding-left:.75rem}
 .rodape{margin:2.5rem 0 2rem;padding-top:1rem;border-top:1px solid var(--linha);color:var(--tinta-2);font-size:.86rem;display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;justify-content:space-between}
@@ -206,7 +253,9 @@ ul.lista li,ol.lista li{margin:.25rem 0}
 @media (max-width:860px){
   .topo{grid-template-columns:1fr}
   .acoes{grid-column:1;grid-row:auto;justify-content:flex-start}
-  .fase-corpo,.objetivo-okr,.duas{grid-template-columns:1fr}
+  .fase-corpo,.objetivo-okr,.duas,.regua,.porques,.etapa-corpo{grid-template-columns:1fr}
+  .passos li{grid-template-columns:1.6rem minmax(0,1fr)}
+  .passos .sai{grid-column:2}
   .revezamento{grid-template-columns:1fr}
   .revezamento li+li::before{left:1.2rem;top:-.55rem;transform:rotate(135deg)}
   .edital{grid-template-columns:1fr}
@@ -221,7 +270,15 @@ ul.lista li,ol.lista li{margin:.25rem 0}
   .aba,.com-abas .aba[hidden]{display:block !important;padding-top:.8rem}
   .faixa-rolagem{overflow:visible}
   .faixa-grade{min-width:0}
-  .edital,.objetivo-okr,.revezamento li,tr,.fase-corpo>div{break-inside:avoid}
+  .edital,.objetivo-okr,.revezamento li,tr,.fase-corpo>div,.regua li,.passos li,.porque,.etapa{break-inside:avoid}
+  .fase-corpo{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+  .objetivo-okr{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+  .duas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .porques,.etapa-corpo{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .passos li{grid-template-columns:1.6rem minmax(0,7fr) minmax(0,4fr)}
+  .passos .sai{grid-column:auto}
+  table.serie td:first-child,table.serie td.parcial{min-width:0}
+  table.serie td.valor{white-space:normal}
   h2,h3,h4,.fase header{break-after:avoid}
   .porta{break-before:avoid}
   a{color:inherit;text-decoration:none}
@@ -394,6 +451,142 @@ ${bloco.objetivos
   )
   .join('')}`;
 
+  const fonteLink = (f: { rotulo: string; url: string }) => `<a href="${esc(f.url)}">${esc(f.rotulo)}</a>`;
+  const telaLink = (onde: Dados) => `<a class="chip modulo" href="${SITE}${onde.rota}">${bi(onde.nome)}</a>`;
+  const lista = (itens: Bi[]) => `<ul class="lista">${itens.map((item) => `<li>${bi(item)}</li>`).join('')}</ul>`;
+  const conferido = (iso: string) => `${bi(R.conferido)} ${biFn((i) => fmtData(iso, i))}`;
+
+  // Aba: validação do protótipo
+  const validacao = dados.validacao;
+  const abaValidacao = `
+<h2>${bi(R.secao.validacao)}</h2>
+<p>${bi(validacao.resumo)}</p>
+<p>${bi(validacao.por_que)}</p>
+<h3>${bi(R.regua)}</h3>
+<ol class="regua" style="--niveis:${validacao.escala.niveis.length}">${validacao.escala.niveis
+    .map((nivel: Dados) => {
+      const situacao =
+        nivel.situacao === 'fase'
+          ? `<span class="chip a_fazer">${bi(R.fase)} ${indiceDaFase(dados, nivel.fase) + 1}</span>`
+          : chip(nivel.situacao, R.situacaoNivel[nivel.situacao as keyof typeof R.situacaoNivel]);
+      return `<li class="nivel-${nivel.situacao}"><span class="trl">TRL ${nivel.trl}</span><h4>${bi(nivel.nome)}</h4><p>${bi(nivel.aqui)}</p>${situacao}</li>`;
+    })
+    .join('')}</ol>
+<p class="nota" style="margin-top:.7rem">${bi(validacao.escala.nota)} ${bi(R.fontes)}: ${validacao.escala.fontes.map(fonteLink).join(', ')}, ${conferido(validacao.escala.conferido_em)}.</p>
+<h3>${bi(R.comoFazer)}</h3>
+<ol class="passos">${validacao.passos
+    .map(
+      (passo: Dados) =>
+        `<li><div><h4>${bi(passo.titulo)}</h4><p>${bi(passo.como)}</p></div><div class="sai"><span>${bi(R.sai)}: ${bi(passo.saida)}</span><span class="chip assina">${dono(passo.dono)}</span></div></li>`,
+    )
+    .join('')}</ol>
+<h3>${bi(R.tarefas)}</h3>
+${tabela(
+  '',
+  [R.publico, R.tarefa, R.tela],
+  validacao.tarefas.map((tarefa: Dados) => `<tr><td>${bi(tarefa.publico)}</td><td>${bi(tarefa.tarefa)}</td><td>${telaLink(tarefa)}</td></tr>`),
+)}
+<h3>${bi(R.criterios)}</h3>
+<p class="aviso">${bi(validacao.criterios.nota)}</p>
+${tabela(
+  '',
+  [R.criterio, R.meta],
+  validacao.criterios.itens.map((item: Dados) => `<tr><td>${bi(item.criterio)}</td><td><strong>${bi(item.meta)}</strong></td></tr>`),
+)}
+<div class="duas">
+  <div><h3>${bi(R.provas)}</h3>${lista(validacao.provas)}</div>
+  <div><h3>${bi(R.cuidados)}</h3>${lista(validacao.cuidados)}</div>
+</div>
+<h3>${bi(R.calendario)}</h3>
+${tabela(
+  '',
+  [R.prazo, R.acao, R.dono],
+  acoesDoTema(dados, 'validacao').map(
+    (item: Dados) => `<tr><td class="data"><time datetime="${item.prazo}">${biFn((i) => fmtData(item.prazo, i))}</time></td><td>${bi(item.acao)}</td><td>${dono(item.dono)}</td></tr>`,
+  ),
+)}`;
+
+  // Aba: por que importa e tamanho do mercado
+  const mercado = dados.mercado;
+  const ehNumero = (valor: Bi) => /^(R\$ )?\d/.test(valor.pt);
+  const abaMercado = `
+<h2>${bi(R.secao.mercado)}</h2>
+<p>${bi(mercado.resumo)}</p>
+<h3>${bi(R.porQueImporta)}</h3>
+<div class="porques">${mercado.porque
+    .map(
+      (bloco: Dados) =>
+        `<article class="porque"><h4>${bi(bloco.para)}</h4><p>${bi(bloco.argumento)}</p><ul>${bloco.fatos
+          .map((fato: Dados) => `<li>${bi(fato.texto)}<div class="fonte-menor">${fonteLink(fato.fonte)}</div></li>`)
+          .join('')}</ul><p class="ajuda">${bi(bloco.ajuda)}</p></article>`,
+    )
+    .join('')}</div>
+<h3>${bi(R.tresAnos)}</h3>
+${tabela(
+  'serie',
+  [R.indicador, ...mercado.serie.anos.map((ano: string) => (ano === '2026' ? mercado.serie.rotulo_2026 : { pt: ano, en: ano })), R.leitura],
+  mercado.serie.linhas.map(
+    (linha: Dados) =>
+      `<tr><td><strong>${bi(linha.indicador)}</strong><div class="fonte-menor">${fonteLink(linha.fonte)}, ${conferido(linha.conferido_em)}</div></td>${mercado.serie.anos
+        .map((ano: string) => `<td class="${ano === '2026' ? 'parcial' : ehNumero(linha.valores[ano]) ? 'valor' : 'sem'}">${bi(linha.valores[ano])}</td>`)
+        .join('')}<td>${bi(linha.leitura)}</td></tr>`,
+  ),
+)}
+<p class="aviso">${bi(mercado.serie.nota)}</p>
+<h3>${bi(mercado.seis_meses.titulo)}</h3>
+${tabela(
+  '',
+  [R.quandoEvento, R.oQueSaiu, R.oQueSignifica],
+  mercado.seis_meses.itens.map(
+    (item: Dados) =>
+      `<tr><td class="data">${biFn((i) => fmtQuando(item.quando, i))}</td><td>${bi(item.fato)}<div class="fonte-menor">${fonteLink(item.fonte)}</div></td><td>${bi(item.leitura)}</td></tr>`,
+  ),
+)}
+<h3>${bi(mercado.regras.titulo)}</h3>
+<ul class="lista">${mercado.regras.itens.map((item: Dados) => `<li>${bi(item.texto)}<div class="fonte-menor">${fonteLink(item.fonte)}</div></li>`).join('')}</ul>
+<h3>${bi(mercado.regiao.titulo)}</h3>
+${tabela(
+  '',
+  [R.estado, R.organizacoes, R.porMil, ...mercado.regiao.anos.map((ano: string) => ({ pt: R.repasses.pt.replace('{ano}', ano), en: R.repasses.en.replace('{ano}', ano) }))],
+  mercado.regiao.linhas.map(
+    (linha: Dados) =>
+      `<tr><td><strong>${bi(linha.lugar)}</strong></td><td class="num">${bi(linha.organizacoes)}</td><td class="num">${bi(linha.por_mil)}</td>${mercado.regiao.anos
+        .map((ano: string) => `<td class="num">${bi(linha.repasses[ano])}</td>`)
+        .join('')}</tr>`,
+  ),
+)}
+<p class="nota" style="margin-top:.7rem">${bi(mercado.regiao.nota)} ${bi(R.fontes)}: ${mercado.regiao.fontes.map(fonteLink).join(', ')}, ${conferido(mercado.regiao.conferido_em)}.</p>
+<h3>${bi(R.naoMedido)}</h3>
+${lista(mercado.nao_medido)}`;
+
+  // Aba: como funciona um edital e onde o produto entra
+  const jornada = dados.jornada_edital;
+  const abaJornada = `
+<h2>${bi(R.secao.jornada)}</h2>
+<p>${bi(jornada.resumo)}</p>
+<h3>${bi(R.tipos)}</h3>
+${tabela(
+  '',
+  [R.tipo, R.como],
+  jornada.tipos.map((tipo: Dados) => `<tr><td><strong>${bi(tipo.tipo)}</strong></td><td>${bi(tipo.como)}<div class="fonte-menor">${fonteLink(tipo.fonte)}</div></td></tr>`),
+)}
+<h3>${bi(R.caminho)}</h3>
+<p class="nota">${bi(jornada.nota)}</p>
+<ol class="etapas">${jornada.etapas
+    .map(
+      (etapa: Dados) => `<li class="etapa">
+  <header><h4>${bi(etapa.etapa)}</h4>${chip(etapa.situacao, R.situacaoEtapa[etapa.situacao as keyof typeof R.situacaoEtapa])}${etapa.onde.map(telaLink).join('')}</header>
+  <div class="etapa-corpo">
+    <div><h5>${bi(R.pedem)}</h5><p>${bi(etapa.pedem)}</p>${etapa.fonte ? `<div class="fonte-menor">${fonteLink(etapa.fonte)}</div>` : ''}</div>
+    <div><h5>${bi(R.trava)}</h5><p>${bi(etapa.trava)}</p></div>
+    <div class="como-ajuda"><h5>${bi(R.ajuda)}</h5><p>${bi(etapa.ajuda)}</p></div>
+  </div>
+</li>`,
+    )
+    .join('')}</ol>
+<p class="aviso">${bi(jornada.ainda_nao)}</p>
+<p class="nota">${bi(R.conferidoEm)} ${biFn((i) => fmtData(jornada.conferido_em, i))}.</p>`;
+
   // Aba: squad
   const abaSquad = `
 <h2>${bi(R.secao.squad)}</h2>
@@ -516,6 +709,9 @@ ${tabela('', [R.se, R.muda], dados.pode_mudar.map((m: Dados) => `<tr><td>${bi(m.
   const abas: { id: keyof typeof R.aba; html: string }[] = [
     { id: 'fases', html: abaFases },
     { id: 'okrs', html: abaOkrs },
+    { id: 'validacao', html: abaValidacao },
+    { id: 'mercado', html: abaMercado },
+    { id: 'jornada', html: abaJornada },
     { id: 'squad', html: abaSquad },
     { id: 'editais', html: abaEditais },
     { id: 'eventos', html: abaEventos },

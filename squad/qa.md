@@ -14,6 +14,7 @@ Provar que o que foi pedido foi entregue, e que o resto não mudou.
 - Os testes (`**/*.test.ts`, `tests/`) e as catracas.
 - A comparação das telas antes e depois: texto, imagem, 1280 px e 390 px.
 - Contraste de leitura, foco de teclado e os dois idiomas.
+- O roteiro e os critérios da validação do protótipo com gente de verdade (chave `validacao` do `roadmap/roadmap.json`), escritos antes da primeira sessão.
 
 ## Recebe
 

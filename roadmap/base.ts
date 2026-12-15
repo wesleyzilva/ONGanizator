@@ -13,6 +13,7 @@ export type Bi = Record<Idioma, string>;
 export const IDIOMAS: Idioma[] = ['pt', 'en'];
 export const RAIZ = join(__dirname, '..');
 export const REPO = 'https://github.com/wesleyzilva/ONGanizator';
+export const SITE = 'https://wesleyzilva.github.io/ONGanizator';
 export const FONTE = 'roadmap/roadmap.json';
 
 /** Dias depois dos quais um edital conferido aparece como "conferir de novo". */
@@ -87,6 +88,11 @@ export function fmtMes(anoMes: string, idioma: Idioma): string {
   return idioma === 'pt' ? `${nome}/${ano}` : `${nome} ${ano}`;
 }
 
+/** Fato com dia ('2026-11-04') ou só com mês ('2026-10'). */
+export function fmtQuando(iso: string, idioma: Idioma): string {
+  return iso.length === 7 ? fmtMes(iso, idioma) : fmtData(iso, idioma);
+}
+
 export function nomeDoMes(indice: number, idioma: Idioma): string {
   return MESES[idioma][indice];
 }
@@ -147,9 +153,29 @@ export function marcos(dados: Dados): { data: string; rotulo: Bi; tipo: 'edital'
   return lista.sort((a, b) => a.data.localeCompare(b.data));
 }
 
+/** Ações dos próximos passos que pertencem a um tema, em ordem de prazo. */
+export function acoesDoTema(dados: Dados, tema: string): Dados[] {
+  return dados.proximos_passos
+    .flatMap((grupo: Dados) => grupo.itens)
+    .filter((item: Dados) => item.tema === tema)
+    .sort((a: Dados, b: Dados) => String(a.prazo).localeCompare(String(b.prazo)));
+}
+
+/** Toda rota que tem página no site, como '/projetos/novo'. */
+export function rotasComPagina(pasta = join(RAIZ, 'apps', 'web', 'src', 'app'), prefixo = ''): string[] {
+  return readdirSync(pasta).flatMap((nome) => {
+    const caminho = join(pasta, nome);
+    if (statSync(caminho).isDirectory()) return rotasComPagina(caminho, `${prefixo}/${nome}`);
+    return nome === 'page.tsx' ? [prefixo || '/'] : [];
+  });
+}
+
 export const ROTULOS = {
   secao: {
     onde: { pt: 'Onde estamos', en: 'Where we are' },
+    mercado: { pt: 'Por que importa e tamanho do mercado', en: 'Why it matters and market size' },
+    jornada: { pt: 'Como funciona um edital e onde {oNome} entra', en: 'How a grant call works and where {nome} comes in' },
+    validacao: { pt: 'Protótipo com validação', en: 'Validated prototype' },
     squad: { pt: 'Squad', en: 'Squad' },
     okrs: { pt: 'OKRs', en: 'OKRs' },
     fases: { pt: 'Fases de execução e portas', en: 'Execution phases and gates' },
@@ -164,10 +190,13 @@ export const ROTULOS = {
   aba: {
     fases: { pt: 'Fases', en: 'Phases' },
     okrs: { pt: 'OKRs', en: 'OKRs' },
+    validacao: { pt: 'Validação', en: 'Validation' },
+    mercado: { pt: 'Mercado', en: 'Market' },
+    jornada: { pt: 'Como ajuda', en: 'How it helps' },
     squad: { pt: 'Squad', en: 'Squad' },
     editais: { pt: 'Editais', en: 'Grant calls' },
     eventos: { pt: 'Eventos', en: 'Events' },
-    pagamentos: { pt: 'Pagamentos e PCI', en: 'Payments and PCI' },
+    pagamentos: { pt: 'Pagamentos', en: 'Payments' },
     orcamento: { pt: 'Orçamento', en: 'Budget' },
     passos: { pt: 'Próximos passos', en: 'Next steps' },
   },
@@ -187,7 +216,7 @@ export const ROTULOS = {
   },
   proponente: {
     empresa: { pt: 'Empresa', en: 'Company' },
-    osc: { pt: 'Organização social', en: 'Social organisation' },
+    osc: { pt: 'Organização social', en: 'Social organization' },
     universidade: { pt: 'Universidade', en: 'University' },
     pessoa: { pt: 'Pessoa física', en: 'Individual' },
     ambiente: { pt: 'Parque ou incubadora', en: 'Park or incubator' },
@@ -200,6 +229,53 @@ export const ROTULOS = {
   uf: {
     BR: { pt: 'Nacional', en: 'National' },
   },
+  situacaoNivel: {
+    feito: { pt: 'Feito', en: 'Done' },
+    proximo: { pt: 'Próximo passo', en: 'Next step' },
+  },
+  situacaoEtapa: {
+    demo: { pt: 'Na demonstração', en: 'On the demo' },
+    parte: { pt: 'Em parte na demonstração', en: 'Partly on the demo' },
+    depois: { pt: 'Ainda não', en: 'Not yet' },
+  },
+  // Validação do protótipo
+  regua: { pt: 'Onde o protótipo está na régua', en: 'Where the prototype sits on the yardstick' },
+  nivel: { pt: 'Nível', en: 'Level' },
+  oQueE: { pt: 'O que é', en: 'What it is' },
+  aqui: { pt: 'Aqui', en: 'Here' },
+  comoFazer: { pt: 'Como fazer, passo a passo', en: 'How to do it, step by step' },
+  sai: { pt: 'O que sai', en: 'What comes out' },
+  tarefas: { pt: 'O que cada público faz na demonstração', en: 'What each audience does on the demo' },
+  publico: { pt: 'Público', en: 'Audience' },
+  tarefa: { pt: 'Tarefa', en: 'Task' },
+  tela: { pt: 'Tela', en: 'Screen' },
+  criterios: { pt: 'O que conta como validado', en: 'What counts as validated' },
+  criterio: { pt: 'Critério', en: 'Criterion' },
+  meta: { pt: 'Meta de partida', en: 'Starting target' },
+  provas: { pt: 'Prova que fica', en: 'Proof to keep' },
+  cuidados: { pt: 'Cuidados', en: 'Watch out for' },
+  calendario: { pt: 'Calendário da validação', en: 'Validation calendar' },
+  // Mercado
+  porQueImporta: { pt: 'Por que importa', en: 'Why it matters' },
+  tresAnos: { pt: 'Três anos em números', en: 'Three years in numbers' },
+  indicador: { pt: 'Indicador', en: 'Indicator' },
+  leitura: { pt: 'Leitura', en: 'Reading' },
+  oQueSaiu: { pt: 'O que saiu', en: 'What came out' },
+  oQueSignifica: { pt: 'O que significa', en: 'What it means' },
+  estado: { pt: 'Estado', en: 'State' },
+  organizacoes: { pt: 'Organizações', en: 'Organizations' },
+  porMil: { pt: 'Por mil habitantes', en: 'Per thousand inhabitants' },
+  repasses: { pt: 'Repasses de {ano}, em R$ milhões', en: 'Transfers in {ano}, R$ million' },
+  conferidoEm: { pt: 'Conferido em', en: 'Checked on' },
+  naoMedido: { pt: 'O que ainda não está medido', en: 'What is not measured yet' },
+  fontes: { pt: 'Fontes', en: 'Sources' },
+  // Jornada do edital
+  tipos: { pt: 'Tipos de edital', en: 'Kinds of grant call' },
+  tipo: { pt: 'Tipo', en: 'Kind' },
+  caminho: { pt: 'O caminho, etapa por etapa', en: 'The path, stage by stage' },
+  pedem: { pt: 'O que pedem', en: 'What they ask for' },
+  trava: { pt: 'Onde trava', en: 'Where it gets stuck' },
+  ajuda: { pt: 'Como {oNome} ajuda', en: 'How {nome} helps' },
   fase: { pt: 'Fase', en: 'Phase' },
   porta: { pt: 'Porta', en: 'Gate' },
   faseAtual: { pt: 'Fase atual', en: 'Current phase' },

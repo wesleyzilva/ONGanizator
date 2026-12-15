@@ -48,6 +48,574 @@
     }
   },
 
+  "validacao": {
+    "resumo": {
+      "pt": "Validar o protótipo é pôr gente de verdade para fazer tarefas de verdade na demonstração e guardar a prova do que aconteceu. É o próximo passo: vem antes do banco de dados e do backend, porque diz se vale construí-los.",
+      "en": "Validating the prototype means having real people do real tasks on the demo and keeping the proof of what happened. It is the next step: it comes before the database and the backend, because it tells us whether they are worth building."
+    },
+    "por_que": {
+      "pt": "Edital de inovação e investidor medem maturidade pelo que foi provado fora do laboratório. A demonstração prova que as funções existem e que as regras passam nos testes. Falta provar que elas resolvem o problema de quem usa.",
+      "en": "Innovation grant calls and investors measure maturity by what has been proven outside the lab. The demo proves that the features exist and that the rules pass their tests. What is still missing is proof that they solve the user's problem."
+    },
+    "escala": {
+      "nota": {
+        "pt": "A régua é a escala de maturidade tecnológica (TRL), de 1 a 9, usada nos editais da Finep. A posição {doNome} nela é leitura nossa, não classificação oficial: quem classifica é o avaliador de cada edital.",
+        "en": "The yardstick is the technology readiness level (TRL) scale, from 1 to 9, used in Finep grant calls. Where {nome} sits on it is our own reading, not an official rating: the evaluator of each call decides."
+      },
+      "fontes": [
+        { "rotulo": "Finep (TRL)", "url": "https://prppg.ufes.br/sites/prppg.ufes.br/files/field/anexo/anexo_5_nivel_de_maturidade.crdownload.pdf" },
+        { "rotulo": "Finep Inovadoc", "url": "https://www.inovacao.usp.br/wp-content/uploads/sites/300/2016/05/16_12_2022_Edital_Inova_Doc.pdf" }
+      ],
+      "conferido_em": "2026-12-14",
+      "niveis": [
+        {
+          "trl": 3,
+          "nome": { "pt": "Prova de conceito", "en": "Proof of concept" },
+          "aqui": { "pt": "A jornada inteira desenhada e navegável, da organização ao financiador.", "en": "The whole journey designed and clickable, from the organization to the funder." },
+          "situacao": "feito"
+        },
+        {
+          "trl": 4,
+          "nome": { "pt": "Validação em laboratório", "en": "Validation in the lab" },
+          "aqui": { "pt": "Demonstração no ar com dados de exemplo e regras de negócio com teste.", "en": "Live demo with sample data and business rules covered by tests." },
+          "situacao": "feito"
+        },
+        {
+          "trl": 5,
+          "nome": { "pt": "Validação em ambiente relevante", "en": "Validation in a relevant environment" },
+          "aqui": { "pt": "Organizações, financiadores e profissionais fazem tarefas reais na demonstração. É o protótipo com validação.", "en": "Organizations, funders and professionals do real tasks on the demo. This is the validated prototype." },
+          "situacao": "proximo"
+        },
+        {
+          "trl": 6,
+          "nome": { "pt": "Protótipo demonstrado em ambiente relevante", "en": "Prototype demonstrated in a relevant environment" },
+          "aqui": { "pt": "Piloto com os dados das próprias organizações.", "en": "Pilot with the organizations' own data." },
+          "situacao": "fase",
+          "fase": "f3"
+        },
+        {
+          "trl": 7,
+          "nome": { "pt": "Protótipo demonstrado em operação", "en": "Prototype demonstrated in operation" },
+          "aqui": { "pt": "Alguém paga, e a doação por cartão é conciliada de ponta a ponta.", "en": "Someone pays, and the card donation is reconciled end to end." },
+          "situacao": "fase",
+          "fase": "f4"
+        }
+      ]
+    },
+    "passos": [
+      {
+        "titulo": { "pt": "Escrever o que precisa ser verdade", "en": "Write down what has to be true" },
+        "como": { "pt": "Uma página com as três apostas mais arriscadas e o número que diz se cada uma passou. Critério escrito depois da conversa não vale.", "en": "One page with the three riskiest bets and the number that tells whether each one passed. A criterion written after the conversation does not count." },
+        "saida": { "pt": "Hipóteses e critérios no repositório", "en": "Hypotheses and criteria in the repository" },
+        "dono": "qa"
+      },
+      {
+        "titulo": { "pt": "Montar o roteiro de tarefas", "en": "Build the task script" },
+        "como": { "pt": "Para cada público, duas ou três tarefas que a demonstração já faz do começo ao fim. Tarefa é \"descubra o que falta para sua organização concorrer a um edital\", não \"clique em Diagnóstico\".", "en": "For each audience, two or three tasks the demo already handles from start to finish. A task is \"find out what your organization is missing to apply for a grant call\", not \"click Assessment\"." },
+        "saida": { "pt": "Roteiro de 45 minutos por público", "en": "A 45-minute script per audience" },
+        "dono": "qa"
+      },
+      {
+        "titulo": { "pt": "Convidar doze pessoas", "en": "Invite twelve people" },
+        "como": { "pt": "Cinco organizações do Sudoeste do Paraná, três financiadores (uma empresa do lucro real, um fundo social de cooperativa e uma fundação), dois contadores e dois advogados. É a composição do piloto, em tamanho menor.", "en": "Five organizations from Southwest Paraná, three funders (a company taxed on actual profit, a cooperative's social fund and a foundation), two accountants and two lawyers. It is the pilot's make-up, at a smaller size." },
+        "saida": { "pt": "Doze sessões marcadas", "en": "Twelve sessions booked" },
+        "dono": "founder"
+      },
+      {
+        "titulo": { "pt": "Conduzir as sessões", "en": "Run the sessions" },
+        "como": { "pt": "A pessoa faz a tarefa na própria tela e fala em voz alta. Quem conduz não explica a tela nem corrige: olha e anota onde ela parou. No fim, três perguntas: o que confundiu, o que falta e o que precisaria ser verdade para usar.", "en": "The person does the task on their own screen and thinks out loud. Whoever runs the session does not explain the screen or correct them: they watch and note where the person got stuck. At the end, three questions: what was confusing, what is missing and what would have to be true for them to use it." },
+        "saida": { "pt": "Uma página por sessão, sem nome de pessoa", "en": "One page per session, with no personal names" },
+        "dono": "founder"
+      },
+      {
+        "titulo": { "pt": "Medir e decidir o que muda", "en": "Measure and decide what changes" },
+        "como": { "pt": "Somar o que aconteceu: quantos concluíram, em quanto tempo e onde travaram. O que travou três vezes vira mudança no produto.", "en": "Add up what happened: how many finished, how long it took and where they got stuck. Whatever blocked three people becomes a change in the product." },
+        "saida": { "pt": "Tabela de resultados e lista de mudanças", "en": "Results table and list of changes" },
+        "dono": "dados"
+      },
+      {
+        "titulo": { "pt": "Pedir o compromisso", "en": "Ask for the commitment" },
+        "como": { "pt": "A quem disse que usaria, pedir uma carta de intenção de uma página para entrar no piloto. Elogio não é prova; assinatura é.", "en": "Ask those who said they would use it for a one-page letter of intent to join the pilot. Praise is not proof; a signature is." },
+        "saida": { "pt": "Cartas de intenção assinadas", "en": "Signed letters of intent" },
+        "dono": "founder"
+      },
+      {
+        "titulo": { "pt": "Publicar a prova", "en": "Publish the proof" },
+        "como": { "pt": "Os números, a data e o que mudou vão para a página de investidores e para a proposta do edital. Depoimento, só com autorização por escrito.", "en": "The numbers, the date and what changed go to the investors page and into the grant proposal. Testimonials only with written permission." },
+        "saida": { "pt": "Seção de validação na página para investidores", "en": "Validation section on the investors page" },
+        "dono": "dev"
+      }
+    ],
+    "tarefas": [
+      {
+        "publico": { "pt": "Organização social", "en": "Social organization" },
+        "tarefa": { "pt": "Responder o diagnóstico com a situação real e dizer se o resultado é justo", "en": "Answer the assessment with their real situation and say whether the result is fair" },
+        "rota": "/diagnostico",
+        "nome": { "pt": "Diagnóstico", "en": "Assessment" }
+      },
+      {
+        "publico": { "pt": "Organização social", "en": "Social organization" },
+        "tarefa": { "pt": "Ler a lista de riscos e apontar o que já resolveu e o que não sabia", "en": "Read the risk list and point out what they have already fixed and what they did not know" },
+        "rota": "/risco",
+        "nome": { "pt": "Risco", "en": "Risk" }
+      },
+      {
+        "publico": { "pt": "Organização social", "en": "Social organization" },
+        "tarefa": { "pt": "Cadastrar um projeto de verdade: objetivos, metas, orçamento e marcos", "en": "Register a real project: objectives, targets, budget and milestones" },
+        "rota": "/projetos/novo",
+        "nome": { "pt": "Novo projeto", "en": "New project" }
+      },
+      {
+        "publico": { "pt": "Financiador", "en": "Funder" },
+        "tarefa": { "pt": "Abrir um projeto, o pacote de auditoria e a proposta de patrocínio, e dizer se servem como primeira triagem", "en": "Open a project, its audit package and its sponsorship proposal, and say whether they work as a first screening" },
+        "rota": "/projetos",
+        "nome": { "pt": "Projetos", "en": "Projects" }
+      },
+      {
+        "publico": { "pt": "Financiador", "en": "Funder" },
+        "tarefa": { "pt": "Simular o incentivo fiscal com os números da própria empresa", "en": "Simulate the tax incentive with their own company's numbers" },
+        "rota": "/captacao",
+        "nome": { "pt": "Incentivos Fiscais", "en": "Tax Incentives" }
+      },
+      {
+        "publico": { "pt": "Contador e advogado", "en": "Accountant and lawyer" },
+        "tarefa": { "pt": "Conferir cada regra da calculadora contra a lei e apontar o que está errado", "en": "Check each calculator rule against the law and point out what is wrong" },
+        "rota": "/captacao",
+        "nome": { "pt": "Incentivos Fiscais", "en": "Tax Incentives" }
+      },
+      {
+        "publico": { "pt": "Contador e advogado", "en": "Accountant and lawyer" },
+        "tarefa": { "pt": "Ler o relatório anual de um projeto e dizer se assinaria um parecer sobre ele", "en": "Read a project's annual report and say whether they would sign an opinion on it" },
+        "rota": "/projetos",
+        "nome": { "pt": "Projetos", "en": "Projects" }
+      }
+    ],
+    "criterios": {
+      "nota": {
+        "pt": "Metas de partida. O founder ajusta antes da primeira sessão, nunca depois.",
+        "en": "Starting targets. The founder adjusts them before the first session, never after."
+      },
+      "itens": [
+        { "criterio": { "pt": "Tarefa principal concluída sem ajuda", "en": "Main task completed without help" }, "meta": { "pt": "8 de cada 10 pessoas", "en": "8 out of 10 people" } },
+        { "criterio": { "pt": "Diagnóstico respondido do começo ao fim", "en": "Assessment answered from start to finish" }, "meta": { "pt": "Em até 20 minutos, na mediana", "en": "Within 20 minutes, at the median" } },
+        { "criterio": { "pt": "A organização reconhece a própria situação no resultado", "en": "The organization recognizes its own situation in the result" }, "meta": { "pt": "4 de 5 organizações, e cada uma cita uma ação que faria", "en": "4 out of 5 organizations, each naming one action it would take" } },
+        { "criterio": { "pt": "O financiador aceita o dossiê como primeira triagem", "en": "The funder accepts the dossier as a first screening" }, "meta": { "pt": "2 de 3 financiadores", "en": "2 out of 3 funders" } },
+        { "criterio": { "pt": "Regra fiscal conferida por profissional", "en": "Tax rule checked by a professional" }, "meta": { "pt": "Todas as regras da calculadora revistas, sem erro em aberto", "en": "Every calculator rule reviewed, with no error left open" } },
+        { "criterio": { "pt": "Compromisso assinado para o piloto", "en": "Signed commitment for the pilot" }, "meta": { "pt": "3 cartas de intenção", "en": "3 letters of intent" } }
+      ]
+    },
+    "provas": [
+      { "pt": "Cartas de intenção assinadas, guardadas fora do repositório público.", "en": "Signed letters of intent, kept outside the public repository." },
+      { "pt": "Uma página por sessão: público, tarefa, onde travou e o que pediu. Sem nome de pessoa.", "en": "One page per session: audience, task, where it got stuck and what was asked for. No personal names." },
+      { "pt": "Tabela de resultados: sessões feitas, tarefas concluídas, tempo e pontos de trava.", "en": "Results table: sessions held, tasks completed, time taken and sticking points." },
+      { "pt": "Lista do que mudou no produto por causa das sessões, com o endereço de cada mudança.", "en": "List of what changed in the product because of the sessions, with a link to each change." },
+      { "pt": "Autorização por escrito para cada depoimento que for a público.", "en": "Written permission for every testimonial that goes public." }
+    ],
+    "cuidados": [
+      { "pt": "A demonstração não guarda o que a pessoa digita: fechou a página, sumiu. Diga isso na abertura da sessão.", "en": "The demo does not keep what people type: close the page and it is gone. Say so at the start of the session." },
+      { "pt": "Proteção de dados: termo de consentimento simples, e só números na tabela de resultados.", "en": "Data protection: a simple consent form, and numbers only in the results table." },
+      { "pt": "Não prometa função que não existe. Os dados são de exemplo, e a calculadora é simulação até contador e advogado revisarem.", "en": "Do not promise a feature that does not exist. The data is sample data, and the calculator is a simulation until an accountant and a lawyer review it." },
+      { "pt": "Quem conduz não vende. Sessão em que o founder explica a tela mede o founder, não o produto.", "en": "Whoever runs the session does not sell. A session where the founder explains the screen measures the founder, not the product." },
+      { "pt": "Janeiro é mês de recesso em muita organização. Convide em dezembro, para sessões da segunda quinzena de janeiro em diante.", "en": "January is a holiday month for many organizations. Invite in December, for sessions from the second half of January onward." }
+    ]
+  },
+
+  "mercado": {
+    "resumo": {
+      "pt": "O dinheiro que passa pelo problema que {oNome} resolve é grande, cresceu nos últimos três anos e está cada vez mais digital. O que falta ao setor é confiança que se possa conferir.",
+      "en": "The money that flows through the problem {nome} solves is large, has grown over the last three years and is increasingly digital. What the sector lacks is trust that can be checked."
+    },
+    "porque": [
+      {
+        "id": "empresa",
+        "para": { "pt": "Para a empresa que doa ou patrocina", "en": "For the company that donates or sponsors" },
+        "argumento": {
+          "pt": "Empresa põe dinheiro em projeto social por reputação, por incentivo fiscal e por compromisso público. Nos três casos precisa mostrar para onde o dinheiro foi e o que resultou. Hoje isso é planilha, e-mail e PDF, uma organização de cada vez.",
+          "en": "Companies put money into social projects for reputation, for tax incentives and for public commitments. In all three cases they need to show where the money went and what came of it. Today that means spreadsheets, e-mail and PDFs, one organization at a time."
+        },
+        "fatos": [
+          {
+            "texto": { "pt": "As empresas, institutos e fundações da pesquisa BISC destinaram R$ 5,76 bilhões em 2025, e 59% das empresas pretendem aumentar em 2026.", "en": "The companies, institutes and foundations in the BISC survey committed R$ 5.76 billion in 2025, and 59% of the companies plan to increase in 2026." },
+            "fonte": { "rotulo": "Observatório do 3º Setor (BISC 2026)", "url": "https://observatorio3setor.org.br/pesquisa-bisc-2026-aponta-que-investimento-social-corporativo-movimentou-r-576-bilhoes-e-53-das-instituicoes-ampliaram-aportes/" }
+          },
+          {
+            "texto": { "pt": "R$ 1,62 bilhão desse total veio de leis de incentivo, que exigem projeto aprovado e prestação de contas.", "en": "R$ 1.62 billion of that total came through incentive laws, which require an approved project and accountability reports." },
+            "fonte": { "rotulo": "Observatório do 3º Setor (BISC 2026)", "url": "https://observatorio3setor.org.br/pesquisa-bisc-2026-aponta-que-investimento-social-corporativo-movimentou-r-576-bilhoes-e-53-das-instituicoes-ampliaram-aportes/" }
+          },
+          {
+            "texto": { "pt": "O relatório de sustentabilidade no padrão internacional ficou voluntário para companhia aberta em 2026. A partir de 01/01/2027, quem não divulgar precisa comunicar a decisão ao mercado.", "en": "Sustainability reporting under the international standard became voluntary for listed companies in 2026. From 1 Jan 2027, those that do not report must tell the market about that decision." },
+            "fonte": { "rotulo": "Mayer Brown (CVM 244)", "url": "https://www.mayerbrown.com/pt/insights/publications/2026/06/copy-of-cvm-torna-facultativa-a-divulgacao-de-reportes-financeiros-relacionados-a-sustentabilidade-ifrs-s1-e-s2-para-as-companhias-abertas" }
+          }
+        ],
+        "ajuda": {
+          "pt": "{ONome} entrega o dossiê da organização antes do aporte, a simulação do incentivo, a trilha do que foi feito com o dinheiro e o relatório pronto para o balanço social.",
+          "en": "{nome} delivers the organization's dossier before the money goes in, the incentive simulation, the trail of what was done with the money and the report ready for the company's social accounts."
+        }
+      },
+      {
+        "id": "organizacao",
+        "para": { "pt": "Para a organização social", "en": "For the social organization" },
+        "argumento": {
+          "pt": "Quase todo edital pede as mesmas três coisas: documento em dia, projeto com meta e orçamento, e prestação de contas. Nossa aposta, a conferir na validação: a organização pequena trava mais no documento e no formulário do que na causa.",
+          "en": "Almost every grant call asks for the same three things: paperwork in order, a project with targets and a budget, and accountability reports. Our bet, to be checked in the validation: small organizations get stuck on paperwork and forms more than on the cause."
+        },
+        "fatos": [
+          {
+            "texto": { "pt": "Em 2024, 9.693 organizações receberam repasse federal, de 917.647 existentes: perto de 1 em cada 100 (conta nossa, com os dois números do Ipea).", "en": "In 2024, 9,693 organizations received federal transfers, out of 917,647 in existence: close to 1 in 100 (our arithmetic, from the two Ipea figures)." },
+            "fonte": { "rotulo": "Ipea, Perfil das OSCs 2016-2025, cap. 11", "url": "https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-transferenciasosc.html" }
+          },
+          {
+            "texto": { "pt": "Entre quem doa, 81% dizem que a confiança na organização pesa na decisão, 49% já desistiram de uma doação depois de notícia negativa e só 30% acham que a maioria das organizações é confiável.", "en": "Among donors, 81% say trust in the organization weighs on the decision, 49% have dropped a donation after negative news and only 30% think most organizations are trustworthy." },
+            "fonte": { "rotulo": "Nossa Causa (Pesquisa Doação Brasil 2024)", "url": "https://nossacausa.com/2026/12/dia-de-doar-mobiliza-brasileiros-em-apoio-a-causas-sociais" }
+          },
+          {
+            "texto": { "pt": "Uma em cada três organizações usa IA generativa e 39% guardam arquivos na nuvem, mas só 31% treinaram a equipe em proteção de dados.", "en": "One in three organizations uses generative AI and 39% keep files in the cloud, but only 31% trained their team in data protection." },
+            "fonte": { "rotulo": "Cetic.br, TIC Organizações Sem Fins Lucrativos 2025", "url": "https://cetic.br/pt/noticia/um-terco-das-organizacoes-sem-fins-de-lucro-no-brasil-ja-usa-ia-generativa-aponta-pesquisa-do-cetic-br/" }
+          }
+        ],
+        "ajuda": {
+          "pt": "{ONome} mostra o que falta antes de o edital abrir, guia a escrita do projeto no formato que os editais pedem e junta evidência e relatório enquanto o projeto acontece, não na véspera da prestação de contas.",
+          "en": "{nome} shows what is missing before the call opens, guides the project write-up in the format calls ask for, and gathers evidence and reports while the project is running, not the night before the accountability deadline."
+        }
+      },
+      {
+        "id": "investidor",
+        "para": { "pt": "Para quem investe {noNome}", "en": "For those who invest in {nome}" },
+        "argumento": {
+          "pt": "O dinheiro existe, cresceu nos últimos três anos e o setor está adotando tecnologia. O risco não é de demanda: é de confiança e de execução. O roadmap ataca os dois em ordem, com uma porta de decisão por fase.",
+          "en": "The money is there, it has grown over the last three years and the sector is adopting technology. The risk is not demand: it is trust and execution. The roadmap tackles both in order, with a decision gate per phase."
+        },
+        "fatos": [
+          {
+            "texto": { "pt": "A Lei Rouanet bateu recorde três anos seguidos: R$ 2,35 bilhões em 2023, R$ 3,04 bilhões em 2024 e R$ 3,41 bilhões em 2025.", "en": "The Rouanet culture incentive law set a record three years running: R$ 2.35 billion in 2023, R$ 3.04 billion in 2024 and R$ 3.41 billion in 2025." },
+            "fonte": { "rotulo": "Agência Gov (Ministério da Cultura)", "url": "https://agenciagov.ebc.com.br/noticias/202601/lei-rouanet-alcanca-r-3-41-bilhoes-em-captacao-e-consolida-politica-de-nacionalizacao-do-incentivo-cultural" }
+          },
+          {
+            "texto": { "pt": "As doações de pessoas físicas somaram R$ 24,3 bilhões em 2024, contra R$ 14,8 bilhões em 2022, em valores corrigidos.", "en": "Donations from individuals reached R$ 24.3 billion in 2024, against R$ 14.8 billion in 2022, in inflation-adjusted values." },
+            "fonte": { "rotulo": "Forbes Brasil (Pesquisa Doação Brasil 2024)", "url": "https://forbes.com.br/forbes-money/2026/08/paula-fabiani-familias-ricas-filantropia-brasil-fundos-emergenciais/" }
+          },
+          {
+            "texto": { "pt": "O país tinha 917.647 organizações da sociedade civil em 2024, e o número cresce todo ano desde 2010.", "en": "Brazil had 917,647 civil society organizations in 2024, and the number has grown every year since 2010." },
+            "fonte": { "rotulo": "Ipea, Perfil das OSCs 2016-2025, cap. 12", "url": "https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-evolucaoquanti.html" }
+          },
+          {
+            "texto": { "pt": "As atividades do terceiro setor respondem por 4,27% do PIB, segundo estudo da Fipe publicado em 2023.", "en": "Third-sector activities account for 4.27% of GDP, according to a Fipe study published in 2023." },
+            "fonte": { "rotulo": "Mapa das OSCs (Fipe)", "url": "https://mapaosc.ipea.gov.br/post/164/estudo-analisa-a-importancia-do-terceiro-setor-para-o-pib" }
+          }
+        ],
+        "ajuda": {
+          "pt": "O que este painel ainda não diz é o tamanho em receita: ele depende do preço, que só o piloto e a fase 4 testam. Aqui está o tamanho do dinheiro e das organizações que passam pelo problema.",
+          "en": "What this panel does not yet say is the size in revenue: that depends on price, which only the pilot and phase 4 will test. What is here is the size of the money and of the organizations that live with the problem."
+        }
+      }
+    ],
+    "serie": {
+      "nota": {
+        "pt": "Cada linha vem de uma pesquisa diferente, com amostra própria. Os valores não se somam: parte do dinheiro das leis de incentivo também aparece no investimento social das empresas. O Ipea avisa que o Mapa conta, de propósito, mais organizações do que as que estão de fato em funcionamento.",
+        "en": "Each row comes from a different survey, with its own sample. The values do not add up: part of the incentive-law money also shows up in corporate social investment. Ipea notes that its map deliberately counts more organizations than those actually operating."
+      },
+      "anos": ["2023", "2024", "2025", "2026"],
+      "rotulo_2026": { "pt": "2026 até agora", "en": "2026 so far" },
+      "linhas": [
+        {
+          "indicador": { "pt": "Organizações da sociedade civil no país", "en": "Civil society organizations in Brazil" },
+          "valores": {
+            "2023": { "pt": "891.222", "en": "891,222" },
+            "2024": { "pt": "917.647", "en": "917,647" },
+            "2025": { "pt": "Não publicado", "en": "Not published" },
+            "2026": { "pt": "Base mensal até agosto, sem total divulgado", "en": "Monthly database up to August, no total released" }
+          },
+          "leitura": { "pt": "Cresce todo ano desde 2010; 3,0% em 2024.", "en": "Growing every year since 2010; 3.0% in 2024." },
+          "fonte": { "rotulo": "Ipea, Perfil das OSCs 2016-2025", "url": "https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-evolucaoquanti.html" },
+          "conferido_em": "2026-12-14"
+        },
+        {
+          "indicador": { "pt": "Repasses federais a organizações", "en": "Federal transfers to organizations" },
+          "valores": {
+            "2023": { "pt": "R$ 9,7 bi", "en": "R$ 9.7 bn" },
+            "2024": { "pt": "R$ 19,4 bi", "en": "R$ 19.4 bn" },
+            "2025": { "pt": "Não publicado", "en": "Not published" },
+            "2026": { "pt": "Não publicado", "en": "Not published" }
+          },
+          "leitura": { "pt": "Dobrou em 2024. A tabela do Ipea não diz se os valores estão corrigidos pela inflação.", "en": "Doubled in 2024. The Ipea table does not say whether the values are inflation-adjusted." },
+          "fonte": { "rotulo": "Ipea, Perfil das OSCs 2016-2025, tab. 11.1", "url": "https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-transferenciasosc.html" },
+          "conferido_em": "2026-12-14"
+        },
+        {
+          "indicador": { "pt": "Organizações que receberam repasse federal", "en": "Organizations that received federal transfers" },
+          "valores": {
+            "2023": { "pt": "5.230", "en": "5,230" },
+            "2024": { "pt": "9.693", "en": "9,693" },
+            "2025": { "pt": "Não publicado", "en": "Not published" },
+            "2026": { "pt": "Não publicado", "en": "Not published" }
+          },
+          "leitura": { "pt": "Perto de 1 em cada 100 organizações em 2024 (conta nossa).", "en": "Close to 1 in 100 organizations in 2024 (our arithmetic)." },
+          "fonte": { "rotulo": "Ipea, Perfil das OSCs 2016-2025, tab. 11.8", "url": "https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-transferenciasosc.html" },
+          "conferido_em": "2026-12-14"
+        },
+        {
+          "indicador": { "pt": "Lei Rouanet, valor captado", "en": "Rouanet culture law, amount raised" },
+          "valores": {
+            "2023": { "pt": "R$ 2,35 bi", "en": "R$ 2.35 bn" },
+            "2024": { "pt": "R$ 3,04 bi", "en": "R$ 3.04 bn" },
+            "2025": { "pt": "R$ 3,41 bi", "en": "R$ 3.41 bn" },
+            "2026": { "pt": "R$ 1,67 bi de janeiro a outubro, 3,5% acima do mesmo período de 2025", "en": "R$ 1.67 bn from January to October, 3.5% above the same period of 2025" }
+          },
+          "leitura": { "pt": "Três recordes seguidos.", "en": "Three records in a row." },
+          "fonte": { "rotulo": "Agência Gov (Ministério da Cultura)", "url": "https://agenciagov.ebc.com.br/noticias/202601/lei-rouanet-alcanca-r-3-41-bilhoes-em-captacao-e-consolida-politica-de-nacionalizacao-do-incentivo-cultural" },
+          "conferido_em": "2026-12-14"
+        },
+        {
+          "indicador": { "pt": "Lei de Incentivo ao Esporte, valor captado", "en": "Sports incentive law, amount raised" },
+          "valores": {
+            "2023": { "pt": "Não conferido", "en": "Not checked" },
+            "2024": { "pt": "R$ 1,06 bi", "en": "R$ 1.06 bn" },
+            "2025": { "pt": "R$ 1,36 bi", "en": "R$ 1.36 bn" },
+            "2026": { "pt": "Não conferido", "en": "Not checked" }
+          },
+          "leitura": { "pt": "A lei, que precisava ser renovada, virou permanente em 2025.", "en": "The law, which used to need renewal, became permanent in 2025." },
+          "fonte": { "rotulo": "Ministério do Esporte", "url": "https://www.gov.br/esporte/pt-br/noticias-e-conteudos/esporte/comissao-do-esporte-homenageia-empresas-que-mais-investiram-no-esporte-brasileiro-em-2025" },
+          "conferido_em": "2026-12-14"
+        },
+        {
+          "indicador": { "pt": "Investimento social das empresas (pesquisa BISC, anual)", "en": "Corporate social investment (BISC survey, yearly)" },
+          "valores": {
+            "2023": { "pt": "Não conferido", "en": "Not checked" },
+            "2024": { "pt": "R$ 6,2 bi", "en": "R$ 6.2 bn" },
+            "2025": { "pt": "R$ 5,76 bi", "en": "R$ 5.76 bn" },
+            "2026": { "pt": "59% das empresas pretendem aumentar", "en": "59% of companies plan to increase" }
+          },
+          "leitura": { "pt": "Recuou depois do pico de 2024, mas 53% das organizações ampliaram os aportes.", "en": "Fell back after the 2024 peak, but 53% of the organizations increased what they put in." },
+          "fonte": { "rotulo": "Comunitas, BISC 2026", "url": "https://comunitas.org.br/publicacao/bisc-2026-edicao-completa/" },
+          "conferido_em": "2026-12-14"
+        },
+        {
+          "indicador": { "pt": "Investimento social privado (Censo GIFE, a cada dois anos)", "en": "Private social investment (GIFE census, every two years)" },
+          "valores": {
+            "2023": { "pt": "Sem edição (2022: R$ 4,8 bi)", "en": "No edition (2022: R$ 4.8 bn)" },
+            "2024": { "pt": "R$ 5,8 bi", "en": "R$ 5.8 bn" },
+            "2025": { "pt": "Sem edição", "en": "No edition" },
+            "2026": { "pt": "Próxima edição ainda não publicada", "en": "Next edition not yet published" }
+          },
+          "leitura": { "pt": "Segundo maior valor da série. R$ 1,3 bilhão foi direto para organizações, um recorde.", "en": "Second-highest value in the series. R$ 1.3 billion went straight to organizations, a record." },
+          "fonte": { "rotulo": "GIFE, Censo 2024-2025", "url": "https://sinapse.gife.org.br/dlm_file/sumario-executivo-censo-gife-2024-2025/" },
+          "conferido_em": "2026-12-14"
+        },
+        {
+          "indicador": { "pt": "Doações de pessoas físicas (Pesquisa Doação Brasil, a cada dois anos)", "en": "Donations from individuals (Brazil Giving survey, every two years)" },
+          "valores": {
+            "2023": { "pt": "Sem edição (2022: R$ 14,8 bi, corrigido)", "en": "No edition (2022: R$ 14.8 bn, adjusted)" },
+            "2024": { "pt": "R$ 24,3 bi", "en": "R$ 24.3 bn" },
+            "2025": { "pt": "Sem edição", "en": "No edition" },
+            "2026": { "pt": "Próxima edição ainda não publicada", "en": "Next edition not yet published" }
+          },
+          "leitura": { "pt": "Maior volume da série. A doação mediana por pessoa subiu de R$ 300 para R$ 480.", "en": "Highest volume in the series. The median donation per person rose from R$ 300 to R$ 480." },
+          "fonte": { "rotulo": "IDIS, Pesquisa Doação Brasil 2024", "url": "https://www.idis.org.br/wp-content/uploads/2025/08/InfograficoDigital_PDB_2024.pdf" },
+          "conferido_em": "2026-12-14"
+        }
+      ]
+    },
+    "seis_meses": {
+      "titulo": { "pt": "Últimos seis meses: junho a dezembro de 2026", "en": "Last six months: June to December 2026" },
+      "itens": [
+        {
+          "quando": "2026-11-04",
+          "fato": { "pt": "De janeiro a outubro, a Lei Rouanet captou R$ 1,67 bilhão, 3,5% acima do mesmo período de 2025, e recebeu 25.650 propostas, o maior número desde 1991.", "en": "From January to October, the Rouanet law raised R$ 1.67 billion, 3.5% above the same period of 2025, and received 25,650 proposals, the highest number since 1991." },
+          "leitura": { "pt": "Mais projeto disputando o mesmo patrocinador. Quem prova resultado sai na frente.", "en": "More projects competing for the same sponsor. Those who can prove results get ahead." },
+          "fonte": { "rotulo": "Gazeta do Povo (Ministério da Cultura)", "url": "https://www.gazetadopovo.com.br/republica/lei-rouanet-registra-recorde-de-propostas-e-capta-r-167-bilhao-em-2026/" }
+        },
+        {
+          "quando": "2026-10",
+          "fato": { "pt": "O BISC 2026 mostrou R$ 5,76 bilhões de investimento social das empresas em 2025. Institutos e fundações responderam por R$ 2,34 bilhões, e 59% das empresas pretendem aumentar em 2026.", "en": "BISC 2026 showed R$ 5.76 billion in corporate social investment in 2025. Institutes and foundations accounted for R$ 2.34 billion, and 59% of companies plan to increase in 2026." },
+          "leitura": { "pt": "O dinheiro das empresas estabilizou em patamar alto e ficou mais seletivo.", "en": "Corporate money has settled at a high level and become more selective." },
+          "fonte": { "rotulo": "Comunitas, BISC 2026", "url": "https://comunitas.org.br/publicacao/bisc-2026-edicao-completa/" }
+        },
+        {
+          "quando": "2026-08-28",
+          "fato": { "pt": "O BNDES abriu seleção pública de projetos para os Fundos dos Direitos do Idoso, com inscrição de 28/08 a 25/09 e fases de pré-qualificação, chancela do conselho e habilitação por documentos.", "en": "BNDES opened a public selection of projects for the Funds for the Rights of Older People, with applications from 28 Aug to 25 Sep and stages of pre-qualification, council endorsement and document clearance." },
+          "leitura": { "pt": "É o roteiro típico de um edital. Quem tem documento e projeto prontos passa das primeiras fases.", "en": "This is the typical path of a grant call. Those with paperwork and a project ready get past the first stages." },
+          "fonte": { "rotulo": "BNDES, Fundos dos Direitos do Idoso", "url": "https://www.bndes.gov.br/editalfundoidoso" }
+        },
+        {
+          "quando": "2026-07-07",
+          "fato": { "pt": "A pesquisa TIC Organizações Sem Fins Lucrativos 2025 saiu: 33% usam IA generativa, 39% guardam arquivos na nuvem (eram 21% em 2022), 66% receberam doação por Pix e 52% têm responsável pela proteção de dados (eram 29%).", "en": "The 2025 ICT survey of nonprofit organizations came out: 33% use generative AI, 39% keep files in the cloud (21% in 2022), 66% received donations through Pix instant payments and 52% have someone in charge of data protection (29% before)." },
+          "leitura": { "pt": "As organizações já estão no digital. Falta a ferramenta que junte governança, projeto e prestação de contas.", "en": "Organizations are already digital. What is missing is the tool that brings governance, projects and accountability together." },
+          "fonte": { "rotulo": "Cetic.br", "url": "https://cetic.br/pt/noticia/um-terco-das-organizacoes-sem-fins-de-lucro-no-brasil-ja-usa-ia-generativa-aponta-pesquisa-do-cetic-br/" }
+        }
+      ]
+    },
+    "regras": {
+      "titulo": { "pt": "Regras que mudaram em 2025 e 2026", "en": "Rules that changed in 2025 and 2026" },
+      "itens": [
+        {
+          "texto": { "pt": "A Lei Complementar 227/2026 regulamentou a imunidade do imposto sobre doações para organizações sem fins lucrativos de relevância pública e social. A imunidade vale a partir do protocolo da declaração de que a organização cumpre os requisitos: documento em dia passou a valer dinheiro.", "en": "Complementary Law 227/2026 regulated the donation-tax immunity for nonprofit organizations of public and social relevance. The immunity applies from the filing of the declaration that the organization meets the requirements: paperwork in order now has a cash value." },
+          "fonte": { "rotulo": "Oliveira, Augusto, Maaze Advogados", "url": "https://www.oam.adv.br/2026/03/reforma-tributaria-nao-ataca-imunidades-mas-preocupa-terceiro-setor/" }
+        },
+        {
+          "texto": { "pt": "A reforma tributária manteve as imunidades, mas trouxe obrigações formais novas já em 2026, inclusive para quem é imune.", "en": "The tax reform kept the immunities but brought new formal obligations as early as 2026, even for immune organizations." },
+          "fonte": { "rotulo": "DDSA Advogados", "url": "https://ddsa.com.br/reforma-tributaria-amplia-obrigacoes-para-o-terceiro-setor/" }
+        },
+        {
+          "texto": { "pt": "A Resolução CVM 244, de 29/05/2026, tornou voluntário o relatório de sustentabilidade no padrão internacional. A partir de 01/01/2027, a companhia aberta que não divulgar comunica a decisão ao mercado.", "en": "CVM Resolution 244, of 29 May 2026, made sustainability reporting under the international standard voluntary. From 1 Jan 2027, a listed company that does not report must tell the market." },
+          "fonte": { "rotulo": "CVM", "url": "https://www.gov.br/cvm/pt-br/assuntos/noticias/2026/cvm-altera-resolucao-193-para-revogar-obrigatoriedade-da-divulgacao-de-informacoes-financeiras-relacionadas-a-sustentabilidade" }
+        },
+        {
+          "texto": { "pt": "A Lei de Incentivo ao Esporte deixou de ter prazo de validade em 2025.", "en": "The sports incentive law stopped having an expiry date in 2025." },
+          "fonte": { "rotulo": "Ministério do Esporte, Relatório de Gestão 2025", "url": "https://www.gov.br/esporte/pt-br/acoes-e-programas-1/lei-de-incentivo-ao-esporte/transparencia/relatorio-gestao-2025-dppie.pdf/@@display-file/file" }
+        }
+      ]
+    },
+    "regiao": {
+      "titulo": { "pt": "Onde o piloto começa", "en": "Where the pilot starts" },
+      "nota": {
+        "pt": "Organizações em fevereiro de 2025 e repasses federais às organizações de cada estado, em milhões de reais. O número de Pato Branco e do Sudoeste está no Mapa das OSCs, por município, e ainda não foi conferido.",
+        "en": "Organizations as of February 2025 and federal transfers to each state's organizations, in millions of reais. The figure for Pato Branco and Southwest Paraná is in the Ipea map, by municipality, and has not been checked yet."
+      },
+      "linhas": [
+        { "lugar": { "pt": "Paraná", "en": "Paraná" }, "organizacoes": { "pt": "56.197", "en": "56,197" }, "por_mil": { "pt": "4,9", "en": "4.9" }, "repasses": { "2022": { "pt": "104,2", "en": "104.2" }, "2023": { "pt": "133,9", "en": "133.9" }, "2024": { "pt": "253,7", "en": "253.7" } } },
+        { "lugar": { "pt": "São Paulo", "en": "São Paulo" }, "organizacoes": { "pt": "186.100", "en": "186,100" }, "por_mil": { "pt": "4,2", "en": "4.2" }, "repasses": { "2022": { "pt": "3.316,0", "en": "3,316.0" }, "2023": { "pt": "2.860,9", "en": "2,860.9" }, "2024": { "pt": "6.867,3", "en": "6,867.3" } } }
+      ],
+      "anos": ["2022", "2023", "2024"],
+      "fontes": [
+        { "rotulo": "Ipea, Perfil das OSCs 2016-2025, tab. 4.1", "url": "https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-territorio.html" },
+        { "rotulo": "Ipea, Perfil das OSCs 2016-2025, tab. 11.2", "url": "https://bookdown.org/mosc_ipea/relatorio-estatistico-MOSC-2025/cap-transferenciasosc.html" }
+      ],
+      "conferido_em": "2026-12-14"
+    },
+    "nao_medido": [
+      { "pt": "Quanto as organizações gastam com software de gestão: não achamos número brasileiro. O tamanho do mercado em receita depende do preço, que a fase 4 testa.", "en": "How much organizations spend on management software: we found no Brazilian figure. The market size in revenue depends on price, which phase 4 will test." },
+      { "pt": "Investimento de impacto: o último número é de 2021, R$ 18,7 bilhões sob gestão. O estudo seguinte foi adiado para 2026 e não foi conferido.", "en": "Impact investing: the latest figure is from 2021, R$ 18.7 billion under management. The following study was postponed to 2026 and has not been checked." },
+      { "pt": "Doações de pessoas físicas em 2025 e o próximo Censo GIFE: ainda não publicados.", "en": "Donations from individuals in 2025 and the next GIFE census: not yet published." },
+      { "pt": "Organizações de Pato Branco e do Sudoeste do Paraná: a conferir no Mapa das OSCs antes das sessões de validação.", "en": "Organizations in Pato Branco and Southwest Paraná: to be checked on the Ipea map before the validation sessions." }
+    ]
+  },
+
+  "jornada_edital": {
+    "resumo": {
+      "pt": "Edital é a forma organizada de dar dinheiro a um projeto social: quem tem o recurso publica as regras, e a organização prova que cumpre. Muda quem paga; o roteiro quase não muda.",
+      "en": "A grant call is the organized way of giving money to a social project: whoever holds the funds publishes the rules, and the organization proves that it meets them. Who pays changes; the path hardly does."
+    },
+    "tipos": [
+      {
+        "tipo": { "pt": "Parceria com governo", "en": "Partnership with government" },
+        "como": { "pt": "O governo publica um chamamento público, uma comissão seleciona as propostas, e a organização escolhida apresenta plano de trabalho e documentos. Assina um termo de fomento, quando a ideia é da organização, ou de colaboração, quando é do governo. Depois recebe, executa e presta contas.", "en": "The government publishes a public call, a committee selects the proposals, and the chosen organization submits a work plan and documents. It signs a funding agreement when the idea is the organization's, or a collaboration agreement when it is the government's. Then it receives the money, carries out the work and reports on it." },
+        "fonte": { "rotulo": "Transferegov (Lei 13.019/2014)", "url": "https://www.gov.br/transferegov/pt-br/noticias/eventos/fntu/ixfntu/apresentacoes/evento-75-transferegov-para-organizacoes-da-sociedade-civil.pdf" }
+      },
+      {
+        "tipo": { "pt": "Lei de incentivo e fundos", "en": "Incentive laws and funds" },
+        "como": { "pt": "A ordem é outra. Primeiro o projeto é aprovado pelo ministério ou pelo conselho. Depois a organização procura empresas e pessoas que destinem parte do imposto, dentro de um prazo: na Lei do Esporte, até dois anos. Só então executa e presta contas.", "en": "The order is different. First the project is approved by the ministry or the council. Then the organization looks for companies and individuals willing to direct part of their tax, within a time limit: under the sports law, up to two years. Only then does it carry out the work and report on it." },
+        "fonte": { "rotulo": "Secom (Lei de Incentivo ao Esporte)", "url": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2025/janeiro/lei-de-incentivo-ao-esporte-ultrapassa-r-1-bilhao-na-captacao-de-recursos" }
+      },
+      {
+        "tipo": { "pt": "Edital privado", "en": "Private call" },
+        "como": { "pt": "Empresa, instituto ou fundação escreve a própria regra, mas o roteiro se repete: requisitos, inscrição, seleção, contrato, relatório e acompanhamento.", "en": "A company, institute or foundation writes its own rules, but the path repeats itself: requirements, application, selection, contract, reporting and follow-up." },
+        "fonte": { "rotulo": "Instituto Machado Meyer, Edital 2023-2024", "url": "https://www.machadomeyer.com.br/images/pdf_ms/Edital_2023-2024_Instituto_Machado_Meyer_v.pdf" }
+      }
+    ],
+    "etapas": [
+      {
+        "etapa": { "pt": "Estar em condição de concorrer", "en": "Being eligible to apply" },
+        "pedem": { "pt": "CNPJ ativo há pelo menos 1 ano para parceria com município, 2 com estado e 3 com a União. Certidões em dia, estatuto registrado, ata da diretoria atual e experiência no tema.", "en": "A tax registration active for at least 1 year for a partnership with a municipality, 2 with a state and 3 with the federal government. Clearance certificates in order, registered bylaws, the minutes electing the current board and experience in the field." },
+        "trava": { "pt": "Certidão vencida, estatuto desatualizado, diretoria sem ata. Costuma aparecer na véspera.", "en": "An expired certificate, outdated bylaws, a board with no minutes. It tends to show up the day before." },
+        "ajuda": { "pt": "O diagnóstico e o painel de risco mostram o que falta e a ação para resolver, antes de o edital abrir.", "en": "The assessment and the risk panel show what is missing and the action to fix it, before the call opens." },
+        "onde": [
+          { "rota": "/diagnostico", "nome": { "pt": "Diagnóstico", "en": "Assessment" } },
+          { "rota": "/risco", "nome": { "pt": "Risco", "en": "Risk" } }
+        ],
+        "situacao": "demo",
+        "fonte": { "rotulo": "Lei 13.019/2014, arts. 33 e 34", "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019compilado.htm" }
+      },
+      {
+        "etapa": { "pt": "Achar o edital que serve", "en": "Finding the call that fits" },
+        "pedem": { "pt": "Tema, território, porte e tipo de organização dentro da regra de cada edital.", "en": "Theme, territory, size and type of organization within each call's rules." },
+        "trava": { "pt": "Tempo gasto lendo edital que não serve.", "en": "Time spent reading calls that do not fit." },
+        "ajuda": { "pt": "O perfil da organização e do projeto (causa, objetivos da ONU, região e valor) fica pronto para comparar com o que o financiador procura, e o match já faz essa conta. A busca de editais abertos ainda não existe.", "en": "The profile of the organization and of the project (cause, UN goals, region and amount) is ready to compare with what the funder is looking for, and the match already does that sum. Searching open calls does not exist yet." },
+        "onde": [
+          { "rota": "/investidores", "nome": { "pt": "Financiadores", "en": "Funders" } },
+          { "rota": "/marketplace", "nome": { "pt": "Marketplace", "en": "Marketplace" } }
+        ],
+        "situacao": "parte"
+      },
+      {
+        "etapa": { "pt": "Escrever o projeto e o plano de trabalho", "en": "Writing the project and the work plan" },
+        "pedem": { "pt": "A realidade que o projeto muda, metas e atividades, previsão de receitas e despesas, como vai executar e como vai medir.", "en": "The reality the project will change, targets and activities, a forecast of income and expenses, how it will be carried out and how it will be measured." },
+        "trava": { "pt": "Meta sem número e orçamento que não fecha.", "en": "Targets with no number and a budget that does not add up." },
+        "ajuda": { "pt": "O cadastro de projeto pede exatamente isso em cinco passos: dados, objetivos, metas com indicador, orçamento por rubrica e marcos. A proposta de patrocínio sai montada.", "en": "The project form asks for exactly that in five steps: details, objectives, targets with an indicator, budget by line and milestones. The sponsorship proposal comes out assembled." },
+        "onde": [
+          { "rota": "/projetos/novo", "nome": { "pt": "Novo projeto", "en": "New project" } },
+          { "rota": "/projetos", "nome": { "pt": "Projetos", "en": "Projects" } }
+        ],
+        "situacao": "demo",
+        "fonte": { "rotulo": "Lei 13.019/2014, art. 22", "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019compilado.htm" }
+      },
+      {
+        "etapa": { "pt": "Passar pela seleção", "en": "Getting through selection" },
+        "pedem": { "pt": "Uma comissão avalia as propostas. Depois confere documentos e requisitos de quem foi escolhido.", "en": "A committee assesses the proposals. Then it checks the documents and requirements of those chosen." },
+        "trava": { "pt": "Documento espalhado, versão errada e falta de prova de experiência.", "en": "Scattered documents, the wrong version and no proof of experience." },
+        "ajuda": { "pt": "O pacote de auditoria reúne documentos, finanças, evidências e relatórios do projeto em um endereço só.", "en": "The audit package gathers the project's documents, finances, evidence and reports at a single address." },
+        "onde": [
+          { "rota": "/projetos", "nome": { "pt": "Projetos", "en": "Projects" } },
+          { "rota": "/organizacoes", "nome": { "pt": "Organizações", "en": "Organizations" } }
+        ],
+        "situacao": "demo"
+      },
+      {
+        "etapa": { "pt": "Assinar e receber", "en": "Signing and receiving" },
+        "pedem": { "pt": "Termo assinado e dinheiro em parcelas, ligadas a entregas.", "en": "A signed agreement and money in installments, tied to deliverables." },
+        "trava": { "pt": "Parcela retida por entrega sem comprovação.", "en": "An installment held back because a deliverable has no proof." },
+        "ajuda": { "pt": "Cada marco do projeto diz a entrega, a evidência exigida e o valor a liberar. {ONome} registra; não segura o dinheiro.", "en": "Each project milestone states the deliverable, the evidence required and the amount to release. {nome} records it; it does not hold the money." },
+        "onde": [
+          { "rota": "/projetos", "nome": { "pt": "Projetos", "en": "Projects" } }
+        ],
+        "situacao": "demo"
+      },
+      {
+        "etapa": { "pt": "Executar e mostrar", "en": "Delivering and showing" },
+        "pedem": { "pt": "Relatório periódico com indicadores e evidências, e acompanhamento do financiador.", "en": "Periodic reports with indicators and evidence, and follow-up by the funder." },
+        "trava": { "pt": "Evidência guardada no celular de alguém.", "en": "Evidence kept on someone's phone." },
+        "ajuda": { "pt": "Relatório periódico com indicadores, finanças e evidências, e painel de monitoramento para o financiador.", "en": "Periodic reports with indicators, finances and evidence, and a monitoring panel for the funder." },
+        "onde": [
+          { "rota": "/monitoramento", "nome": { "pt": "Monitoramento", "en": "Monitoring" } },
+          { "rota": "/impacto", "nome": { "pt": "Impacto & ESG", "en": "Impact & ESG" } }
+        ],
+        "situacao": "demo"
+      },
+      {
+        "etapa": { "pt": "Prestar contas", "en": "Reporting on the money" },
+        "pedem": { "pt": "Na parceria com governo, até 90 dias depois do fim, ou de cada ano. Documentos guardados por 10 anos. O que se olha primeiro é o resultado.", "en": "In a government partnership, within 90 days of the end, or of each year. Documents kept for 10 years. Results are what gets looked at first." },
+        "trava": { "pt": "Nota fiscal perdida e relatório refeito do zero para cada financiador.", "en": "A lost invoice and a report rebuilt from scratch for each funder." },
+        "ajuda": { "pt": "Trilha de auditoria, lançamentos com nota e recibo, e relatório anual consolidado, com lugar para o parecer do contador e do advogado.", "en": "An audit trail, entries with invoice and receipt, and a consolidated annual report, with room for the accountant's and the lawyer's opinions." },
+        "onde": [
+          { "rota": "/contabilidade", "nome": { "pt": "Contabilidade", "en": "Accounting" } },
+          { "rota": "/projetos", "nome": { "pt": "Projetos", "en": "Projects" } }
+        ],
+        "situacao": "demo",
+        "fonte": { "rotulo": "Lei 13.019/2014, arts. 6, 68 e 69", "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019compilado.htm" }
+      },
+      {
+        "etapa": { "pt": "Concorrer de novo", "en": "Applying again" },
+        "pedem": { "pt": "Histórico limpo. Conta rejeitada nos últimos 5 anos, ou julgada irregular por tribunal de contas nos últimos 8, impede nova parceria com governo.", "en": "A clean record. Accounts rejected in the last 5 years, or judged irregular by an audit court in the last 8, bar a new partnership with government." },
+        "trava": { "pt": "Começar do zero a cada edital.", "en": "Starting from scratch at every call." },
+        "ajuda": { "pt": "O histórico fica: selo de maturidade, projetos entregues e relatórios publicados servem para o próximo edital.", "en": "The record stays: the maturity seal, delivered projects and published reports serve the next call." },
+        "onde": [
+          { "rota": "/onboarding", "nome": { "pt": "Autodiagnóstico", "en": "Self-assessment" } },
+          { "rota": "/organizacoes", "nome": { "pt": "Organizações", "en": "Organizations" } }
+        ],
+        "situacao": "demo",
+        "fonte": { "rotulo": "Lei 13.019/2014, art. 39", "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019compilado.htm" }
+      }
+    ],
+    "nota": {
+      "pt": "O que pedem vem da lei e dos editais citados. Onde trava é hipótese nossa: as sessões de validação vão confirmar ou derrubar.",
+      "en": "What they ask for comes from the law and the calls cited. Where it gets stuck is our hypothesis: the validation sessions will confirm it or knock it down."
+    },
+    "ainda_nao": {
+      "pt": "O que {oNome} ainda não faz: não procura edital aberto, não envia proposta ao sistema do governo e não guarda documento de verdade. A demonstração usa dados de exemplo. Dado real entra na fase 3; integração com cadastro, certidões e assinatura digital, na fase 5.",
+      "en": "What {nome} does not do yet: it does not search open calls, does not submit proposals to the government system and does not store real documents. The demo uses sample data. Real data comes in phase 3; integration with company registry, certificates and digital signature, in phase 5."
+    },
+    "conferido_em": "2026-12-14"
+  },
+
   "squad": {
     "intro": {
       "pt": "Uma pessoa dirige uma squad de agentes de IA com cinco papéis fixos. O conhecimento de domínio fica em skills. As fichas são as mesmas para agente, aluno bolsista e contratado: a squad cresce sem mudar de desenho.",
@@ -169,11 +737,11 @@
         {
           "id": "O1",
           "tema": { "pt": "Dados de verdade", "en": "Real data" },
-          "objetivo": { "pt": "A jornada funciona de ponta a ponta com organizações reais", "en": "The journey works end to end with real organisations" },
+          "objetivo": { "pt": "A jornada funciona de ponta a ponta com organizações reais", "en": "The journey works end to end with real organizations" },
           "krs": [
-            { "texto": { "pt": "5 organizações, 2 fundações e 3 empresas doadoras usando com os próprios dados até 30/06/2027", "en": "5 organisations, 2 foundations and 3 donor companies using it with their own data by 30 Jun 2027" }, "situacao": "a_fazer" },
+            { "texto": { "pt": "5 organizações, 2 fundações e 3 empresas doadoras usando com os próprios dados até 30/06/2027", "en": "5 organizations, 2 foundations and 3 donor companies using it with their own data by 30 Jun 2027" }, "situacao": "a_fazer" },
             { "texto": { "pt": "Banco de dados, login real e política de privacidade no ar", "en": "Database, real login and privacy policy live" }, "situacao": "a_fazer" },
-            { "texto": { "pt": "4 indicadores medidos desde o primeiro dia: organizações ativas, projetos publicados, tempo da submissão ao match e documentos aprovados", "en": "4 indicators measured from day one: active organisations, published projects, time from submission to match, approved documents" }, "situacao": "a_fazer" }
+            { "texto": { "pt": "4 indicadores medidos desde o primeiro dia: organizações ativas, projetos publicados, tempo da submissão ao match e documentos aprovados", "en": "4 indicators measured from day one: active organizations, published projects, time from submission to match, approved documents" }, "situacao": "a_fazer" }
           ]
         },
         {
@@ -191,7 +759,7 @@
           "tema": { "pt": "Dinheiro e gente para a squad", "en": "Money and people for the squad" },
           "objetivo": { "pt": "O projeto deixa de depender de uma pessoa só", "en": "The project stops depending on a single person" },
           "krs": [
-            { "texto": { "pt": "1 subvenção contratada ou 1 aceleração concluída em 2027", "en": "1 grant signed or 1 acceleration programme completed in 2027" }, "situacao": "a_fazer" },
+            { "texto": { "pt": "1 subvenção contratada ou 1 aceleração concluída em 2027", "en": "1 grant signed or 1 acceleration program completed in 2027" }, "situacao": "a_fazer" },
             { "texto": { "pt": "2 alunos em papéis da squad, por bolsa ou por extensão, até 30/06/2027", "en": "2 students in squad roles, through a grant or university outreach, by 30 Jun 2027" }, "situacao": "a_fazer" },
             { "texto": { "pt": "10 conversas com investidores de impacto registradas, 2 delas em inglês", "en": "10 conversations with impact investors on record, 2 of them in English" }, "situacao": "a_fazer" }
           ]
@@ -211,12 +779,13 @@
         { "pt": "Telas em português e em inglês, com troca de idioma.", "en": "Screens in Portuguese and English, with a language switch." },
         { "pt": "Squad, arquitetura de pagamentos e este painel.", "en": "Squad, payments architecture and this panel." },
         { "pt": "Decisão da empresa e inscrição em incubadora ou parque.", "en": "Company decision and application to an incubator or tech park." },
-        { "pt": "Desafio técnico escrito em uma página e pré-proposta do PIPE.", "en": "Technical challenge written on one page, and the PIPE pre-proposal." }
+        { "pt": "Desafio técnico escrito em uma página e pré-proposta do PIPE.", "en": "Technical challenge written on one page, and the PIPE pre-proposal." },
+        { "pt": "Hipóteses, critérios e roteiro da validação do protótipo, e as três primeiras sessões.", "en": "Hypotheses, criteria and script for validating the prototype, and the first three sessions." }
       ],
       "papeis": {
         "arquiteto": { "pt": "Desenho dos idiomas e dos pagamentos; desafio técnico do edital.", "en": "Design for languages and payments; the technical challenge for the grant call." },
         "dev": { "pt": "Troca de idioma e textos das telas.", "en": "Language switch and screen texts." },
-        "qa": { "pt": "Conferência das telas nos dois idiomas.", "en": "Checking every screen in both languages." },
+        "qa": { "pt": "Conferência das telas nos dois idiomas; critérios e roteiro da validação.", "en": "Checking every screen in both languages; validation criteria and script." },
         "sre": { "pt": "Publicação dos dois idiomas; dependência com alerta de segurança.", "en": "Publishing both languages; the dependency with a security alert." },
         "dados": { "pt": "Definição dos quatro indicadores do piloto.", "en": "Definition of the four pilot indicators." }
       },
@@ -230,23 +799,24 @@
       "nome": { "pt": "Fundação", "en": "Foundation" },
       "inicio": "2027-02",
       "fim": "2027-03",
-      "objetivo": { "pt": "Tudo pronto para o piloto começar: gente, endereço, desenho do backend e organizações confirmadas.", "en": "Everything ready for the pilot to start: people, address, backend design and confirmed organisations." },
+      "objetivo": { "pt": "Tudo pronto para o piloto começar: gente, endereço, desenho do backend e organizações confirmadas.", "en": "Everything ready for the pilot to start: people, address, backend design and confirmed organizations." },
       "entregas": [
         { "pt": "As 30 páginas restantes montadas com os blocos; página para investidores.", "en": "The remaining 30 pages built with the blocks; a page for investors." },
         { "pt": "Proposta completa do PIPE, se a pré-proposta for enquadrada.", "en": "Full PIPE proposal, if the pre-proposal is accepted." },
         { "pt": "Entrada em incubadora ou parque; primeira conversa com universidade sobre alunos.", "en": "Admission to an incubator or tech park; first conversation with a university about students." },
-        { "pt": "Desenho do banco de dados, do login e da privacidade.", "en": "Design for the database, login and privacy." }
+        { "pt": "Desenho do banco de dados, do login e da privacidade.", "en": "Design for the database, login and privacy." },
+        { "pt": "Protótipo validado: doze sessões com organizações, financiadores e profissionais, e três cartas de intenção.", "en": "Validated prototype: twelve sessions with organizations, funders and professionals, and three letters of intent." }
       ],
       "papeis": {
         "arquiteto": { "pt": "Desenho do backend: banco, login, perfis e privacidade.", "en": "Backend design: database, login, profiles and privacy." },
         "dev": { "pt": "Páginas restantes nos blocos; blocos de formulário e de tabela.", "en": "Remaining pages on the blocks; form and table blocks." },
         "qa": { "pt": "Catraca das páginas em zero; roteiro de teste do piloto.", "en": "Page ratchet down to zero; pilot test script." },
         "sre": { "pt": "Escolha de hospedagem e de banco; custo mensal estimado.", "en": "Choice of hosting and database; estimated monthly cost." },
-        "dados": { "pt": "Modelo de dados do piloto e linha de base dos indicadores.", "en": "Pilot data model and baseline for the indicators." }
+        "dados": { "pt": "Modelo de dados do piloto, linha de base dos indicadores e tabela de resultados da validação.", "en": "Pilot data model, baseline for the indicators and the validation results table." }
       },
       "porta": {
         "data": "2027-03-31",
-        "texto": { "pt": "Proposta completa enviada, ou a decisão registrada de não enviar. Organizações do piloto confirmadas.", "en": "Full proposal submitted, or the recorded decision not to submit. Pilot organisations confirmed." }
+        "texto": { "pt": "Proposta completa enviada, ou a decisão registrada de não enviar. Protótipo validado pelos critérios, ou o registro do que muda antes do backend. Organizações do piloto confirmadas.", "en": "Full proposal submitted, or the recorded decision not to submit. Prototype validated against the criteria, or a record of what changes before the backend. Pilot organizations confirmed." }
       }
     },
     {
@@ -254,12 +824,12 @@
       "nome": { "pt": "Dados de verdade", "en": "Real data" },
       "inicio": "2027-04",
       "fim": "2027-06",
-      "objetivo": { "pt": "As organizações do piloto usam o produto com os próprios dados.", "en": "The pilot organisations use the product with their own data." },
+      "objetivo": { "pt": "As organizações do piloto usam o produto com os próprios dados.", "en": "The pilot organizations use the product with their own data." },
       "entregas": [
         { "pt": "Banco de dados, API em produção e login real.", "en": "Database, production API and real login." },
         { "pt": "LGPD: base legal, política de privacidade e acesso por perfil.", "en": "Data protection (LGPD): legal basis, privacy policy and access by profile." },
         { "pt": "Revisão fiscal por contador e advogado.", "en": "Tax review by an accountant and a lawyer." },
-        { "pt": "Piloto com 5 organizações, 2 fundações, 3 empresas doadoras, 2 advogados e 2 contadores.", "en": "Pilot with 5 organisations, 2 foundations, 3 donor companies, 2 lawyers and 2 accountants." }
+        { "pt": "Piloto com 5 organizações, 2 fundações, 3 empresas doadoras, 2 advogados e 2 contadores.", "en": "Pilot with 5 organizations, 2 foundations, 3 donor companies, 2 lawyers and 2 accountants." }
       ],
       "papeis": {
         "arquiteto": { "pt": "Revisão de segurança e de privacidade antes de entrar dado real.", "en": "Security and privacy review before real data comes in." },
@@ -313,7 +883,7 @@
         "arquiteto": { "pt": "Desenho das integrações e revisão anual da arquitetura.", "en": "Integration design and yearly architecture review." },
         "dev": { "pt": "Integrações e marca própria para fundações parceiras.", "en": "Integrations and white label for partner foundations." },
         "qa": { "pt": "Testes de regressão automáticos da jornada completa.", "en": "Automated regression tests for the full journey." },
-        "sre": { "pt": "Custo por organização e plano de capacidade.", "en": "Cost per organisation and capacity plan." },
+        "sre": { "pt": "Custo por organização e plano de capacidade.", "en": "Cost per organization and capacity plan." },
         "dados": { "pt": "Números da sala de dados, com fonte e data.", "en": "Data room numbers, with source and date." }
       },
       "porta": {
@@ -326,18 +896,18 @@
   "pagamentos": {
     "resumo": {
       "pt": "Para aceitar maquininha, a arquitetura certa mantém o dado do cartão e o dinheiro fora da plataforma. Assim o PCI fica com o provedor e com a organização, e a plataforma não precisa de autorização do Banco Central.",
-      "en": "To accept card terminals, the right architecture keeps card data and money out of the platform. PCI then sits with the provider and the organisation, and the platform needs no Central Bank licence."
+      "en": "To accept card terminals, the right architecture keeps card data and money out of the platform. PCI then sits with the provider and the organization, and the platform needs no Central Bank license."
     },
     "regras": [
       { "pt": "A maquininha é do provedor, certificada, e fala direto com ele.", "en": "The terminal belongs to the provider, is certified, and talks to the provider directly." },
-      { "pt": "Cada organização é a recebedora, com conta própria no provedor.", "en": "Each organisation is the payee, with its own account at the provider." },
+      { "pt": "Cada organização é a recebedora, com conta própria no provedor.", "en": "Each organization is the payee, with its own account at the provider." },
       { "pt": "A plataforma só manda o valor para a maquininha e recebe \"pago\" ou \"recusado\".", "en": "The platform only sends the amount to the terminal and gets back \"paid\" or \"declined\"." },
       { "pt": "A plataforma guarda o identificador do pagamento, nunca o número do cartão.", "en": "The platform stores the payment identifier, never the card number." }
     ],
     "desenhos": [
       {
         "nome": { "pt": "A. Maquininha solta", "en": "A. Stand-alone terminal" },
-        "como": { "pt": "A organização cobra na maquininha dela e lança a doação na plataforma.", "en": "The organisation charges on its own terminal and records the donation on the platform." },
+        "como": { "pt": "A organização cobra na maquininha dela e lança a doação na plataforma.", "en": "The organization charges on its own terminal and records the donation on the platform." },
         "dinheiro": { "pt": "Não passa pela plataforma", "en": "Does not go through the platform" },
         "veredito": { "pt": "Para o piloto", "en": "For the pilot" }
       },
@@ -356,7 +926,7 @@
     ],
     "radar": [
       {
-        "texto": { "pt": "PCI DSS 4.0.1 é a versão em uso. O questionário da organização depende do terminal: mais curto com criptografia ponto a ponto validada.", "en": "PCI DSS 4.0.1 is the version in use. The organisation's questionnaire depends on the terminal: shorter with validated point-to-point encryption." },
+        "texto": { "pt": "PCI DSS 4.0.1 é a versão em uso. O questionário da organização depende do terminal: mais curto com criptografia ponto a ponto validada.", "en": "PCI DSS 4.0.1 is the version in use. The organization's questionnaire depends on the terminal: shorter with validated point-to-point encryption." },
         "fonte": "https://trustedsec.com/blog/pci-p2pe-vs-e2ee-scoping-it-out"
       },
       {
@@ -378,7 +948,7 @@
   "editais": {
     "intro": {
       "pt": "Conferido nas fontes em 14/12/2026. Prazo e regra mudam: a palavra final é do edital. O mesmo projeto serve a todos: um piloto da plataforma com organizações sociais, medido. O que muda é quem assina a proposta e o que o dinheiro paga.",
-      "en": "Checked against the sources on 14 Dec 2026. Deadlines and rules change: the call text has the final word. The same project fits all of them: a measured pilot of the platform with social organisations. What changes is who signs the proposal and what the money pays for."
+      "en": "Checked against the sources on 14 Dec 2026. Deadlines and rules change: the call text has the final word. The same project fits all of them: a measured pilot of the platform with social organizations. What changes is who signs the proposal and what the money pays for."
     },
     "veiculos": [
       {
@@ -387,9 +957,9 @@
         "cuidado": { "pt": "Tem de ser sociedade com fins lucrativos, e alguns editais pedem que a empresa já exista meses antes do prazo. Constituir cedo.", "en": "It has to be a for-profit company, and some calls require it to exist months before the deadline. Set it up early." }
       },
       {
-        "quem": { "pt": "Organização social parceira", "en": "Partner social organisation" },
+        "quem": { "pt": "Organização social parceira", "en": "Partner social organization" },
         "acessa": { "pt": "Fundos sociais e investimento social privado: Itaipu, cooperativas de crédito, fundações.", "en": "Social funds and private social investment: Itaipu, credit unions, foundations." },
-        "cuidado": { "pt": "Edital social paga o fortalecimento da gestão da organização, com a plataforma como ferramenta; não paga produto de empresa. O código segue aberto, e o acordo entre a organização e a empresa é escrito e revisto por advogado.", "en": "A social call pays for strengthening the organisation's management, with the platform as the tool; it does not pay for a company's product. The code stays open, and the agreement between the organisation and the company is written down and reviewed by a lawyer." }
+        "cuidado": { "pt": "Edital social paga o fortalecimento da gestão da organização, com a plataforma como ferramenta; não paga produto de empresa. O código segue aberto, e o acordo entre a organização e a empresa é escrito e revisto por advogado.", "en": "A social call pays for strengthening the organization's management, with the platform as the tool; it does not pay for a company's product. The code stays open, and the agreement between the organization and the company is written down and reviewed by a lawyer." }
       },
       {
         "quem": { "pt": "Universidade", "en": "University" },
@@ -432,7 +1002,7 @@
             "situacao": "aguardando",
             "nota": {
               "pt": "Para entidade da área da cooperativa. Em 2024 o cadastro de projetos foi até 15 de outubro. O valor é pequeno: paga uma etapa do piloto dentro de uma organização, não a plataforma.",
-              "en": "For organisations in the credit union's area. In 2024 projects could be registered until 15 October. The amount is small: it pays for one stage of the pilot inside an organisation, not for the platform."
+              "en": "For organizations in the credit union's area. In 2024 projects could be registered until 15 October. The amount is small: it pays for one stage of the pilot inside an organization, not for the platform."
             },
             "fonte": { "rotulo": "Sicredi", "url": "https://www.sicredi.com.br/coop/soma/noticias/projetos-sociais/sicredi-entrega-recursos-do-fundo-social-para-entidades-de-pato-branco/" },
             "conferido_em": "2026-12-14"
@@ -447,7 +1017,7 @@
             "situacao": "confirmar",
             "nota": {
               "pt": "Pede entidade com CNPJ ativo. Conferir qual cooperativa atende o município da organização parceira e quando abre o edital de 2027.",
-              "en": "Requires an organisation with an active registration. Check which credit union serves the partner organisation's town and when the 2027 call opens."
+              "en": "Requires an organization with an active registration. Check which credit union serves the partner organization's town and when the 2027 call opens."
             },
             "fonte": { "rotulo": "Cresol", "url": "https://cresol.com.br/wp-content/uploads/2026/02/Edital-Fundo-Social-Cresol-Pioneira-2026-Assinado.pdf" },
             "conferido_em": "2026-12-14"
@@ -470,7 +1040,7 @@
             "situacao": "aberto",
             "nota": {
               "pt": "Aberto a startups de todo o Brasil com solução para a gestão pública. O primeiro ciclo durou quatro meses, com turmas presenciais e on-line. Em 2026 o Hub fez uma jornada com seis municípios do Sudoeste, com final em Pato Branco. O encaixe possível é a prestação de contas de parcerias entre prefeituras e organizações.",
-              "en": "Open to startups from all over Brazil with solutions for public administration. The first cycle lasted four months, with in-person and online classes. In 2026 the Hub ran a programme with six towns in the southwest, with the final in Pato Branco. The possible fit is accountability for partnerships between city governments and organisations."
+              "en": "Open to startups from all over Brazil with solutions for public administration. The first cycle lasted four months, with in-person and online classes. In 2026 the Hub ran a program with six towns in the southwest, with the final in Pato Branco. The possible fit is accountability for partnerships between city governments and organizations."
             },
             "fonte": { "rotulo": "Consecti", "url": "https://consecti.org.br/hub-govtech-parana-gradua-57-startups-no-primeiro-ciclo-do-seu-programa-de-aceleracao/" },
             "conferido_em": "2026-12-14"
@@ -532,7 +1102,7 @@
             "situacao": "aguardando",
             "nota": {
               "pt": "O edital de 2026 recebeu propostas até 20 de fevereiro. Não há data para 2027: olhar em janeiro. Organização contemplada no edital anterior ficou de fora da chamada seguinte.",
-              "en": "The 2026 call took proposals until 20 February. There is no date for 2027: look in January. Organisations funded in the previous call were excluded from the next one."
+              "en": "The 2026 call took proposals until 20 February. There is no date for 2027: look in January. Organizations funded in the previous call were excluded from the next one."
             },
             "fonte": { "rotulo": "Revista Especiais", "url": "https://revistaespeciais.com.br/noticia/5813/itaipu-abre-novo-edital-para-apoiar-projetos-de-organizacoes-sociais" },
             "conferido_em": "2026-12-14"
@@ -547,7 +1117,7 @@
             "situacao": "confirmar",
             "nota": {
               "pt": "Quem propõe precisa ter vínculo de emprego com instituição de ensino ou pesquisa sem fins lucrativos do Paraná. O caminho é um professor parceiro. Em dezembro de 2026 a página não listava chamada aberta para startups nem para organizações sociais.",
-              "en": "The applicant must be employed by a non-profit teaching or research institution in Paraná. The way in is a partner professor. In December 2026 the page listed no open call for startups or for social organisations."
+              "en": "The applicant must be employed by a non-profit teaching or research institution in Paraná. The way in is a partner professor. In December 2026 the page listed no open call for startups or for social organizations."
             },
             "fonte": { "rotulo": "Fundação Araucária", "url": "https://www.fappr.pr.gov.br/Programas-Abertos" },
             "conferido_em": "2026-12-14"
@@ -557,7 +1127,7 @@
             "orgao": "Secretaria da Ciência, Tecnologia e Ensino Superior do Paraná",
             "uf": "PR",
             "proponente": ["ambiente"],
-            "valor": { "pt": "R$ 25 milhões do Programa Arandu para 489 ambientes em 64 municípios", "en": "R$ 25 million from the Arandu programme for 489 environments in 64 municipalities" },
+            "valor": { "pt": "R$ 25 milhões do Programa Arandu para 489 ambientes em 64 municípios", "en": "R$ 25 million from the Arandu program for 489 environments in 64 municipalities" },
             "prazos": [],
             "situacao": "aguardando",
             "nota": {
@@ -615,7 +1185,7 @@
             "situacao": "aguardando",
             "nota": {
               "pt": "Para organizações de todo o país, em assistência social, educação, saúde e acesso a direitos. A edição de 2027 recebeu inscrições de 15/06 a 13/07/2026 e teve 671 propostas. Se o calendário se repetir, a próxima abre em junho de 2027.",
-              "en": "For organisations across the country, in social assistance, education, health and access to rights. The 2027 edition took applications from 15 Jun to 13 Jul 2026 and received 671 proposals. If the calendar repeats, the next one opens in June 2027."
+              "en": "For organizations across the country, in social assistance, education, health and access to rights. The 2027 edition took applications from 15 Jun to 13 Jul 2026 and received 671 proposals. If the calendar repeats, the next one opens in June 2027."
             },
             "fonte": { "rotulo": "Fundação Salvador Arena", "url": "https://www.papsfsa.com.br/" },
             "conferido_em": "2026-12-14"
@@ -660,7 +1230,7 @@
             "situacao": "continuo",
             "nota": {
               "pt": "Para o banco de dados e a hospedagem da fase de dados de verdade. Elegibilidade a conferir em cada programa; a escolha de nuvem não pode prender o produto a um fornecedor.",
-              "en": "For the database and hosting in the real-data phase. Eligibility to be checked per programme; the cloud choice must not lock the product into one vendor."
+              "en": "For the database and hosting in the real-data phase. Eligibility to be checked per program; the cloud choice must not lock the product into one vendor."
             },
             "fonte": { "rotulo": "Atlas do Fomento", "url": "https://www.atlasdofomento.com.br/editais-abertos" },
             "conferido_em": "2026-12-14"
@@ -763,7 +1333,7 @@
             "situacao": "aguardando",
             "nota": {
               "pt": "As duas últimas edições abriram inscrição em janeiro. O programa pede dupla de empreendedores e é voltado a jovens de baixa renda da cidade: conferir se o perfil se enquadra antes de contar com ele.",
-              "en": "The last two editions opened applications in January. The programme asks for a pair of founders and targets low-income young people in the city: check whether the profile fits before counting on it."
+              "en": "The last two editions opened applications in January. The program asks for a pair of founders and targets low-income young people in the city: check whether the profile fits before counting on it."
             },
             "fonte": { "rotulo": "Prefeitura de São Paulo", "url": "https://prefeitura.sp.gov.br/w/prefeitura-abre-inscri%C3%A7%C3%B5es-para-programa-de-acelera%C3%A7%C3%A3o-que-destina-r-52-mil-e-suporte-t%C3%A9cnico-a-neg%C3%B3cios-de-tecnologia" },
             "conferido_em": "2026-12-14"
@@ -794,7 +1364,7 @@
           "via": { "pt": "Extensão universitária", "en": "University outreach" },
           "como": {
             "pt": "Os cursos de graduação têm de cumprir ao menos 10% da carga horária em extensão (Resolução CNE/CES nº 7/2018). Um projeto em que alunos ajudam organizações sociais a pôr a casa em ordem com a plataforma serve à universidade, à organização e ao piloto. Não traz dinheiro; traz gente e uso real. A conversa é com a pró-reitoria de extensão.",
-            "en": "Undergraduate courses must devote at least 10% of their hours to outreach (CNE/CES Resolution 7/2018). A project in which students help social organisations get their house in order with the platform serves the university, the organisation and the pilot. It brings no money; it brings people and real use. The conversation is with the university's outreach office."
+            "en": "Undergraduate courses must devote at least 10% of their hours to outreach (CNE/CES Resolution 7/2018). A project in which students help social organizations get their house in order with the platform serves the university, the organization and the pilot. It brings no money; it brings people and real use. The conversation is with the university's outreach office."
           },
           "fonte": null
         }
@@ -815,7 +1385,7 @@
   "eventos": {
     "intro": {
       "pt": "Onde encontrar quem decide: o ecossistema do Sudoeste do Paraná, as prefeituras, quem cuida de organizações sociais e quem as financia. Datas conferidas em 14/12/2026; evento sem data anunciada aparece pelo mês da última edição.",
-      "en": "Where to meet the people who decide: the innovation community of southwest Paraná, city governments, those who run social organisations and those who fund them. Dates checked on 14 Dec 2026; events with no announced date are shown by the month of the last edition."
+      "en": "Where to meet the people who decide: the innovation community of southwest Paraná, city governments, those who run social organizations and those who fund them. Dates checked on 14 Dec 2026; events with no announced date are shown by the month of the last edition."
     },
     "itens": [
       {
@@ -846,7 +1416,7 @@
         "local": "Gramado, RS",
         "inicio": "2027-04-13",
         "fim": "2027-04-16",
-        "por_que": { "pt": "O principal encontro de gestão do terceiro setor, com cerca de 2 mil gestores de organizações: o cliente do produto.", "en": "The main third-sector management meeting, with about 2,000 organisation managers: the product's customer." },
+        "por_que": { "pt": "O principal encontro de gestão do terceiro setor, com cerca de 2 mil gestores de organizações: o cliente do produto.", "en": "The main third-sector management meeting, with about 2,000 organization managers: the product's customer." },
         "fonte": { "rotulo": "FIFE", "url": "https://fife.org.br/" }
       },
       {
@@ -862,7 +1432,7 @@
         "local": "São Paulo, SP",
         "inicio": "2027-06-28",
         "fim": "2027-06-29",
-        "por_que": { "pt": "Captadores de recursos de organizações de todo o país. Inscrição de R$ 800 a R$ 880 na pré-venda. Outra fonte fala em 26 a 29 de junho: conferir.", "en": "Fundraisers from organisations across the country. Registration costs R$ 800 to R$ 880 in pre-sale. Another source gives 26 to 29 June: check." },
+        "por_que": { "pt": "Captadores de recursos de organizações de todo o país. Inscrição de R$ 800 a R$ 880 na pré-venda. Outra fonte fala em 26 a 29 de junho: conferir.", "en": "Fundraisers from organizations across the country. Registration costs R$ 800 to R$ 880 in pre-sale. Another source gives 26 to 29 June: check." },
         "fonte": { "rotulo": "ABCR", "url": "https://relacionamento.captadores.org.br/inscreva-se-no-festival-abcr-2027" }
       },
       {
@@ -877,7 +1447,7 @@
         "nome": "Inventum",
         "local": "Pato Branco, PR",
         "previsao": "2027-11",
-        "por_que": { "pt": "A feira de ciência, tecnologia e inovação da cidade. Em 2026 foi de 4 a 8 de novembro, com entrada gratuita, prêmio de inovação e a final regional da jornada do Hub GovTech. É onde está todo o ecossistema do Sudoeste.", "en": "The city's science, technology and innovation fair. In 2026 it ran from 4 to 8 November, with free entry, an innovation award and the regional final of the Hub GovTech programme. It is where the whole southwest community is." },
+        "por_que": { "pt": "A feira de ciência, tecnologia e inovação da cidade. Em 2026 foi de 4 a 8 de novembro, com entrada gratuita, prêmio de inovação e a final regional da jornada do Hub GovTech. É onde está todo o ecossistema do Sudoeste.", "en": "The city's science, technology and innovation fair. In 2026 it ran from 4 to 8 November, with free entry, an innovation award and the regional final of the Hub GovTech program. It is where the whole southwest community is." },
         "fonte": { "rotulo": "Inventum", "url": "https://inventum.org.br/" }
       }
     ],
@@ -888,7 +1458,7 @@
         { "pt": "UTFPR de Pato Branco: alunos, professores para propor à Fundação Araucária e extensão.", "en": "UTFPR in Pato Branco: students, professors to apply to Fundação Araucária, and outreach." },
         { "pt": "Sebrae do Paraná na região: Startup Day e o sistema regional de inovação.", "en": "Sebrae Paraná in the region: Startup Day and the regional innovation system." },
         { "pt": "Hub GovTech Paraná: já trabalha com seis municípios do Sudoeste.", "en": "Hub GovTech Paraná: it already works with six towns in the southwest." },
-        { "pt": "Cooperativas de crédito da região: fundos sociais para as organizações parceiras.", "en": "The region's credit unions: social funds for partner organisations." }
+        { "pt": "Cooperativas de crédito da região: fundos sociais para as organizações parceiras.", "en": "The region's credit unions: social funds for partner organizations." }
       ]
     }
   },
@@ -914,7 +1484,7 @@
       { "item": { "pt": "Banco de dados, hospedagem, e-mail e monitoramento", "en": "Database, hosting, e-mail and monitoring" }, "fase": "f3", "papel": "sre", "paga": { "pt": "Créditos de nuvem; custeio de edital", "en": "Cloud credits; grant running costs" } },
       { "item": { "pt": "Revisão fiscal, jurídica e de privacidade", "en": "Tax, legal and privacy review" }, "fase": "f3", "papel": "dados", "paga": { "pt": "Serviços de terceiros em edital", "en": "Third-party services under a grant" } },
       { "item": { "pt": "Parecer de meios de pagamento e de PCI", "en": "Payments and PCI opinion" }, "fase": "f4", "papel": "arquiteto", "paga": { "pt": "Receita ou rodada", "en": "Revenue or round" } },
-      { "item": { "pt": "Maquininhas e taxas do provedor no piloto", "en": "Terminals and provider fees in the pilot" }, "fase": "f4", "papel": "sre", "paga": { "pt": "Organização recebedora", "en": "Payee organisation" } },
+      { "item": { "pt": "Maquininhas e taxas do provedor no piloto", "en": "Terminals and provider fees in the pilot" }, "fase": "f4", "papel": "sre", "paga": { "pt": "Organização recebedora", "en": "Payee organization" } },
       { "item": { "pt": "Dedicação do founder", "en": "The founder's time" }, "fase": "f3", "papel": null, "paga": { "pt": "Bolsa de Pesquisa em Pequena Empresa do PIPE, que exige dedicação exclusiva", "en": "PIPE Small Business Research grant, which requires full-time commitment" } },
       { "item": { "pt": "Primeiro papel ocupado por gente contratada", "en": "First role filled by a hire" }, "fase": "f5", "papel": null, "paga": { "pt": "Rodada", "en": "Round" } }
     ]
@@ -926,10 +1496,10 @@
       "titulo": { "pt": "Esperando decisão do founder", "en": "Waiting for the founder's decision" },
       "coluna": "situacao",
       "itens": [
-        { "acao": { "pt": "Publicar esta entrega na main", "en": "Publish this delivery to main" }, "dono": "founder", "situacao": "pendente" },
+        { "acao": { "pt": "Aprovar as metas de partida da validação do protótipo, antes da primeira sessão", "en": "Approve the starting targets for validating the prototype, before the first session" }, "dono": "founder", "situacao": "pendente" },
         { "acao": { "pt": "Empresa: constituir uma sociedade, ou usar uma que já exista, para disputar edital", "en": "Company: set one up, or use an existing one, to apply for grant calls" }, "dono": "founder", "situacao": "pendente" },
         { "acao": { "pt": "Escolher onde o projeto se instala: incubadora de Pato Branco, incubadora ou parque em São Paulo, ou os dois", "en": "Choose where the project is based: the Pato Branco incubator, an incubator or park in São Paulo, or both" }, "dono": "founder", "situacao": "pendente" },
-        { "acao": { "pt": "Escolher a organização social do Sudoeste que assina o projeto social, se esse for o caminho", "en": "Choose the social organisation in the southwest that signs the social project, if that is the route" }, "dono": "founder", "situacao": "pendente" },
+        { "acao": { "pt": "Escolher a organização social do Sudoeste que assina o projeto social, se esse for o caminho", "en": "Choose the social organization in the southwest that signs the social project, if that is the route" }, "dono": "founder", "situacao": "pendente" },
         { "acao": { "pt": "Escolher o edital alvo: PIPE Jornada Tecnológica, com prazo em janeiro, ou PIPE Fase 1, sem prazo", "en": "Choose the target call: PIPE Jornada Tecnológica, with a January deadline, or PIPE Fase 1, with none" }, "dono": "founder", "situacao": "pendente" },
         { "acao": { "pt": "Aprovar o desenho de pagamentos e a via da taxa: cobrança separada ou repasse dividido no provedor", "en": "Approve the payments design and the fee route: separate billing or split payout at the provider" }, "dono": "founder", "situacao": "pendente" },
         { "acao": { "pt": "Revisar a carta do founder e os textos da identidade, que foram ao ar como rascunho", "en": "Review the founder's note and the identity texts, which went live as drafts" }, "dono": "founder", "situacao": "pendente" }
@@ -941,13 +1511,16 @@
       "coluna": "prazo",
       "itens": [
         { "acao": { "pt": "Decidir se vale a inscrição no Parque Tecnológico Santana de Parnaíba", "en": "Decide whether to apply to the Santana de Parnaíba tech park" }, "dono": "founder", "prazo": "2026-12-16" },
+        { "acao": { "pt": "Escrever as hipóteses, os critérios e o roteiro da validação do protótipo", "en": "Write the hypotheses, the criteria and the script for validating the prototype" }, "dono": "qa", "prazo": "2026-12-21", "tema": "validacao" },
         { "acao": { "pt": "Escrever o desafio técnico em uma página: a pergunta, o risco e como saber se deu certo", "en": "Write the technical challenge on one page: the question, the risk and how to tell whether it worked" }, "dono": "arquiteto", "prazo": "2027-01-05" },
         { "acao": { "pt": "Falar com a incubadora de Pato Branco sobre vaga para não residente", "en": "Talk to the Pato Branco incubator about a non-resident place" }, "dono": "founder", "prazo": "2027-01-15" },
         { "acao": { "pt": "Inscrição na Incubadora USP/IPEN", "en": "Application to the USP/IPEN incubator" }, "dono": "founder", "prazo": "2027-01-20" },
-        { "acao": { "pt": "Olhar se a Itaipu abriu o edital de 2027 para organizações sociais", "en": "Check whether Itaipu has opened its 2027 call for social organisations" }, "dono": "dados", "prazo": "2027-01-20" },
+        { "acao": { "pt": "Olhar se a Itaipu abriu o edital de 2027 para organizações sociais", "en": "Check whether Itaipu has opened its 2027 call for social organizations" }, "dono": "dados", "prazo": "2027-01-20" },
         { "acao": { "pt": "Pedir o cadastro da empresa na FAPESP, que precisa de dois dias úteis de antecedência", "en": "Request the company's registration with FAPESP, which needs two working days' notice" }, "dono": "founder", "prazo": "2027-01-21" },
         { "acao": { "pt": "Pré-proposta do PIPE Jornada Tecnológica", "en": "PIPE Jornada Tecnológica pre-proposal" }, "dono": "founder", "prazo": "2027-01-26" },
         { "acao": { "pt": "Atualizar a dependência com alerta de segurança", "en": "Update the dependency with a security alert" }, "dono": "sre", "prazo": "2027-01-15" },
+        { "acao": { "pt": "Doze convites aceitos e sessões de validação marcadas", "en": "Twelve invitations accepted and validation sessions booked" }, "dono": "founder", "prazo": "2027-01-15", "tema": "validacao" },
+        { "acao": { "pt": "Três primeiras sessões de validação, a tempo da pré-proposta do PIPE", "en": "First three validation sessions, in time for the PIPE pre-proposal" }, "dono": "founder", "prazo": "2027-01-22", "tema": "validacao" },
         { "acao": { "pt": "Conferir os editais toda semana e atualizar este painel", "en": "Check the grant calls every week and update this panel" }, "dono": "dados", "prazo": null }
       ]
     },
@@ -957,9 +1530,11 @@
       "coluna": "prazo",
       "itens": [
         { "acao": { "pt": "Inscrição na aceleração do Hub GovTech Paraná, se o encaixe com prefeituras fizer sentido", "en": "Application to the Hub GovTech Paraná acceleration, if the fit with city governments makes sense" }, "dono": "founder", "prazo": "2027-02-26" },
+        { "acao": { "pt": "Doze sessões de validação feitas", "en": "Twelve validation sessions held" }, "dono": "founder", "prazo": "2027-02-26", "tema": "validacao" },
         { "acao": { "pt": "Conversa com a pró-reitoria de extensão de uma universidade em São Paulo e de uma no Paraná", "en": "Conversation with the outreach office of one university in São Paulo and one in Paraná" }, "dono": "founder", "prazo": "2027-03-15" },
+        { "acao": { "pt": "Tabela de resultados da validação, lista de mudanças e cartas de intenção", "en": "Validation results table, list of changes and letters of intent" }, "dono": "dados", "prazo": "2027-03-19", "tema": "validacao" },
         { "acao": { "pt": "Proposta completa do PIPE, se enquadrada", "en": "Full PIPE proposal, if accepted" }, "dono": "founder", "prazo": "2027-03-29" },
-        { "acao": { "pt": "Porta da fase de fundação", "en": "Foundation phase gate" }, "dono": "founder", "prazo": "2027-03-31" },
+        { "acao": { "pt": "Porta da fase de fundação: protótipo validado, ou o que muda antes do backend", "en": "Foundation phase gate: prototype validated, or what changes before the backend" }, "dono": "founder", "prazo": "2027-03-31", "tema": "validacao" },
         { "acao": { "pt": "Piloto com dado real", "en": "Pilot on real data" }, "dono": "dev", "prazo": "2027-06-30" },
         { "acao": { "pt": "Primeira doação por maquininha conciliada", "en": "First card-terminal donation reconciled" }, "dono": "dados", "prazo": "2027-09-30" },
         { "acao": { "pt": "Sala de dados e rodada", "en": "Data room and round" }, "dono": "founder", "prazo": "2027-12-17" }
@@ -968,20 +1543,22 @@
   ],
 
   "pode_mudar": [
+    { "se": { "pt": "A validação do protótipo não passar pelos critérios", "en": "The prototype validation does not meet the criteria" }, "muda": { "pt": "O backend espera. Muda-se o produto ou o público, e as sessões se repetem antes da fase 3", "en": "The backend waits. The product or the audience changes, and the sessions are repeated before phase 3" } },
     { "se": { "pt": "O edital exigir dedicação ou tipo de empresa que hoje não existe", "en": "The call requires a time commitment or company type that does not exist today" }, "muda": { "pt": "Troca do edital alvo para o PIPE Fase 1, sem prazo, ou espera pelo Tecnova", "en": "Switch the target call to PIPE Fase 1, with no deadline, or wait for Tecnova" } },
     { "se": { "pt": "A revisão fiscal reprovar a estimativa de incentivo", "en": "The tax review rejects the incentive estimate" }, "muda": { "pt": "A fase de dados de verdade atrasa até a regra ser corrigida", "en": "The real-data phase slips until the rule is fixed" } },
     { "se": { "pt": "O nome não puder ser registrado", "en": "The name cannot be registered" }, "muda": { "pt": "Troca de nome, que no código é uma linha", "en": "A name change, which is one line of code" } },
-    { "se": { "pt": "O piloto mostrar que quem paga é a empresa, e não a organização", "en": "The pilot shows that the company pays, not the organisation" }, "muda": { "pt": "A fase de receita começa pela assinatura da empresa patrocinadora", "en": "The revenue phase starts with the sponsoring company's subscription" } },
+    { "se": { "pt": "O piloto mostrar que quem paga é a empresa, e não a organização", "en": "The pilot shows that the company pays, not the organization" }, "muda": { "pt": "A fase de receita começa pela assinatura da empresa patrocinadora", "en": "The revenue phase starts with the sponsoring company's subscription" } },
     { "se": { "pt": "O Banco Central mudar a regra dos intermediários de pagamento", "en": "The Central Bank changes the rules for payment intermediaries" }, "muda": { "pt": "O desenho sem dinheiro na plataforma continua valendo; revisa-se a via do repasse dividido", "en": "The design with no money on the platform still holds; the split-payout route is reviewed" } },
     { "se": { "pt": "Entrar subvenção ou aluno antes do piloto", "en": "A grant or students arrive before the pilot" }, "muda": { "pt": "A fase de dados de verdade começa antes de a fundação terminar", "en": "The real-data phase starts before the foundation phase ends" } }
   ],
 
   "decisoes_founder": [
+    { "pt": "As metas de partida da validação e quem entra nas sessões.", "en": "The starting targets for the validation and who joins the sessions." },
     { "pt": "A empresa: quando constituir, com que tipo e em que cidade.", "en": "The company: when to set it up, what type and in which city." },
     { "pt": "O edital a disputar e a dedicação de horas que ele exige.", "en": "Which grant call to go for, and the weekly hours it requires." },
-    { "pt": "Quem assina cada proposta: a empresa, uma organização social parceira ou uma universidade.", "en": "Who signs each proposal: the company, a partner social organisation or a university." },
+    { "pt": "Quem assina cada proposta: a empresa, uma organização social parceira ou uma universidade.", "en": "Who signs each proposal: the company, a partner social organization or a university." },
     { "pt": "A incubadora ou o parque, em São Paulo e no Paraná.", "en": "The incubator or park, in São Paulo and in Paraná." },
-    { "pt": "Quais organizações entram no piloto.", "en": "Which organisations join the pilot." },
+    { "pt": "Quais organizações entram no piloto.", "en": "Which organizations join the pilot." },
     { "pt": "O provedor de pagamento e a via da taxa.", "en": "The payment provider and the fee route." },
     { "pt": "O valor e o formato da rodada.", "en": "The size and format of the round." },
     { "pt": "Qual papel da squad vira gente primeiro.", "en": "Which squad role becomes a person first." }

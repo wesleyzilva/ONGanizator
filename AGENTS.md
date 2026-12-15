@@ -77,6 +77,7 @@ Push na `main` publica o site (GitHub Actions, depois GitHub Pages). O deploy ro
 - `README.md` e `ROADMAP.md` têm versão em inglês (`README.en.md`, `ROADMAP.en.md`), para apresentar o projeto a investidores. Mudou um, mude o outro no mesmo commit. O teste `tests/docs.test.ts` acusa seção faltando e número que não bate com o código.
 - O roadmap não se edita à mão. A fonte é `roadmap/roadmap.json`, com cada texto em `pt` e `en`; `npm run roadmap` grava `ROADMAP.md`, `ROADMAP.en.md` e o painel `apps/web/public/painel.html`. O teste `tests/roadmap.test.ts` acusa saída fora de dia, texto sem tradução e edital sem fonte.
 - Data, prazo e valor de edital entram com a fonte e a data da conferência. Não invente; o que não foi conferido fica escrito como não conferido.
+- O mesmo vale para número de mercado, regra de edital e nível de maturidade (chaves `mercado`, `jornada_edital` e `validacao`). Conta feita por nós leva o aviso "conta nossa". Tela citada no roadmap precisa existir, com o nome do menu: o teste confere.
 - O português é a fonte. O inglês traduz o sentido, não palavra por palavra, e mantém a voz do founder em primeira pessoa.
 - Os demais documentos e as telas ainda são só em português. O founder pediu as telas nos dois idiomas em 14/12/2026: é a primeira entrega da fase atual do roadmap, com o desenho aprovado antes de começar.
 

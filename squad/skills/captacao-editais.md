@@ -7,6 +7,8 @@ description: Procedimento para acompanhar editais de fomento, conferir se a empr
 
 A lista de editais mora em `roadmap/roadmap.json` (chave `editais`), e a de eventos para fazer rede, na chave `eventos`. As duas aparecem no `ROADMAP.md` e no painel. Não mantenha lista em outro lugar.
 
+No mesmo arquivo moram o argumento para investidor e empresa (chave `mercado`: por que importa e o tamanho do mercado, com fonte), o passo a passo de um edital do ponto de vista da organização social (chave `jornada_edital`) e o plano de validação do protótipo (chave `validacao`). Proposta de edital e conversa com investidor usam esses números, não outros.
+
 ## Toda semana
 
 1. Abrir as fontes oficiais de cada edital da lista e os dois agregadores do roadmap.

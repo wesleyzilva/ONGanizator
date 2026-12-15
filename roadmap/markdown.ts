@@ -7,9 +7,12 @@ import {
   type Idioma,
   FONTE,
   ROTULOS,
+  SITE,
+  acoesDoTema,
   conferenciaVencida,
   eventosEmOrdem,
   fmtData,
+  fmtQuando,
   indiceDaFase,
   nomeDoDono,
   periodo,
@@ -53,7 +56,7 @@ export function gerarMarkdown(dados: Dados, ctx: Contexto, idioma: Idioma): stri
     `**${t(R.faseAtual)}:** ${t(R.fase)} ${numeroDaFaseAtual}, ${t(faseAtual.nome)} (${periodo(faseAtual, idioma)}). **${t(R.proximaPorta)}:** ${data(faseAtual.porta.data)}.`,
   );
 
-  // 1. Onde estamos
+  // Onde estamos
   secao(R.secao.onde);
   partes.push(
     tabela(
@@ -63,7 +66,136 @@ export function gerarMarkdown(dados: Dados, ctx: Contexto, idioma: Idioma): stri
   );
   partes.push(t(dados.onde_estamos.ainda_exemplo));
 
-  // 2. Squad
+  const fonte = (f: { rotulo: string; url: string }) => `[${f.rotulo}](${f.url})`;
+  const tela = (onde: Dados) => `[${t(onde.nome)}](${SITE}${onde.rota})`;
+
+  // Por que importa e tamanho do mercado
+  const mercado = dados.mercado;
+  secao(R.secao.mercado);
+  partes.push(t(mercado.resumo));
+  partes.push(`### ${t(R.porQueImporta)}`);
+  for (const bloco of mercado.porque) {
+    partes.push(`**${t(bloco.para)}.** ${t(bloco.argumento)}`);
+    partes.push(bloco.fatos.map((fato: Dados) => `- ${t(fato.texto)} (${fonte(fato.fonte)})`).join('\n'));
+    partes.push(t(bloco.ajuda));
+  }
+  partes.push(`### ${t(R.tresAnos)}`);
+  partes.push(
+    tabela(
+      [t(R.indicador), ...mercado.serie.anos.map((ano: string) => (ano === '2026' ? t(mercado.serie.rotulo_2026) : ano)), t(R.leitura)],
+      mercado.serie.linhas.map((linha: Dados) => [
+        `**${t(linha.indicador)}**`,
+        ...mercado.serie.anos.map((ano: string) => t(linha.valores[ano])),
+        `${t(linha.leitura)} ${t(R.fonte)}: ${fonte(linha.fonte)}, ${t(R.conferido)} ${data(linha.conferido_em)}.`,
+      ]),
+    ),
+  );
+  partes.push(t(mercado.serie.nota));
+  partes.push(`### ${t(mercado.seis_meses.titulo)}`);
+  partes.push(
+    tabela(
+      [t(R.quandoEvento), t(R.oQueSaiu), t(R.oQueSignifica)],
+      mercado.seis_meses.itens.map((item: Dados) => [fmtQuando(item.quando, idioma), `${t(item.fato)} (${fonte(item.fonte)})`, t(item.leitura)]),
+    ),
+  );
+  partes.push(`### ${t(mercado.regras.titulo)}`);
+  partes.push(mercado.regras.itens.map((item: Dados) => `- ${t(item.texto)} (${fonte(item.fonte)})`).join('\n'));
+  partes.push(`### ${t(mercado.regiao.titulo)}`);
+  partes.push(
+    tabela(
+      [t(R.estado), t(R.organizacoes), t(R.porMil), ...mercado.regiao.anos.map((ano: string) => R.repasses[idioma].replace('{ano}', ano))],
+      mercado.regiao.linhas.map((linha: Dados) => [
+        t(linha.lugar),
+        t(linha.organizacoes),
+        t(linha.por_mil),
+        ...mercado.regiao.anos.map((ano: string) => t(linha.repasses[ano])),
+      ]),
+    ),
+  );
+  partes.push(`${t(mercado.regiao.nota)} ${t(R.fontes)}: ${mercado.regiao.fontes.map(fonte).join(pt ? ' e ' : ' and ')}, ${t(R.conferido)} ${data(mercado.regiao.conferido_em)}.`);
+  partes.push(`### ${t(R.naoMedido)}`);
+  partes.push(mercado.nao_medido.map((item: Bi) => `- ${t(item)}`).join('\n'));
+
+  // Como funciona um edital
+  const jornada = dados.jornada_edital;
+  secao(R.secao.jornada);
+  partes.push(t(jornada.resumo));
+  partes.push(`### ${t(R.tipos)}`);
+  partes.push(
+    tabela(
+      [t(R.tipo), t(R.como)],
+      jornada.tipos.map((tipo: Dados) => [`**${t(tipo.tipo)}**`, `${t(tipo.como)} ${t(R.fonte)}: ${fonte(tipo.fonte)}.`]),
+    ),
+  );
+  partes.push(`### ${t(R.caminho)}`);
+  partes.push(t(jornada.nota));
+  jornada.etapas.forEach((etapa: Dados, i: number) => {
+    const situacao = t(R.situacaoEtapa[etapa.situacao as keyof typeof R.situacaoEtapa]);
+    partes.push(`**${i + 1}. ${t(etapa.etapa)}** (${situacao}: ${etapa.onde.map(tela).join(', ')})`);
+    partes.push(
+      [
+        `- **${t(R.pedem)}:** ${t(etapa.pedem)}${etapa.fonte ? ` ${t(R.fonte)}: ${fonte(etapa.fonte)}.` : ''}`,
+        `- **${t(R.trava)}:** ${t(etapa.trava)}`,
+        `- **${t(R.ajuda)}:** ${t(etapa.ajuda)}`,
+      ].join('\n'),
+    );
+  });
+  partes.push(`> ${t(jornada.ainda_nao)} ${t(R.conferidoEm)} ${data(jornada.conferido_em)}.`);
+
+  // Protótipo com validação
+  const validacao = dados.validacao;
+  secao(R.secao.validacao);
+  partes.push(t(validacao.resumo));
+  partes.push(t(validacao.por_que));
+  partes.push(`### ${t(R.regua)}`);
+  partes.push(
+    tabela(
+      [t(R.nivel), t(R.oQueE), t(R.aqui), t(R.situacao)],
+      validacao.escala.niveis.map((nivel: Dados) => [
+        `TRL ${nivel.trl}`,
+        t(nivel.nome),
+        t(nivel.aqui),
+        nivel.situacao === 'fase'
+          ? `${t(R.fase)} ${indiceDaFase(dados, nivel.fase) + 1}`
+          : `**${t(R.situacaoNivel[nivel.situacao as keyof typeof R.situacaoNivel])}**`,
+      ]),
+    ),
+  );
+  partes.push(`${t(validacao.escala.nota)} ${t(R.fontes)}: ${validacao.escala.fontes.map(fonte).join(pt ? ' e ' : ' and ')}, ${t(R.conferido)} ${data(validacao.escala.conferido_em)}.`);
+  partes.push(`### ${t(R.comoFazer)}`);
+  partes.push(
+    validacao.passos
+      .map((passo: Dados, i: number) => `${i + 1}. **${t(passo.titulo)}.** ${t(passo.como)} _${t(R.sai)}: ${t(passo.saida)}. ${t(R.dono)}: ${t(nomeDoDono(dados, passo.dono))}._`)
+      .join('\n'),
+  );
+  partes.push(`### ${t(R.tarefas)}`);
+  partes.push(
+    tabela(
+      [t(R.publico), t(R.tarefa), t(R.tela)],
+      validacao.tarefas.map((tarefa: Dados) => [t(tarefa.publico), t(tarefa.tarefa), tela(tarefa)]),
+    ),
+  );
+  partes.push(`### ${t(R.criterios)}`);
+  partes.push(t(validacao.criterios.nota));
+  partes.push(
+    tabela(
+      [t(R.criterio), t(R.meta)],
+      validacao.criterios.itens.map((item: Dados) => [t(item.criterio), t(item.meta)]),
+    ),
+  );
+  partes.push(`### ${t(R.provas)}`);
+  partes.push(validacao.provas.map((item: Bi) => `- ${t(item)}`).join('\n'));
+  partes.push(`### ${t(R.cuidados)}`);
+  partes.push(validacao.cuidados.map((item: Bi) => `- ${t(item)}`).join('\n'));
+  partes.push(`### ${t(R.calendario)}`);
+  partes.push(
+    tabela(
+      [t(R.prazo), t(R.acao), t(R.dono)],
+      acoesDoTema(dados, 'validacao').map((item: Dados) => [data(item.prazo), t(item.acao), t(nomeDoDono(dados, item.dono))]),
+    ),
+  );
+
+  // Squad
   secao(R.secao.squad);
   partes.push(t(dados.squad.intro));
   partes.push(
@@ -77,7 +209,7 @@ export function gerarMarkdown(dados: Dados, ctx: Contexto, idioma: Idioma): stri
   partes.push(`**${t(R.gente)}**`);
   partes.push(dados.squad.gente.map((g: Dados) => `- **${t(g.quem)}:** ${t(g.o_que)}`).join('\n'));
 
-  // 3. OKRs
+  // OKRs
   secao(R.secao.okrs);
   for (const bloco of dados.okrs) {
     partes.push(`### ${t(bloco.titulo)}`);
@@ -95,7 +227,7 @@ export function gerarMarkdown(dados: Dados, ctx: Contexto, idioma: Idioma): stri
     }
   }
 
-  // 4. Fases
+  // Fases
   secao(R.secao.fases);
   dados.fases.forEach((fase: Dados, i: number) => {
     const atual = fase.id === dados.fase_atual ? ` (${t(R.atual).toLowerCase()})` : '';
@@ -111,7 +243,7 @@ export function gerarMarkdown(dados: Dados, ctx: Contexto, idioma: Idioma): stri
     partes.push(`**${t(R.porta)} (${data(fase.porta.data)}):** ${t(fase.porta.texto)}`);
   });
 
-  // 5. Pagamentos e PCI
+  // Pagamentos e PCI
   secao(R.secao.pagamentos);
   partes.push(t(dados.pagamentos.resumo));
   partes.push(dados.pagamentos.regras.map((r: Bi, i: number) => `${i + 1}. ${t(r)}`).join('\n'));
@@ -125,7 +257,7 @@ export function gerarMarkdown(dados: Dados, ctx: Contexto, idioma: Idioma): stri
   partes.push(dados.pagamentos.radar.map((r: Dados) => `- ${t(r.texto)} ([${t(R.fonte).toLowerCase()}](${r.fonte}))`).join('\n'));
   partes.push(`${t(dados.pagamentos.aviso)} ${t(R.documento)}: [\`${dados.pagamentos.documento}\`](${dados.pagamentos.documento}).`);
 
-  // 6. Editais
+  // Editais
   secao(R.secao.editais);
   partes.push(t(dados.editais.intro));
   partes.push(`### ${t(R.veiculos)}`);
@@ -211,7 +343,7 @@ export function gerarMarkdown(dados: Dados, ctx: Contexto, idioma: Idioma): stri
     ),
   );
 
-  // 8. Próximos passos
+  // Próximos passos
   secao(R.secao.passos);
   for (const grupo of dados.proximos_passos) {
     partes.push(`### ${t(grupo.titulo)}`);
@@ -232,7 +364,7 @@ export function gerarMarkdown(dados: Dados, ctx: Contexto, idioma: Idioma): stri
     );
   }
 
-  // 9. O que pode mudar
+  // O que pode mudar
   secao(R.secao.mudar);
   partes.push(
     tabela(
@@ -241,7 +373,7 @@ export function gerarMarkdown(dados: Dados, ctx: Contexto, idioma: Idioma): stri
     ),
   );
 
-  // 10. Decisões do founder
+  // Decisões do founder
   secao(R.secao.decisoes);
   partes.push(dados.decisoes_founder.map((d: Bi) => `- ${t(d)}`).join('\n'));
 
