@@ -2,6 +2,7 @@
 // Cada card representa uma oportunidade de captacao: financiador + projeto + ONG + semaforo + proxima acao.
 
 import Link from 'next/link';
+import { t } from '@/i18n';
 
 type Semaforo = 'verde' | 'amarelo' | 'vermelho';
 type Resultado = 'aprovado' | 'recusado' | null;
@@ -28,16 +29,16 @@ const SEMAFORO_STYLES: Record<Semaforo, string> = {
 };
 
 const SEMAFORO_LABEL: Record<Semaforo, string> = {
-  verde:    '● Pronto',
-  amarelo:  '● Pendência',
-  vermelho: '● Risco',
+  verde:    t('● Pronto'),
+  amarelo:  t('● Pendência'),
+  vermelho: t('● Risco'),
 };
 
 const TIPO_LABEL: Record<string, string> = {
-  empresa:      'Empresa',
-  fundacao:     'Fundação',
-  instituto:    'Instituto',
-  pessoa_fisica:'Pessoa física',
+  empresa:      t('Empresa'),
+  fundacao:     t('Fundação'),
+  instituto:    t('Instituto'),
+  pessoa_fisica:t('Pessoa física'),
 };
 
 function fmt(n: number) {
@@ -51,19 +52,19 @@ function fmt(n: number) {
 const COLUNAS: { key: string; label: string; cor: string; leads: Lead[] }[] = [
   {
     key: 'backlog',
-    label: 'Backlog',
+    label: t('Backlog'),
     cor: 'bg-gray-100 border-gray-200',
     leads: [
       {
         id: 'l-001',
         financiador: 'Empresa Consciente S.A.',
         tipo: 'empresa',
-        projeto: 'Rota Verde Reciclagem',
+        projeto: t('Rota Verde Reciclagem'),
         ong: 'Recicla Solidária',
         ticket: 200_000,
         semaforo: 'amarelo',
-        pendencia: 'Documentos da ONG incompletos',
-        proximaAcao: 'Solicitar CNPJ e estatuto atualizado',
+        pendencia: t('Documentos da ONG incompletos'),
+        proximaAcao: t('Solicitar CNPJ e estatuto atualizado'),
       },
       {
         id: 'l-002',
@@ -73,97 +74,97 @@ const COLUNAS: { key: string; label: string; cor: string; leads: Lead[] }[] = [
         ong: null,
         ticket: 500_000,
         semaforo: 'amarelo',
-        pendencia: 'Reunião não agendada',
-        proximaAcao: 'Enviar one-pager e agendar call de apresentação',
+        pendencia: t('Reunião não agendada'),
+        proximaAcao: t('Enviar one-pager e agendar call de apresentação'),
       },
     ],
   },
   {
     key: 'prospeccao',
-    label: 'Prospecção',
+    label: t('Prospecção'),
     cor: 'bg-blue-50 border-blue-200',
     leads: [
       {
         id: 'l-003',
         financiador: 'Instituto Impacto Brasil',
         tipo: 'instituto',
-        projeto: 'Alfabetização Digital',
+        projeto: t('Alfabetização Digital'),
         ong: 'EduImpacto Social',
         ticket: 80_000,
         semaforo: 'verde',
         pendencia: null,
-        proximaAcao: 'Enviar proposta formal com KRs e orçamento',
+        proximaAcao: t('Enviar proposta formal com KRs e orçamento'),
       },
       {
         id: 'l-004',
         financiador: 'Investidor Social Demo',
         tipo: 'pessoa_fisica',
-        projeto: 'Cozinhas Comunitárias',
+        projeto: t('Cozinhas Comunitárias'),
         ong: 'Raízes Comunitárias',
         ticket: 20_000,
         semaforo: 'vermelho',
-        pendencia: 'Risco reputacional pendente',
-        proximaAcao: 'Solicitar parecer jurídico antes de avançar',
+        pendencia: t('Risco reputacional pendente'),
+        proximaAcao: t('Solicitar parecer jurídico antes de avançar'),
       },
     ],
   },
   {
     key: 'em_andamento',
-    label: 'Em andamento',
+    label: t('Em andamento'),
     cor: 'bg-brand-50 border-brand-200',
     leads: [
       {
         id: 'l-005',
         financiador: 'Fundação Horizonte Verde',
         tipo: 'fundacao',
-        projeto: 'Adote uma Nascente',
+        projeto: t('Adote uma Nascente'),
         ong: 'Instituto Pantanal Vivo',
         ticket: 400_000,
         semaforo: 'verde',
         pendencia: null,
-        proximaAcao: 'Aguardar retorno sobre proposta enviada',
+        proximaAcao: t('Aguardar retorno sobre proposta enviada'),
       },
       {
         id: 'l-006',
         financiador: 'Empresa Consciente S.A.',
         tipo: 'empresa',
-        projeto: 'Plataforma de Renda Social',
+        projeto: t('Plataforma de Renda Social'),
         ong: 'Social Tech Impacto',
         ticket: 200_000,
         semaforo: 'amarelo',
-        pendencia: 'Revisão contratual em andamento',
-        proximaAcao: 'Reunião com jurídico da empresa — 05/07',
+        pendencia: t('Revisão contratual em andamento'),
+        proximaAcao: t('Reunião com jurídico da empresa — 05/07'),
       },
     ],
   },
   {
     key: 'finalizado',
-    label: 'Finalizado',
+    label: t('Finalizado'),
     cor: 'bg-gray-50 border-gray-200',
     leads: [
       {
         id: 'l-007',
         financiador: 'Instituto Impacto Brasil',
         tipo: 'instituto',
-        projeto: 'Brigadas do Pantanal',
+        projeto: t('Brigadas do Pantanal'),
         ong: 'Brigadas do Pantanal',
         ticket: 300_000,
         semaforo: 'verde',
         pendencia: null,
         resultado: 'aprovado',
-        proximaAcao: 'Emitir termo e monitorar primeiro aporte',
+        proximaAcao: t('Emitir termo e monitorar primeiro aporte'),
       },
       {
         id: 'l-008',
         financiador: 'Empresa Consciente S.A.',
         tipo: 'empresa',
-        projeto: 'Banco de Sementes Nativas',
+        projeto: t('Banco de Sementes Nativas'),
         ong: 'Sementes do Cerrado',
         ticket: 60_000,
         semaforo: 'vermelho',
-        pendencia: 'Fora do mandato de investimento da empresa',
+        pendencia: t('Fora do mandato de investimento da empresa'),
         resultado: 'recusado',
-        proximaAcao: 'Arquivar e buscar novo perfil de financiador',
+        proximaAcao: t('Arquivar e buscar novo perfil de financiador'),
       },
     ],
   },
@@ -205,13 +206,13 @@ function LeadCard({ lead }: { lead: Lead }) {
         </div>
       ) : (
         <div className="rounded-xl bg-yellow-50 px-3 py-2 text-xs text-yellow-700">
-          Projeto ainda não associado
+          {t('Projeto ainda não associado')}
         </div>
       )}
 
       {/* ticket */}
       <div className="flex items-center justify-between text-xs">
-        <span className="text-gray-500">Ticket estimado</span>
+        <span className="text-gray-500">{t('Ticket estimado')}</span>
         <span className="font-bold text-gray-900">{fmt(lead.ticket)}</span>
       </div>
 
@@ -225,17 +226,17 @@ function LeadCard({ lead }: { lead: Lead }) {
       {/* resultado */}
       {lead.resultado && (
         <div className={`rounded-xl px-3 py-2 text-xs font-semibold ${lead.resultado === 'aprovado' ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
-          {lead.resultado === 'aprovado' ? '✅ Aporte aprovado' : '✗ Recusado'}
+          {lead.resultado === 'aprovado' ? t('✅ Aporte aprovado') : t('✗ Recusado')}
         </div>
       )}
 
       {/* próxima ação */}
       <p className="text-xs text-gray-600 border-t border-gray-100 pt-2">
-        <span className="font-medium text-gray-700">Próxima ação:</span> {lead.proximaAcao}
+        <span className="font-medium text-gray-700">{t('Próxima ação:')}</span> {lead.proximaAcao}
       </p>
       {/* etapa rastreável */}
       {lead.etapa && (
-        <p className="text-[10px] text-gray-400">Etapa: {lead.etapa}</p>
+        <p className="text-[10px] text-gray-400">{t('Etapa:')} {lead.etapa}</p>
       )}
     </div>
   );
@@ -251,18 +252,18 @@ export default function ProspeccaoPage() {
       {/* cabeçalho */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">🎯 Prospecção de Financiadores</h1>
-          <p className="text-sm text-gray-500 mt-1">Kanban de oportunidades conduzido pelo advogado. Cada card é um lead com financiador, projeto, semáforo e próxima ação.</p>
+          <h1 className="text-2xl font-bold text-gray-900">{t('🎯 Prospecção de Financiadores')}</h1>
+          <p className="text-sm text-gray-500 mt-1">{t('Kanban de oportunidades conduzido pelo advogado. Cada card é um lead com financiador, projeto, semáforo e próxima ação.')}</p>
         </div>
         <div className="flex gap-2 shrink-0">
           <Link
             href="/crm/lead"
             className="rounded-xl border border-brand-300 px-4 py-2.5 text-sm font-semibold text-brand-700 hover:bg-brand-50"
           >
-            🔗 Associar financiadores
+            {t('🔗 Associar financiadores')}
           </Link>
           <button className="rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
-            + Nova oportunidade
+            {t('+ Nova oportunidade')}
           </button>
         </div>
       </div>
@@ -270,10 +271,10 @@ export default function ProspeccaoPage() {
       {/* KPIs */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: 'Total de leads',    value: totalLeads,                     color: 'text-gray-900'   },
-          { label: 'Em negociação',     value: emNegociacao,                   color: 'text-blue-600'   },
-          { label: 'Aprovados',         value: aprovados,                      color: 'text-green-600'  },
-          { label: 'Pipeline ativo',    value: fmt(valorPipeline),             color: 'text-brand-600'  },
+          { label: t('Total de leads'),    value: totalLeads,                     color: 'text-gray-900'   },
+          { label: t('Em negociação'),     value: emNegociacao,                   color: 'text-blue-600'   },
+          { label: t('Aprovados'),         value: aprovados,                      color: 'text-green-600'  },
+          { label: t('Pipeline ativo'),    value: fmt(valorPipeline),             color: 'text-brand-600'  },
         ].map((k) => (
           <div key={k.label} className="rounded-2xl border border-gray-200 bg-white p-4 text-center shadow-sm">
             <p className="text-xs text-gray-500">{k.label}</p>
@@ -289,7 +290,7 @@ export default function ProspeccaoPage() {
             {SEMAFORO_LABEL[s]}
           </span>
         ))}
-        <span className="text-gray-400 self-center">— semáforo indica prontidão para avançar na negociação</span>
+        <span className="text-gray-400 self-center">{t('— semáforo indica prontidão para avançar na negociação')}</span>
       </div>
 
       {/* kanban */}

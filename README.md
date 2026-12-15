@@ -6,7 +6,7 @@
 
 A SinergIA põe na mesma mesa as organizações sociais, quem investe nelas e os profissionais que as apoiam. Todos trabalham com as mesmas informações, do diagnóstico à prestação de contas.
 
-**[Abrir a demonstração](https://wesleyzilva.github.io/ONGanizator/)**. Tem dados de exemplo e seis perfis para entrar.
+**[Abrir a demonstração](https://wesleyzilva.github.io/ONGanizator/)**. Tem dados de exemplo e seis perfis para entrar. As telas estão em português e em [inglês](https://wesleyzilva.github.io/ONGanizator/en/): o botão PT | EN fica no topo de cada uma.
 
 > O produto se chamava ONGanizator até 14/12/2026. O repositório, o endereço do site e os nomes técnicos ainda levam o nome antigo.
 
@@ -43,7 +43,7 @@ O que ainda não existe está dito mais abaixo, em [O estado em 14/12/2026](#o-e
 
 ## Como eu construo
 
-Sou uma equipe de uma pessoa. Para isso dar certo, a arquitetura tem de me avisar quando eu erro e não pode depender da minha memória. Seis decisões seguram isso:
+Sou uma equipe de uma pessoa. Para isso dar certo, a arquitetura tem de me avisar quando eu erro e não pode depender da minha memória. Sete decisões seguram isso:
 
 | Decisão | O que significa na prática | Onde está |
 |---|---|---|
@@ -51,6 +51,7 @@ Sou uma equipe de uma pessoa. Para isso dar certo, a arquitetura tem de me avisa
 | Regra de negócio é função pura, com teste | Match, maturidade, selos e estimativa fiscal ficam em um lugar só. A página importa, não calcula | `packages/shared/src/regras/` |
 | Nome, cor e fonte em um arquivo | Trocar a identidade do produto é mudar uma linha. Foi assim que ONGanizator virou SinergIA | `apps/web/src/lib/brand.ts`, `apps/web/design/temas.json` |
 | Cada função é um módulo | Uma entrada define o menu e a permissão dos seis perfis. Função nova é essa entrada mais a página | `apps/web/src/lib/perspective.ts` |
+| O idioma é escolhido na construção | Escrevo o texto em português, dentro de `t()`. A tradução é um arquivo, e o teste acusa o que ficou sem inglês. O site sai duas vezes, sem biblioteca nova | `apps/web/src/i18n/` |
 | A dívida tem catraca | O que ainda é escrito à mão é contado por um teste, e o número só pode cair | `apps/web/src/components/ui/blocos.test.ts` |
 | Nada vai ao ar sem teste | A publicação roda os testes antes do build. Se um falha, o site fica como estava | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) |
 
@@ -66,6 +67,7 @@ apps/web                                 Next.js 15, exportado como site estáti
   src/components/ui                      blocos: Pagina, Cartao, Botao, Etiqueta, KpiCard, StatusBadge
   src/lib/perspective.ts                 módulos: o menu e a permissão de cada perfil
   src/lib/brand.ts, design/temas.json    nome do produto e tema (cores, fontes, cantos)
+  src/i18n, src/lib/rotulos.ts           idiomas: t(), a tradução em en.json e os rótulos das chaves
   src/lib/api.ts, src/lib/mockData.ts    dados de exemplo
 packages/shared/src/regras               regras de negócio, com o teste ao lado
 apps/api                                 NestJS 11, API local com dados de exemplo. O site publicado não a usa.
@@ -95,6 +97,12 @@ npm run dev
 
 Na tela de entrada, escolha um dos seis perfis. Para trocar depois, use "Trocar perfil" no cabeçalho ou no rodapé do menu.
 
+O site abre em português. Para abrir em inglês:
+
+```bash
+npm run dev:en --workspace=apps/web
+```
+
 Para ver o site com outra identidade, sem editar código:
 
 ```bash
@@ -109,11 +117,12 @@ NEXT_PUBLIC_IDENTIDADE=grace npm run dev:web
 npm test
 ```
 
-Os testes cobrem cinco coisas:
+Os testes cobrem seis coisas:
 
 - **As regras de negócio** em `packages/shared/src/regras/`: match entre investidor e projeto, maturidade e selos, estimativa de benefício fiscal.
 - **A identidade e o design:** todo tema tem todos os tokens, as cores usadas pelas telas têm contraste de leitura, as fontes estão instaladas, e o nome do produto só é escrito em `brand.ts`.
 - **A estrutura das telas:** o menu e o acesso de cada perfil, a regra de que toda página pertence a um módulo, e a contagem do que ainda é escrito à mão.
+- **Os idiomas das telas:** todo texto de tela passa por `t()` e tem tradução em inglês, ou está na lista do que é igual nos dois idiomas; nenhuma chave técnica dos dados aparece crua; e nenhuma tela escreve a raiz do site, que muda com o idioma.
 - **Os documentos em dois idiomas:** README e roadmap mantêm as mesmas seções em português e em inglês.
 - **A squad e o roadmap:** toda ficha de papel existe e está completa, o roadmap gerado está em dia com a fonte, todo texto tem os dois idiomas, todo edital, evento e número de mercado tem fonte e data de conferência, e toda tela citada no roadmap existe.
 
@@ -135,11 +144,11 @@ Se `npm test` falhar, a publicação para antes do build e o site fica como esta
 |---|---|
 | No ar | Site estático no GitHub Pages, com dados de exemplo |
 | Tamanho | 37 páginas, 21 funções no menu, 6 perfis |
-| Testes | 184, rodando antes de cada publicação |
+| Testes | 203, rodando antes de cada publicação |
 | Ainda não tem | Banco de dados, login de verdade e backend em produção |
 | Espera revisão profissional | A estimativa de incentivo fiscal. Os percentuais e as bases de cálculo precisam passar por contador ou advogado, com a fonte legal |
 | Em aberto | A pesquisa de marca no INPI e a de domínio para o nome SinergIA |
-| Dívida conhecida | 30 páginas ainda não usam os blocos; cores de estado e ícones ainda são escritos à mão em parte das telas; as telas só existem em português |
+| Dívida conhecida | 30 páginas ainda não usam os blocos; cores de estado e ícones ainda são escritos à mão em parte das telas; o inglês das telas foi traduzido com IA e ainda não passou por revisão de gente |
 
 ---
 

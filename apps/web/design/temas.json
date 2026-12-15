@@ -2,6 +2,7 @@
   "atual": {
     "rotulo": "Atual",
     "ideia": "O visual publicado hoje, sem mudança: verde, cinzas do Tailwind e a fonte do sistema.",
+    "ideia_en": "The look published today, unchanged: green, Tailwind grays and the system font.",
     "cores": {
       "brand": {
         "50": "#f0fdf4",
@@ -69,6 +70,7 @@
   "sinergia": {
     "rotulo": "SinergIA",
     "ideia": "Encontro das águas: o verde-água do Tapajós ao lado do ocre do Amazonas. Duas correntes diferentes que seguem juntas.",
+    "ideia_en": "The meeting of the waters: the aqua green of the Tapajós beside the ochre of the Amazon. Two different currents that flow on together.",
     "cores": {
       "brand": {
         "50": "#ecfafa",
@@ -136,6 +138,7 @@
   "grace": {
     "rotulo": "Grace",
     "ideia": "Tinta azul sobre papel: o cobalto dos azulejos, o dourado da talha e o branco da cal. Uma carta escrita à mão.",
+    "ideia_en": "Blue ink on paper: the cobalt of the tiles, the gold of the carved woodwork and the white of the limewash. A letter written by hand.",
     "cores": {
       "brand": {
         "50": "#f4f7fe",

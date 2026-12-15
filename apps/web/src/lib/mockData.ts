@@ -2,8 +2,9 @@
 // Espelha os dados do apps/api/src/mock/seed.ts e monitoramento.ts
 
 import { estimarBeneficioFiscal } from "@onganizator/shared";
+import { dados, tr } from '../i18n';
 
-export const ORGS = [
+export const ORGS = dados([
   {
     id: "org-001",
     razaoSocial: "Instituto Pantanal Vivo",
@@ -124,9 +125,9 @@ export const ORGS = [
     ativo: true,
     criadoEm: "2023-03-01",
   },
-];
+]);
 
-export const PROJECTS = [
+export const PROJECTS = dados([
   {
     id: "prj-001",
     organizacaoId: "org-001",
@@ -278,9 +279,9 @@ export const PROJECTS = [
     criadoEm: "2024-11-01",
     selo: null,
   },
-];
+]);
 
-export const SELO_CRITERIOS = {
+export const SELO_CRITERIOS = dados({
   bronze: {
     label: 'Bronze',
     icon: '🥉',
@@ -315,9 +316,9 @@ export const SELO_CRITERIOS = {
       'Relatório de impacto com dados verificados',
     ],
   },
-} as const;
+} as const);
 
-export const INVESTORS = [
+export const INVESTORS = dados([
   {
     id: "inv-001",
     nome: "Fundação Horizonte Verde",
@@ -358,9 +359,9 @@ export const INVESTORS = [
     regioes: ["SP", "RJ", "MG"],
     ativo: true,
   },
-];
+]);
 
-export const INDICATORS = [
+export const INDICATORS = dados([
   {
     projetoId: "prj-001",
     nome: "Nascentes restauradas",
@@ -425,9 +426,9 @@ export const INDICATORS = [
     unidade: "refeições",
     periodo: "2024",
   },
-];
+]);
 
-export const RELATORIOS = [
+export const RELATORIOS = dados([
   {
     id: "rel-001",
     projetoId: "prj-001",
@@ -626,9 +627,9 @@ export const RELATORIOS = [
       },
     ],
   },
-];
+]);
 
-export const TIMELINE = [
+export const TIMELINE = dados([
   {
     projetoId: "prj-001",
     data: "2024-01-15",
@@ -733,9 +734,9 @@ export const TIMELINE = [
       "Advogado iniciou análise de elegibilidade. Pendência: ata da assembleia de aprovação do projeto não entregue.",
     responsavel: "Adv. Carlos Mendes",
   },
-];
+]);
 
-export const DEPOIMENTOS = [
+export const DEPOIMENTOS = dados([
   {
     projetoId: "prj-001",
     autor: "Família participante — MT",
@@ -750,11 +751,11 @@ export const DEPOIMENTOS = [
       "Com o novo equipamento e o treinamento, conseguimos chegar muito mais rápido nos focos. Antes perdíamos horas sem os EPIs certos.",
     data: "2024-10-05",
   },
-];
+]);
 
 // ── Detalhes ricos por projeto (objetivos, metas, orçamento, marcos) ─────────
 
-export const PROJECT_DETAILS: Record<string, any> = {
+export const PROJECT_DETAILS: Record<string, any> = dados({
   "prj-001": {
     objetivos: [
       {
@@ -1278,7 +1279,7 @@ export const PROJECT_DETAILS: Record<string, any> = {
       },
     ],
   },
-};
+});
 
 export function getProjetoDetalhes(id: string) {
   const projeto = PROJECTS.find((p) => p.id === id);
@@ -1376,18 +1377,18 @@ export function getMonitoramentoConsolidado() {
     alertas: [
       {
         tipo: "ok",
-        mensagem: "4 projetos com relatório em dia",
+        mensagem: tr('4 projetos com relatório em dia'),
         projetoId: null,
       },
       {
         tipo: "atencao",
         mensagem:
-          'Projeto "Rota Verde de Reciclagem" aguarda relatório Q1/2025',
+          tr('Projeto "Rota Verde de Reciclagem" aguarda relatório Q1/2025'),
         projetoId: "prj-005",
       },
       {
         tipo: "ok",
-        mensagem: "Todos os aportes aprovados têm evidências registradas",
+        mensagem: tr('Todos os aportes aprovados têm evidências registradas'),
         projetoId: null,
       },
     ],
@@ -1439,7 +1440,7 @@ export function getOrgScore(id: string) {
 // ── MOCK DATA — MÓDULOS EXTRAS ────────────────────────────────────────────────
 
 // ── Crowdfunding ──────────────────────────────────────────────────────────────
-export const CAMPANHAS = [
+export const CAMPANHAS = dados([
   {
     id: "camp-001",
     organizacaoId: "org-001",
@@ -1540,10 +1541,10 @@ export const CAMPANHAS = [
     ticketMedio: 30,
     criadoEm: "2025-04-10",
   },
-];
+]);
 
 // ── Diagnóstico ───────────────────────────────────────────────────────────────
-export const DIAGNOSTICO_DIMENSOES = [
+export const DIAGNOSTICO_DIMENSOES = dados([
   {
     id: "gov",
     titulo: "Governança",
@@ -1723,9 +1724,9 @@ export const DIAGNOSTICO_DIMENSOES = [
       },
     ],
   },
-];
+]);
 
-export const TRILHAS = [
+export const TRILHAS = dados([
   {
     id: "trilha-gov",
     dimensao: "gov",
@@ -1813,10 +1814,10 @@ export const TRILHAS = [
     ],
     preco: 490,
   },
-];
+]);
 
 // ── Risco Reputacional ────────────────────────────────────────────────────────
-export const RISK_REPORTS = [
+export const RISK_REPORTS = dados([
   {
     id: "risk-001",
     organizacaoId: "org-001",
@@ -1903,10 +1904,10 @@ export const RISK_REPORTS = [
     recomendacao:
       "Parceria possível mediante regularização fiscal e apresentação de plano de saúde financeira.",
   },
-];
+]);
 
 // ── CRM de Doadores ───────────────────────────────────────────────────────────
-export const DOADORES = [
+export const DOADORES = dados([
   {
     id: "don-001",
     nome: "Instituto Impacto Brasil",
@@ -1995,10 +1996,10 @@ export const DOADORES = [
     status: "ativo",
     tag: "doador_eventual",
   },
-];
+]);
 
 // ── Mentoria ──────────────────────────────────────────────────────────────────
-export const MENTORES = [
+export const MENTORES = dados([
   {
     id: "ment-001",
     nome: "Equipe de Especialistas",
@@ -2064,10 +2065,10 @@ export const MENTORES = [
     formato: "Online",
     imagem: "https://placehold.co/80x80/ecfeff/0e7490?text=TI",
   },
-];
+]);
 
 // ── Contabilidade ─────────────────────────────────────────────────────────────
-export const LANCAMENTOS = [
+export const LANCAMENTOS = dados([
   {
     id: "lan-001",
     data: "2025-01-05",
@@ -2188,7 +2189,7 @@ export const LANCAMENTOS = [
     projetoId: "prj-001",
     nf: "NF-3456",
   },
-];
+]);
 
 export function getCrowdfundingStats() {
   const ativas = CAMPANHAS.filter((c) => c.status === "ativa");
@@ -2239,7 +2240,7 @@ export function getCRMStats(orgId: string) {
 }
 
 // ─── MARCOS LEGAIS BRASILEIROS ────────────────────────────────────────────────
-export const MARCOS_LEGAIS = [
+export const MARCOS_LEGAIS = dados([
   {
     id: "doacao-direta",
     nome: "Doação Direta",
@@ -2602,7 +2603,7 @@ export const MARCOS_LEGAIS = [
       "Qualquer OSC com CNPJ ativo há mais de 3 anos e regularidade fiscal",
     ],
   },
-];
+]);
 
 // Cálculo de benefício fiscal estimado.
 // A conta fica em packages/shared/src/regras/fiscal.ts (estimarBeneficioFiscal);

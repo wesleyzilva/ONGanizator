@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",
-    "build": "next build",
+    "build": "node scripts/idiomas.mjs build",
+    "dev:en": "node scripts/idiomas.mjs dev en",
     "start": "next start",
     "lint": "next lint"
   },

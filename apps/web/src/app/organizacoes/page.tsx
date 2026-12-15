@@ -4,21 +4,22 @@ import { Pagina } from '@/components/ui/Pagina';
 import { Cartao } from '@/components/ui/Cartao';
 import { Botao } from '@/components/ui/Botao';
 import Link from 'next/link';
+import { t } from '@/i18n';
 
 export default async function OrganizacoesPage() {
   const { data } = await api.organizacoes();
 
   const tipoLabel: Record<string, string> = {
-    ong: 'ONG',
-    cooperativa: 'Cooperativa',
-    negocio_social: 'Negócio Social',
+    ong: t('ONG'),
+    cooperativa: t('Cooperativa'),
+    negocio_social: t('Negócio Social'),
   };
 
   return (
     <Pagina
-      titulo="Organizações"
-      descricao={<>{data.length} organizações cadastradas</>}
-      acoes={<Botao href="/organizacoes/nova/editar">+ Nova Organização</Botao>}
+      titulo={t('Organizações')}
+      descricao={<>{data.length} {t('organizações cadastradas')}</>}
+      acoes={<Botao href="/organizacoes/nova/editar">{t('+ Nova Organização')}</Botao>}
     >
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -37,11 +38,11 @@ export default async function OrganizacoesPage() {
 
               <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-gray-400">Score</p>
+                  <p className="text-xs text-gray-400">{t('Score')}</p>
                   <p className="text-lg font-bold text-brand-600">{org.score}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-xs text-gray-400">ODS</p>
+                  <p className="text-xs text-gray-400">{t('ODS')}</p>
                   <p className="text-xs font-medium text-gray-600">{org.ods.map((o: number) => `#${o}`).join(' ')}</p>
                 </div>
               </div>

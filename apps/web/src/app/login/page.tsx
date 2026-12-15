@@ -6,16 +6,18 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { DEMO_USERS, getUser, ROLE_TO_PERSPECTIVE, setUser, UserProfile, UserRole } from '@/lib/mockAuth';
 import { PERSPECTIVE_LABELS } from '@/lib/perspective';
-import { CARTA_DO_FOUNDER, MARCA } from '@/lib/brand';
+import { CARTA, MARCA } from '@/lib/brand';
+import { TrocaDeIdioma } from '@/components/ui/TrocaDeIdioma';
 import { MarcaSimbolo } from '@/components/ui/MarcaSimbolo';
+import { t } from '@/i18n';
 
 const ROLE_LABELS: Record<UserRole, string> = {
-  administrador: 'Administrador',
-  ong: 'ONG',
-  investidor: 'Investidor',
-  advogado: 'Advogado',
-  contador: 'Contador',
-  fundacao: 'Fundação / Instituto',
+  administrador: t('Administrador'),
+  ong: t('ONG'),
+  investidor: t('Investidor'),
+  advogado: t('Advogado'),
+  contador: t('Contador'),
+  fundacao: t('Fundação / Instituto'),
 };
 
 const CAMPO =
@@ -23,7 +25,7 @@ const CAMPO =
 
 export default function LoginPage() {
   const [current, setCurrent] = useState<Partial<UserProfile>>({
-    name: 'Administrador Demo',
+    name: t('Administrador Demo'),
     email: 'admin@onganizator.com.br',
     role: 'administrador',
   });
@@ -43,7 +45,7 @@ export default function LoginPage() {
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!current.email || !current.name || !current.role) {
-      setMessage('Preencha nome, email e perfil para continuar.');
+      setMessage(t('Preencha nome, email e perfil para continuar.'));
       return;
     }
 
@@ -69,9 +71,9 @@ export default function LoginPage() {
       {isSwitching ? (
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h1 id="entrada-titulo" className="text-2xl font-bold tracking-tight text-gray-900">Trocar perfil</h1>
+            <h1 id="entrada-titulo" className="text-2xl font-bold tracking-tight text-gray-900">{t('Trocar perfil')}</h1>
             <p className="mt-2 text-sm leading-relaxed text-gray-600">
-              Selecione outro perfil para mudar a jornada ativa. Seus dados de sessão serão atualizados.
+              {t('Selecione outro perfil para mudar a jornada ativa. Seus dados de sessão serão atualizados.')}
             </p>
           </div>
           <button
@@ -79,14 +81,14 @@ export default function LoginPage() {
             className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900"
           >
             <ArrowLeft className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-            Voltar
+            {t('Voltar')}
           </button>
         </div>
       ) : (
         <>
-          <h2 id="entrada-titulo" className="text-xl font-bold text-gray-900">Por onde você quer entrar?</h2>
+          <h2 id="entrada-titulo" className="text-xl font-bold text-gray-900">{t('Por onde você quer entrar?')}</h2>
           <p className="mt-2 text-sm leading-relaxed text-gray-600">
-            Esta é uma demonstração com dados de exemplo. Cada perfil abre a plataforma do ponto de vista de quem a usa.
+            {t('Esta é uma demonstração com dados de exemplo. Cada perfil abre a plataforma do ponto de vista de quem a usa.')}
           </p>
         </>
       )}
@@ -116,11 +118,11 @@ export default function LoginPage() {
 
       <details className="mt-4 rounded-xl border border-gray-200 bg-white">
         <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-gray-700 hover:text-gray-900">
-          Entrar com meu nome e e-mail
+          {t('Entrar com meu nome e e-mail')}
         </summary>
         <form className="space-y-4 border-t border-gray-100 p-4" onSubmit={handleSubmit}>
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-gray-700">Nome</label>
+            <label htmlFor="name" className="block text-sm font-medium text-gray-700">{t('Nome')}</label>
             <input
               id="name"
               type="text"
@@ -130,7 +132,7 @@ export default function LoginPage() {
             />
           </div>
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
+            <label htmlFor="email" className="block text-sm font-medium text-gray-700">{t('Email')}</label>
             <input
               id="email"
               type="email"
@@ -140,7 +142,7 @@ export default function LoginPage() {
             />
           </div>
           <div>
-            <label htmlFor="role" className="block text-sm font-medium text-gray-700">Perfil</label>
+            <label htmlFor="role" className="block text-sm font-medium text-gray-700">{t('Perfil')}</label>
             <select
               id="role"
               value={current.role}
@@ -157,15 +159,15 @@ export default function LoginPage() {
             type="submit"
             className="w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
           >
-            Entrar
+            {t('Entrar')}
           </button>
         </form>
       </details>
 
       <p className="mt-4 text-sm text-gray-600">
-        Ainda não tem perfil?{' '}
+        {t('Ainda não tem perfil?')}{' '}
         <Link href="/registro" className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800">
-          Criar novo perfil
+          {t('Criar novo perfil')}
         </Link>
       </p>
     </section>
@@ -188,6 +190,9 @@ export default function LoginPage() {
           <div className="flex items-center gap-2.5">
             <MarcaSimbolo />
             <span className="font-titulo text-lg font-bold text-gray-900">{MARCA.nome}</span>
+            <div className="ml-auto">
+              <TrocaDeIdioma />
+            </div>
           </div>
 
           <h1 className="mt-10 max-w-[16ch] text-4xl font-bold leading-[1.1] tracking-tight text-gray-900 sm:text-5xl sm:leading-[1.08]">
@@ -197,12 +202,12 @@ export default function LoginPage() {
 
           <figure className="mt-10 max-w-[34rem] border-l-2 border-accent-500 pl-5">
             <blockquote className="space-y-3 leading-relaxed text-gray-700">
-              {CARTA_DO_FOUNDER.paragrafos.map((paragrafo) => (
+              {CARTA.paragrafos.map((paragrafo) => (
                 <p key={paragrafo}>{paragrafo}</p>
               ))}
             </blockquote>
             <figcaption className="mt-3 text-sm text-gray-500">
-              <span className="font-semibold text-gray-900">{CARTA_DO_FOUNDER.assinatura}</span>, {CARTA_DO_FOUNDER.papel}
+              <span className="font-semibold text-gray-900">{CARTA.assinatura}</span>, {CARTA.papel}
             </figcaption>
           </figure>
         </section>

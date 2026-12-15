@@ -233,3 +233,55 @@ Próximos, cada um pequeno e conferível com `npm test`, build e comparação de
 | 5 | A identidade anterior (`atual`) e a direção Grace continuam no código e aparecem no guia `/identidade`. Apagar quando a troca estiver consolidada? | Founder |
 | 6 | Emoji que é conteúdo (medalhas dos selos, bandeiras de risco): fica ou vira ícone? | Founder |
 | 7 | `/perfil` só abre para o Administrador; os outros perfis não chegam à própria tela de perfil. Foi mantido como estava. É assim que deve ser? | Founder |
+
+---
+
+## 10. Idiomas
+
+O site sai em português e em inglês. O idioma é escolhido na construção, como a identidade.
+
+| O quê | Onde |
+|---|---|
+| Idioma da construção | `NEXT_PUBLIC_IDIOMA` (`pt` ou `en`), lido em `apps/web/src/i18n/index.ts` e em `apps/web/next.config.js` |
+| Texto de tela | Em português, dentro de `t('...')`, na própria tela |
+| Tradução | `apps/web/src/i18n/en.json`: a chave é o texto em português |
+| Texto igual nos dois idiomas | `apps/web/src/i18n/iguais.json`: nome de pessoa, organização, cidade, lei, plano e fonte |
+| Rótulo de chave técnica | `apps/web/src/lib/rotulos.ts`: situação, frequência, papel, tipo, selo, ODS e os textos da regra de match |
+| Dados de exemplo | `apps/web/src/lib/mockData.ts`: cada `export const` passa por `dados(...)` |
+| Textos da identidade | `apps/web/src/lib/brand.ts`, campo `en`; a ideia de cada tema, em `apps/web/design/temas.json`, campo `ideia_en` |
+| Datas, números e moeda | `LOCALE`, de `apps/web/src/i18n` |
+| Raiz do site e endereço no outro idioma | `caminhoSemRaiz` e `enderecoNoIdioma`, de `apps/web/src/i18n` |
+| Botão de troca | `apps/web/src/components/ui/TrocaDeIdioma.tsx` |
+| As duas construções | `apps/web/scripts/idiomas.mjs` |
+
+### Como funciona
+
+- `npm run build --workspace=apps/web` constrói duas vezes: o inglês vai para `out/en/` e o português para `out/`. O endereço em inglês é o mesmo da página em português, com `/en` depois da raiz do site.
+- Não há troca de idioma em tempo de uso. O botão PT | EN é um link para a mesma página no outro site, e a página já sai pronta no idioma, sem piscar.
+- O botão fica no cabeçalho. Página que abre sem cabeçalho (`PUBLIC_PATHS`, em `Shell.tsx`: a entrada e o registro) leva o próprio `<TrocaDeIdioma />`. O teste confere.
+- Em desenvolvimento, `npm run dev` abre em português e `npm run dev:en --workspace=apps/web` abre em inglês.
+- A regra de negócio e os dados não sabem de idioma: continuam em português. A tradução acontece só na hora de aparecer.
+
+### Escrever texto novo
+
+1. Escreva em português dentro de `t()`: `{t('Salvar')}`, `placeholder={t('Seu e-mail')}`, `t('{0} projetos', total)`.
+2. Acrescente a tradução em `en.json`, no mesmo commit. Se o texto é igual nos dois idiomas (um nome próprio), ele entra em `iguais.json`, e não em `en.json`.
+3. Rode `npm test`: ele acusa texto fora de `t()`, tradução que falta, tradução sem uso, marcador `{0}` que não bate e chave técnica escrita crua na tela.
+
+### Chave técnica não é texto
+
+Uma chave dos dados (`'receita'`, `'em_andamento'`, `'trimestral'`) serve para comparar e para indexar. Ela não muda com o idioma.
+
+- `dados(...)` não traduz o que tem forma de chave (minúsculas, sem espaço), mesmo que a palavra esteja no dicionário. A exceção é a propriedade `unidade`, que é sempre texto.
+- Para mostrar uma chave, passe por um rótulo de `lib/rotulos.ts`: `rotuloDaSituacao(item.status)`, `rotuloDaFrequencia(meta.frequencia)`. Chave nova nos dados pede rótulo novo ali.
+- Em `<option>`, a chave fica em `value` e o rótulo no texto: `<option value={f}>{rotuloDaFrequencia(f)}</option>`.
+- A chave de `t()` é sempre um texto fixo. `t(variavel)` não passa no teste, porque ninguém consegue conferir a tradução.
+- O texto que a regra de match devolve pronto, em português, é montado de novo no idioma da tela por `rotuloDoMatch`. Texto novo na regra pede padrão novo em `PADROES_DO_MATCH`; o teste acusa.
+
+### Cuidados
+
+- A raiz do site muda com o idioma (`/ONGanizator` e `/ONGanizator/en`). Nenhuma tela escreve a raiz: use `caminhoSemRaiz` para saber em que página está e `enderecoNoIdioma` para apontar para o outro idioma.
+- Frase com o nome do produto: `t('Bem-vindo {0}!', MARCA.aoNome)`. Em inglês as formas com artigo são só o nome, e a frase em inglês leva a própria preposição.
+- O arquivo que já usa o nome `t` para outra coisa importa `tr`, que é a mesma função.
+- O rótulo de uma chave que ainda não tem entrada em `lib/rotulos.ts` mostra a própria chave. O teste vê a chave escrita direto na tela, mas não vê o rótulo que falta.
+- O que o teste não vê: se o inglês está bom, e o que só aparece depois de um clique. Isso é revisão de gente, com o site aberto nos dois idiomas.

@@ -1,3 +1,6 @@
+import { t } from '@/i18n';
+import { rotuloDaSituacao } from '@/lib/rotulos';
+
 type Severidade = 'Alta' | 'Média' | 'Baixa';
 type StatusRisco = 'pendente' | 'em regularização' | 'em monitoramento' | 'resolvido';
 
@@ -15,71 +18,71 @@ interface Categoria {
 
 const CATEGORIAS: Categoria[] = [
   {
-    titulo: 'Jurídico',
+    titulo: t('Jurídico'),
     itens: [
       {
-        descricao: 'Estatuto desatualizado',
+        descricao: t('Estatuto desatualizado'),
         severidade: 'Alta',
         status: 'pendente',
-        recomendacao: 'Atualizar estatuto social com advogado especialista.',
+        recomendacao: t('Atualizar estatuto social com advogado especialista.'),
       },
       {
-        descricao: 'Certidões vencidas (FGTS, Receita, PGFN)',
+        descricao: t('Certidões vencidas (FGTS, Receita, PGFN)'),
         severidade: 'Alta',
         status: 'em regularização',
-        recomendacao: 'Emitir certidões pela plataforma Receita Federal.',
+        recomendacao: t('Emitir certidões pela plataforma Receita Federal.'),
       },
       {
-        descricao: 'Ausência de Conselho Fiscal ativo',
+        descricao: t('Ausência de Conselho Fiscal ativo'),
         severidade: 'Média',
         status: 'pendente',
-        recomendacao: 'Convocar assembleia para eleição do conselho.',
+        recomendacao: t('Convocar assembleia para eleição do conselho.'),
       },
     ],
   },
   {
-    titulo: 'Financeiro',
+    titulo: t('Financeiro'),
     itens: [
       {
-        descricao: 'DRE sem auditoria independente',
+        descricao: t('DRE sem auditoria independente'),
         severidade: 'Alta',
         status: 'pendente',
-        recomendacao: 'Contratar auditoria para projetos acima de R$500k.',
+        recomendacao: t('Contratar auditoria para projetos acima de R$500k.'),
       },
       {
-        descricao: 'Pendências de prestação de contas de convênio anterior',
+        descricao: t('Pendências de prestação de contas de convênio anterior'),
         severidade: 'Alta',
         status: 'resolvido',
-        recomendacao: 'Arquivar documentação de resolução.',
+        recomendacao: t('Arquivar documentação de resolução.'),
       },
       {
-        descricao: 'Fluxo de caixa sem reserva mínima (3 meses)',
+        descricao: t('Fluxo de caixa sem reserva mínima (3 meses)'),
         severidade: 'Média',
         status: 'em monitoramento',
-        recomendacao: 'Constituir fundo de reserva operacional.',
+        recomendacao: t('Constituir fundo de reserva operacional.'),
       },
     ],
   },
   {
-    titulo: 'Reputacional',
+    titulo: t('Reputacional'),
     itens: [
       {
-        descricao: 'Ausência de política de comunicação de crise',
+        descricao: t('Ausência de política de comunicação de crise'),
         severidade: 'Média',
         status: 'pendente',
-        recomendacao: 'Elaborar manual de comunicação de crise.',
+        recomendacao: t('Elaborar manual de comunicação de crise.'),
       },
       {
-        descricao: 'Ausência de canal de denúncias (whistleblower)',
+        descricao: t('Ausência de canal de denúncias (whistleblower)'),
         severidade: 'Média',
         status: 'pendente',
-        recomendacao: 'Implementar canal via plataformas como EthicsLine.',
+        recomendacao: t('Implementar canal via plataformas como EthicsLine.'),
       },
       {
-        descricao: 'Baixo índice de transparência no portal (sem relatório anual público)',
+        descricao: t('Baixo índice de transparência no portal (sem relatório anual público)'),
         severidade: 'Alta',
         status: 'pendente',
-        recomendacao: 'Publicar relatório anual no site institucional.',
+        recomendacao: t('Publicar relatório anual no site institucional.'),
       },
     ],
   },
@@ -111,7 +114,7 @@ const semaforoCls =
     : 'bg-green-100 text-green-700 border-green-300';
 
 const semaforoLabel =
-  altasPendentes > 2 ? '🔴 Risco Elevado' : altasPendentes > 0 ? '🟡 Risco Moderado' : '🟢 Risco Baixo';
+  altasPendentes > 2 ? t('🔴 Risco Elevado') : altasPendentes > 0 ? t('🟡 Risco Moderado') : t('🟢 Risco Baixo');
 
 export default function RiscoPage() {
   return (
@@ -119,9 +122,9 @@ export default function RiscoPage() {
       {/* header */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">Risco Reputacional</h1>
+          <h1 className="text-2xl font-bold text-gray-800">{t('Risco Reputacional')}</h1>
           <p className="text-sm text-gray-500 mt-1">
-            Análise de riscos jurídicos, financeiros e reputacionais da sua organização.
+            {t('Análise de riscos jurídicos, financeiros e reputacionais da sua organização.')}
           </p>
         </div>
         {/* semáforo de risco geral */}
@@ -151,11 +154,11 @@ export default function RiscoPage() {
                       <span
                         className={`text-xs px-2 py-0.5 rounded-full font-medium ${STATUS_CLS[item.status]}`}
                       >
-                        {item.status}
+                        {rotuloDaSituacao(item.status)}
                       </span>
                     </div>
                     <p className="text-xs text-gray-500">
-                      <span className="font-medium text-gray-600">Recomendação:</span> {item.recomendacao}
+                      <span className="font-medium text-gray-600">{t('Recomendação:')}</span> {item.recomendacao}
                     </p>
                   </div>
                 </div>
@@ -167,7 +170,7 @@ export default function RiscoPage() {
 
       {/* rodapé legal */}
       <p className="text-xs text-gray-400 border-t border-gray-100 pt-4">
-        Este relatório é gerado com base nos dados declarados e não substitui assessoria jurídica profissional.
+        {t('Este relatório é gerado com base nos dados declarados e não substitui assessoria jurídica profissional.')}
       </p>
     </div>
   );

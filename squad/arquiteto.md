@@ -12,7 +12,7 @@ Decidir o desenho antes do código, para que a mudança caiba numa pessoa só ma
 ## Cuida de
 
 - `AGENTS.md` e os documentos `Arquitetura-*.md`.
-- Os lugares únicos: nome em `apps/web/src/lib/brand.ts`, tema em `apps/web/design/temas.json`, funções em `MODULOS` (`apps/web/src/lib/perspective.ts`), regras em `packages/shared/src/regras/`.
+- Os lugares únicos: nome em `apps/web/src/lib/brand.ts`, tema em `apps/web/design/temas.json`, funções em `MODULOS` (`apps/web/src/lib/perspective.ts`), regras em `packages/shared/src/regras/`, textos das telas e traduções em `apps/web/src/i18n/`, rótulos das chaves em `apps/web/src/lib/rotulos.ts`.
 - O contrato de `packages/shared`.
 - As decisões do `productBacklog/raidLog.md`.
 

@@ -15,6 +15,7 @@ Datas e metas são proposta de planejamento, não compromisso. Quem decide é o 
 | Feito | Como conferir |
 |---|---|
 | Demonstração no ar: 37 páginas, 21 funções no menu e 6 perfis | [Demonstração](https://wesleyzilva.github.io/ONGanizator/) |
+| Telas em português e em inglês, com a troca no topo de cada tela | [Demonstração em inglês](https://wesleyzilva.github.io/ONGanizator/en/) |
 | Regras de negócio em um lugar só, com teste | `npm test` |
 | Produto que roda com a IA desligada | [`Arquitetura-IA-Independencia.md`](Arquitetura-IA-Independencia.md) |
 | Nome, tema, funções e blocos de página em um lugar só | [`Arquitetura-Design.md`](Arquitetura-Design.md) |
@@ -280,7 +281,7 @@ O que precisa estar verdadeiro até a primeira porta, em 26/01/2027.
 
 **O1. Produto apresentável.** Qualquer pessoa entende o produto em cinco minutos, em português ou em inglês.
 
-- [ ] **KR1.** Todas as telas da demonstração nos dois idiomas, com a troca no topo. _Em andamento._
+- [x] **KR1.** Todas as telas da demonstração nos dois idiomas, com a troca no topo. _Feito._
 - [ ] **KR2.** Página pública para investidores, com a fonte de cada número. _A fazer._
 - [ ] **KR3.** Pesquisa de marca no INPI e de domínio feita para o nome. _Depende do founder._
 
@@ -593,6 +594,7 @@ Nenhum valor desta seção é cotação. Os tetos vêm dos editais. As linhas de
 | Escolher o edital alvo: PIPE Jornada Tecnológica, com prazo em janeiro, ou PIPE Fase 1, sem prazo | Founder | Pendente |
 | Aprovar o desenho de pagamentos e a via da taxa: cobrança separada ou repasse dividido no provedor | Founder | Pendente |
 | Revisar a carta do founder e os textos da identidade, que foram ao ar como rascunho | Founder | Pendente |
+| Passar o inglês das telas por alguém fluente antes da primeira conversa com investidor de fora: a tradução foi feita com IA | Founder | Pendente |
 
 ### Ações imediatas (dezembro e janeiro)
 

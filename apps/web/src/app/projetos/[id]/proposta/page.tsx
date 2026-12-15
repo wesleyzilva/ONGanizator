@@ -1,35 +1,37 @@
 import { PROJECTS, MARCOS_LEGAIS, SELO_CRITERIOS, getProjetoDetalhes } from '@/lib/mockData';
 import { MARCA } from '@/lib/brand';
 import Link from 'next/link';
+import { LOCALE, t } from '@/i18n';
+import { rotuloDoOds } from '@/lib/rotulos';
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ id: p.id }));
 }
 
 const ODS_NOME: Record<number, string> = {
-  1: 'Erradicação da Pobreza',
-  2: 'Fome Zero',
-  3: 'Saúde e Bem-Estar',
-  4: 'Educação de Qualidade',
-  5: 'Igualdade de Gênero',
-  6: 'Água Potável e Saneamento',
-  7: 'Energia Limpa',
-  8: 'Trabalho Decente e Crescimento Econômico',
-  9: 'Indústria, Inovação e Infraestrutura',
-  10: 'Redução das Desigualdades',
-  11: 'Cidades Sustentáveis',
-  12: 'Consumo e Produção Responsáveis',
-  13: 'Ação Climática',
-  14: 'Vida na Água',
-  15: 'Vida Terrestre',
-  16: 'Paz, Justiça e Instituições Eficazes',
-  17: 'Parcerias e Meios de Implementação',
+  1: t('Erradicação da Pobreza'),
+  2: t('Fome Zero'),
+  3: t('Saúde e Bem-Estar'),
+  4: t('Educação de Qualidade'),
+  5: t('Igualdade de Gênero'),
+  6: t('Água Potável e Saneamento'),
+  7: t('Energia Limpa'),
+  8: t('Trabalho Decente e Crescimento Econômico'),
+  9: t('Indústria, Inovação e Infraestrutura'),
+  10: t('Redução das Desigualdades'),
+  11: t('Cidades Sustentáveis'),
+  12: t('Consumo e Produção Responsáveis'),
+  13: t('Ação Climática'),
+  14: t('Vida na Água'),
+  15: t('Vida Terrestre'),
+  16: t('Paz, Justiça e Instituições Eficazes'),
+  17: t('Parcerias e Meios de Implementação'),
 };
 
 function fmt(n: number) {
   return n >= 1_000_000
-    ? `R$ ${(n / 1_000_000).toFixed(1)} milhão`
-    : `R$ ${(n / 1_000).toFixed(0)} mil`;
+    ? t('R$ {0} milhão', (n / 1_000_000).toFixed(1))
+    : t('R$ {0} mil', (n / 1_000).toFixed(0));
 }
 
 function pct(realizado: number, alvo: number) {
@@ -59,8 +61,8 @@ export default async function PropostePage({
   if (!detalhes) {
     return (
       <div className="p-8 text-center text-gray-500">
-        Projeto não encontrado.{' '}
-        <Link href="/projetos" className="text-brand-600 underline">Voltar</Link>
+        {t('Projeto não encontrado.')}{' '}
+        <Link href="/projetos" className="text-brand-600 underline">{t('Voltar')}</Link>
       </div>
     );
   }
@@ -77,10 +79,10 @@ export default async function PropostePage({
   // Contrapartidas padrão + mecanismo-específicas
   const contrapartidas = [
     ...(mecanismo?.beneficiosEmpresa ?? []),
-    `Menção em todos os relatórios públicos do projeto ${projeto.titulo}`,
-    `Logo do patrocinador no material de comunicação do projeto`,
-    `Acesso a relatórios de impacto e indicadores em tempo real via ${MARCA.nome}`,
-    selos ? `Projeto certificado com Selo ${selos.label} — auditável e verificável` : null,
+    t('Menção em todos os relatórios públicos do projeto {0}', projeto.titulo),
+    t('Logo do patrocinador no material de comunicação do projeto'),
+    t('Acesso a relatórios de impacto e indicadores em tempo real via {0}', MARCA.nome),
+    selos ? t('Projeto certificado com Selo {0} — auditável e verificável', selos.label) : null,
   ].filter(Boolean) as string[];
 
   return (
@@ -88,9 +90,9 @@ export default async function PropostePage({
       {/* ── Navegação ──────────────────────────────────────────────────── */}
       <div className="flex items-center justify-between print:hidden">
         <Link href={`/projetos/${id}`} className="text-sm text-gray-400 hover:text-brand-600">
-          ← Voltar ao projeto
+          {t('← Voltar ao projeto')}
         </Link>
-        <span className="text-xs text-gray-400 italic">Use Ctrl+P / Cmd+P para imprimir</span>
+        <span className="text-xs text-gray-400 italic">{t('Use Ctrl+P / Cmd+P para imprimir')}</span>
       </div>
 
       {/* ── Capa da proposta ───────────────────────────────────────────── */}
@@ -98,7 +100,7 @@ export default async function PropostePage({
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-2">
             <p className="text-brand-200 text-sm font-medium uppercase tracking-widest">
-              Proposta de Patrocínio
+              {t('Proposta de Patrocínio')}
             </p>
             <h1 className="text-3xl font-bold leading-tight">{projeto.titulo}</h1>
             <p className="text-brand-100 text-base max-w-xl">{projeto.descricao}</p>
@@ -106,7 +108,7 @@ export default async function PropostePage({
           {selos && (
             <div className="shrink-0 text-center bg-white/10 rounded-xl px-5 py-3">
               <div className="text-3xl">{selos.icon}</div>
-              <div className="text-xs text-brand-100 mt-1">Selo {selos.label}</div>
+              <div className="text-xs text-brand-100 mt-1">{t('Selo')} {selos.label}</div>
             </div>
           )}
         </div>
@@ -114,21 +116,21 @@ export default async function PropostePage({
         <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div className="bg-white/10 rounded-lg p-3 text-center">
             <div className="text-xl font-bold">{fmt(projeto.valorMeta)}</div>
-            <div className="text-brand-200 text-xs">Meta total</div>
+            <div className="text-brand-200 text-xs">{t('Meta total')}</div>
           </div>
           <div className="bg-white/10 rounded-lg p-3 text-center">
             <div className="text-xl font-bold">{fmt(valorRestante)}</div>
-            <div className="text-brand-200 text-xs">Ainda a captar</div>
+            <div className="text-brand-200 text-xs">{t('Ainda a captar')}</div>
           </div>
           <div className="bg-white/10 rounded-lg p-3 text-center">
             <div className="text-xl font-bold">
-              {projeto.beneficiarios.toLocaleString('pt-BR')}
+              {projeto.beneficiarios.toLocaleString(LOCALE)}
             </div>
-            <div className="text-brand-200 text-xs">Beneficiários</div>
+            <div className="text-brand-200 text-xs">{t('Beneficiários')}</div>
           </div>
           <div className="bg-white/10 rounded-lg p-3 text-center">
             <div className="text-xl font-bold">{percentualCaptado}%</div>
-            <div className="text-brand-200 text-xs">Captado</div>
+            <div className="text-brand-200 text-xs">{t('Captado')}</div>
           </div>
         </div>
 
@@ -141,7 +143,7 @@ export default async function PropostePage({
             />
           </div>
           <p className="text-brand-200 text-xs mt-1">
-            {fmt(projeto.valorCaptado)} captados de {fmt(projeto.valorMeta)}
+            {fmt(projeto.valorCaptado)} {t('captados de')} {fmt(projeto.valorMeta)}
           </p>
         </div>
 
@@ -149,7 +151,7 @@ export default async function PropostePage({
         <div className="mt-5 flex flex-wrap gap-2">
           {projeto.ods.map((o: number) => (
             <span key={o} className="px-2 py-1 bg-white/15 rounded-lg text-xs font-medium">
-              ODS {o} — {ODS_NOME[o] ?? ''}
+              {rotuloDoOds(o)} — {ODS_NOME[o] ?? ''}
             </span>
           ))}
         </div>
@@ -167,7 +169,7 @@ export default async function PropostePage({
         <section>
           <h2 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
             <span className="w-7 h-7 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center font-bold">1</span>
-            Objetivo do Projeto
+            {t('Objetivo do Projeto')}
           </h2>
           <div className="space-y-3">
             {objetivos.map((obj: any) => (
@@ -179,13 +181,13 @@ export default async function PropostePage({
                     <p className="text-sm text-gray-600 mt-1">{obj.descricao}</p>
                     {obj.indicadorPrincipal && (
                       <p className="text-xs text-brand-600 mt-2 font-medium">
-                        Indicador principal: {obj.indicadorPrincipal}
+                        {t('Indicador principal:')} {obj.indicadorPrincipal}
                       </p>
                     )}
                     <div className="flex gap-1 mt-2">
                       {obj.ods?.map((o: number) => (
                         <span key={o} className="px-1.5 py-0.5 bg-green-50 text-green-700 text-xs rounded font-medium">
-                          ODS {o}
+                          {rotuloDoOds(o)}
                         </span>
                       ))}
                     </div>
@@ -202,17 +204,17 @@ export default async function PropostePage({
         <section>
           <h2 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
             <span className="w-7 h-7 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center font-bold">2</span>
-            Metas e Indicadores de Impacto
+            {t('Metas e Indicadores de Impacto')}
           </h2>
           <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
             <table className="w-full text-sm">
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Meta</th>
-                  <th className="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Alvo</th>
-                  <th className="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Realizado</th>
-                  <th className="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Progresso</th>
-                  <th className="px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Prazo</th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase">{t('Meta')}</th>
+                  <th className="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase">{t('Alvo')}</th>
+                  <th className="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase">{t('Realizado')}</th>
+                  <th className="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase">{t('Progresso')}</th>
+                  <th className="px-4 py-3 text-xs font-semibold text-gray-500 uppercase">{t('Prazo')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -227,10 +229,10 @@ export default async function PropostePage({
                         <p className="text-xs text-gray-400">{meta.indicador}</p>
                       </td>
                       <td className="px-4 py-3 text-right font-medium text-gray-700">
-                        {meta.alvo.toLocaleString('pt-BR')} {meta.unidade}
+                        {meta.alvo.toLocaleString(LOCALE)} {meta.unidade}
                       </td>
                       <td className="px-4 py-3 text-right font-medium text-gray-700">
-                        {meta.realizado.toLocaleString('pt-BR')} {meta.unidade}
+                        {meta.realizado.toLocaleString(LOCALE)} {meta.unidade}
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2 justify-end">
@@ -255,11 +257,11 @@ export default async function PropostePage({
         <section>
           <h2 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
             <span className="w-7 h-7 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center font-bold">3</span>
-            Orçamento do Projeto
+            {t('Orçamento do Projeto')}
           </h2>
           <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
             <div className="p-4 border-b border-gray-100 flex items-center justify-between">
-              <p className="text-sm text-gray-500">Orçamento total aprovado</p>
+              <p className="text-sm text-gray-500">{t('Orçamento total aprovado')}</p>
               <p className="text-xl font-bold text-gray-900">{fmt(orcamento.total)}</p>
             </div>
             {orcamento.rubricas && orcamento.rubricas.length > 0 && (
@@ -296,7 +298,7 @@ export default async function PropostePage({
       <section>
         <h2 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
           <span className="w-7 h-7 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center font-bold">4</span>
-          Modalidade de Captação Recomendada
+          {t('Modalidade de Captação Recomendada')}
         </h2>
         <div className="rounded-xl border border-purple-200 bg-purple-50 p-5 space-y-3">
           <div className="flex items-start gap-3">
@@ -309,28 +311,28 @@ export default async function PropostePage({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
             <div className="bg-white rounded-lg p-3 border border-purple-100">
-              <p className="text-xs text-gray-400 mb-1">Dedução</p>
+              <p className="text-xs text-gray-400 mb-1">{t('Dedução')}</p>
               <p className="font-semibold text-gray-800">{mecanismo?.deducaoLabel ?? '—'}</p>
             </div>
             <div className="bg-white rounded-lg p-3 border border-purple-100">
-              <p className="text-xs text-gray-400 mb-1">Órgão aprovador</p>
+              <p className="text-xs text-gray-400 mb-1">{t('Órgão aprovador')}</p>
               <p className="font-semibold text-gray-800">{mecanismo?.orgaoAprovador ?? '—'}</p>
             </div>
             <div className="bg-white rounded-lg p-3 border border-purple-100">
-              <p className="text-xs text-gray-400 mb-1">Prazo de aprovação</p>
+              <p className="text-xs text-gray-400 mb-1">{t('Prazo de aprovação')}</p>
               <p className="font-semibold text-gray-800">{mecanismo?.prazoAprovacao ?? '—'}</p>
             </div>
           </div>
           {mecanismo?.eligibilidade && (
             <div className="flex flex-wrap gap-2 mt-1">
               {mecanismo.eligibilidade.lucroReal && (
-                <span className="px-2 py-0.5 bg-green-100 text-green-800 text-xs rounded-full">✓ Lucro Real</span>
+                <span className="px-2 py-0.5 bg-green-100 text-green-800 text-xs rounded-full">{t('✓ Lucro Real')}</span>
               )}
               {mecanismo.eligibilidade.lucroPresumido && (
-                <span className="px-2 py-0.5 bg-green-100 text-green-800 text-xs rounded-full">✓ Lucro Presumido</span>
+                <span className="px-2 py-0.5 bg-green-100 text-green-800 text-xs rounded-full">{t('✓ Lucro Presumido')}</span>
               )}
               {mecanismo.eligibilidade.simplesNacional && (
-                <span className="px-2 py-0.5 bg-green-100 text-green-800 text-xs rounded-full">✓ Simples Nacional</span>
+                <span className="px-2 py-0.5 bg-green-100 text-green-800 text-xs rounded-full">{t('✓ Simples Nacional')}</span>
               )}
             </div>
           )}
@@ -341,7 +343,7 @@ export default async function PropostePage({
       <section>
         <h2 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
           <span className="w-7 h-7 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center font-bold">5</span>
-          O Que o Patrocinador Recebe
+          {t('O Que o Patrocinador Recebe')}
         </h2>
         <div className="rounded-xl border border-gray-200 bg-white p-5">
           <ul className="space-y-2">
@@ -359,14 +361,14 @@ export default async function PropostePage({
       <section>
         <h2 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
           <span className="w-7 h-7 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center font-bold">6</span>
-          Próximos Passos
+          {t('Próximos Passos')}
         </h2>
         <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
           {(mecanismo?.etapas ?? [
-            { titulo: 'Due Diligence', desc: 'Verificar documentação e elegibilidade do projeto' },
-            { titulo: 'Formalização', desc: 'Assinatura do Termo de Parceria / Patrocínio' },
-            { titulo: 'Transferência', desc: 'Primeiro aporte conforme marco contratual' },
-            { titulo: 'Acompanhamento', desc: `Relatórios periódicos via plataforma ${MARCA.nome}` },
+            { titulo: t('Due Diligence'), desc: t('Verificar documentação e elegibilidade do projeto') },
+            { titulo: t('Formalização'), desc: t('Assinatura do Termo de Parceria / Patrocínio') },
+            { titulo: t('Transferência'), desc: t('Primeiro aporte conforme marco contratual') },
+            { titulo: t('Acompanhamento'), desc: t('Relatórios periódicos via plataforma {0}', MARCA.nome) },
           ]).map((etapa: any, i: number, arr: any[]) => (
             <div key={i} className={`flex items-start gap-4 p-4 ${i < arr.length - 1 ? 'border-b border-gray-100' : ''}`}>
               <div className="w-7 h-7 rounded-full bg-brand-100 text-brand-700 text-sm font-bold flex items-center justify-center shrink-0">
@@ -383,16 +385,15 @@ export default async function PropostePage({
 
       {/* ── Rodapé da proposta ────────────────────────────────────────── */}
       <div className="rounded-xl bg-gray-50 border border-gray-200 p-5 text-sm text-gray-600 space-y-1">
-        <p className="font-semibold text-gray-800">Contato para parceria</p>
+        <p className="font-semibold text-gray-800">{t('Contato para parceria')}</p>
         {org && (
           <>
-            <p>{org.razaoSocial} · CNPJ {org.cnpj}</p>
-            <p>📍 {org.cidade}, {org.estado} · Área: {org.areaAtuacao}</p>
+            <p>{org.razaoSocial} {t('· CNPJ')} {org.cnpj}</p>
+            <p>📍 {org.cidade}, {org.estado} {t('· Área:')} {org.areaAtuacao}</p>
           </>
         )}
         <p className="text-xs text-gray-400 pt-2 italic">
-          {`Proposta gerada via ${MARCA.nome} em `}{new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}.
-          As informações são verificáveis na plataforma e nos relatórios públicos do projeto.
+          {t('Proposta gerada via {0} em ', MARCA.nome)}{new Date().toLocaleDateString(LOCALE, { day: '2-digit', month: 'long', year: 'numeric' })}{t('. As informações são verificáveis na plataforma e nos relatórios públicos do projeto.')}
         </p>
       </div>
 
@@ -402,13 +403,13 @@ export default async function PropostePage({
           href={`/projetos/${id}`}
           className="px-4 py-2 border border-gray-300 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-50 transition-colors"
         >
-          ← Voltar ao projeto
+          {t('← Voltar ao projeto')}
         </Link>
         <Link
           href={`/projetos/${id}/relatorio/anual`}
           className="px-4 py-2 border border-brand-300 text-brand-700 text-sm font-medium rounded-lg hover:bg-brand-50 transition-colors"
         >
-          📋 Relatório Anual
+          {t('📋 Relatório Anual')}
         </Link>
       </div>
     </div>

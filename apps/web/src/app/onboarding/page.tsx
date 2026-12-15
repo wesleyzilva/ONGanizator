@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { DIAGNOSTICO_DIMENSOES } from '@/lib/mockData';
 import { pontuarDimensaoOnboarding, pontuarOnboarding, seloParaScore } from '@onganizator/shared';
 import { MARCA } from '@/lib/brand';
+import { t } from '@/i18n';
 
 type Resposta = 'sim' | 'nao' | 'parcial' | null;
 
@@ -16,36 +17,36 @@ interface Respostas {
 
 const SELO_INFO = {
   bronze: {
-    label: '🥉 Selo Bronze',
-    desc: 'Organização cadastrada, projeto aprovado para prospecção.',
+    label: t('🥉 Selo Bronze'),
+    desc: t('Organização cadastrada, projeto aprovado para prospecção.'),
     cor: 'bg-amber-50 border-amber-300 text-amber-800',
     corBtn: 'bg-amber-600 hover:bg-amber-700',
-    requisito: 'Mínimo 40% de conformidade nas dimensões básicas.',
-    proxPasso: 'Complete o cadastro da organização e aprove pelo menos um projeto.',
+    requisito: t('Mínimo 40% de conformidade nas dimensões básicas.'),
+    proxPasso: t('Complete o cadastro da organização e aprove pelo menos um projeto.'),
   },
   prata: {
-    label: '🥈 Selo Prata',
-    desc: 'Documentação validada, Key Results cadastrados e metas mensuráveis.',
+    label: t('🥈 Selo Prata'),
+    desc: t('Documentação validada, Key Results cadastrados e metas mensuráveis.'),
     cor: 'bg-gray-50 border-gray-300 text-gray-700',
     corBtn: 'bg-gray-500 hover:bg-gray-600',
-    requisito: 'Mínimo 65% de conformidade nas 5 dimensões.',
-    proxPasso: 'Valide a documentação e cadastre os KRs dos projetos.',
+    requisito: t('Mínimo 65% de conformidade nas 5 dimensões.'),
+    proxPasso: t('Valide a documentação e cadastre os KRs dos projetos.'),
   },
   ouro: {
-    label: '🥇 Selo Ouro',
-    desc: 'Primeira entrega auditável com relatório de impacto e prestação de contas.',
+    label: t('🥇 Selo Ouro'),
+    desc: t('Primeira entrega auditável com relatório de impacto e prestação de contas.'),
     cor: 'bg-yellow-50 border-yellow-300 text-yellow-800',
     corBtn: 'bg-yellow-600 hover:bg-yellow-700',
-    requisito: 'Mínimo 85% de conformidade em todas as dimensões.',
-    proxPasso: 'Publique o relatório anual e conclua o pacote de auditoria.',
+    requisito: t('Mínimo 85% de conformidade em todas as dimensões.'),
+    proxPasso: t('Publique o relatório anual e conclua o pacote de auditoria.'),
   },
   diamante: {
-    label: '💎 Selo Diamante',
-    desc: 'Organização com Captação Ativa e prestação de contas validada.',
+    label: t('💎 Selo Diamante'),
+    desc: t('Organização com Captação Ativa e prestação de contas validada.'),
     cor: 'bg-cyan-50 border-cyan-300 text-cyan-800',
     corBtn: 'bg-cyan-600 hover:bg-cyan-700',
-    requisito: 'Selo Ouro atingido + ao menos 1 projeto com captação concluída e prestação de contas validada.',
-    proxPasso: 'Conclua um projeto com captação e submeta a prestação de contas para validação.',
+    requisito: t('Selo Ouro atingido + ao menos 1 projeto com captação concluída e prestação de contas validada.'),
+    proxPasso: t('Conclua um projeto com captação e submeta a prestação de contas para validação.'),
   },
 } as const;
 
@@ -55,34 +56,34 @@ const SELO_INFO = {
 // Ações prioritárias por dimensão (chaveado pelo id da dimensão: gov, fin, comp, exec, imp)
 const ACOES_POR_DIMENSAO: Record<string, string[]> = {
   gov: [
-    'Atualizar estatuto social com advogado especialista',
-    'Formalizar ata de eleição da diretoria',
-    'Ativar Conselho Fiscal com reuniões regulares',
-    'Registrar assembleia geral anual em ata',
+    t('Atualizar estatuto social com advogado especialista'),
+    t('Formalizar ata de eleição da diretoria'),
+    t('Ativar Conselho Fiscal com reuniões regulares'),
+    t('Registrar assembleia geral anual em ata'),
   ],
   exec: [
-    'Elaborar planejamento estratégico 2024-2026',
-    'Documentar processos operacionais chave',
-    'Definir indicadores de desempenho (KPIs)',
-    'Implantar gestão de riscos básica',
+    t('Elaborar planejamento estratégico 2024-2026'),
+    t('Documentar processos operacionais chave'),
+    t('Definir indicadores de desempenho (KPIs)'),
+    t('Implantar gestão de riscos básica'),
   ],
   fin: [
-    'Contratar contador com experiência em terceiro setor',
-    'Implantar fluxo de caixa mensal',
-    'Elaborar DRE semestral',
-    'Constituir fundo de reserva operacional (3 meses)',
+    t('Contratar contador com experiência em terceiro setor'),
+    t('Implantar fluxo de caixa mensal'),
+    t('Elaborar DRE semestral'),
+    t('Constituir fundo de reserva operacional (3 meses)'),
   ],
   imp: [
-    'Definir teoria da mudança do projeto',
-    'Mapear ODS relacionados à missão',
-    'Implantar coleta de indicadores de impacto',
-    'Produzir relatório de resultados semestral',
+    t('Definir teoria da mudança do projeto'),
+    t('Mapear ODS relacionados à missão'),
+    t('Implantar coleta de indicadores de impacto'),
+    t('Produzir relatório de resultados semestral'),
   ],
   comp: [
-    'Mapear mecanismos de captação elegíveis (Rouanet, FIA)',
-    'Montar portfólio de projetos com KRs',
-    'Cadastrar banco de potenciais financiadores',
-    'Elaborar plano de sustentabilidade financeira',
+    t('Mapear mecanismos de captação elegíveis (Rouanet, FIA)'),
+    t('Montar portfólio de projetos com KRs'),
+    t('Cadastrar banco de potenciais financiadores'),
+    t('Elaborar plano de sustentabilidade financeira'),
   ],
 };
 
@@ -154,11 +155,10 @@ export default function OnboardingPage() {
 
           <div className="space-y-3">
             <h1 className="text-3xl font-bold text-gray-900">
-              {`Bem-vindo ${MARCA.aoNome}!`}
+              {t('Bem-vindo {0}!', MARCA.aoNome)}
             </h1>
             <p className="text-gray-500 text-base leading-relaxed">
-              Vamos fazer um autodiagnóstico rápido para entender a maturidade da sua organização
-              e indicar o <strong>Selo de Credibilidade</strong> mais adequado para vocês.
+              {t('Vamos fazer um autodiagnóstico rápido para entender a maturidade da sua organização e indicar o')} <strong>{t('Selo de Credibilidade')}</strong> {t('mais adequado para vocês.')}
             </p>
           </div>
 
@@ -173,22 +173,22 @@ export default function OnboardingPage() {
           </div>
 
           <div className="space-y-2 text-sm text-gray-500">
-            <p>📋 {totalPerguntas} perguntas em 5 dimensões</p>
-            <p>⏱️ Aproximadamente 5 minutos</p>
-            <p>🎯 Resultado imediato com recomendações</p>
+            <p>📋 {totalPerguntas} {t('perguntas em 5 dimensões')}</p>
+            <p>{t('⏱️ Aproximadamente 5 minutos')}</p>
+            <p>{t('🎯 Resultado imediato com recomendações')}</p>
           </div>
 
           <button
             onClick={() => setEtapa('questionario')}
             className="w-full py-3.5 px-6 rounded-xl bg-brand-600 text-white font-semibold text-base hover:bg-brand-700 transition-colors shadow-md"
           >
-            Iniciar autodiagnóstico →
+            {t('Iniciar autodiagnóstico →')}
           </button>
 
           <p className="text-xs text-gray-400">
-            Já tem uma conta?{' '}
+            {t('Já tem uma conta?')}{' '}
             <Link href="/login" className="text-brand-600 hover:underline">
-              Fazer login
+              {t('Fazer login')}
             </Link>
           </p>
         </div>
@@ -204,8 +204,8 @@ export default function OnboardingPage() {
           {/* progresso geral */}
           <div className="space-y-1">
             <div className="flex justify-between text-xs text-gray-500">
-              <span>Progresso</span>
-              <span>{respondidas}/{totalPerguntas} perguntas</span>
+              <span>{t('Progresso')}</span>
+              <span>{respondidas}/{totalPerguntas} {t('perguntas')}</span>
             </div>
             <ProgressBar current={respondidas} total={totalPerguntas} />
           </div>
@@ -215,7 +215,7 @@ export default function OnboardingPage() {
             <span className="text-3xl">{dimAtual.icone}</span>
             <div>
               <p className="text-xs text-brand-600 font-semibold uppercase tracking-wider">
-                Dimensão {dimIndex + 1} de {DIAGNOSTICO_DIMENSOES.length}
+                {t('Dimensão')} {dimIndex + 1} {t('de')} {DIAGNOSTICO_DIMENSOES.length}
               </p>
               <p className="text-base font-bold text-gray-900">{dimAtual.titulo}</p>
               <p className="text-xs text-gray-500">{dimAtual.descricao}</p>
@@ -237,19 +237,19 @@ export default function OnboardingPage() {
                 onClick={() => responder('sim')}
                 className="py-3 rounded-xl border-2 border-green-200 bg-green-50 text-green-700 font-semibold hover:bg-green-100 hover:border-green-400 transition-colors"
               >
-                ✓ Sim
+                {t('✓ Sim')}
               </button>
               <button
                 onClick={() => responder('parcial')}
                 className="py-3 rounded-xl border-2 border-yellow-200 bg-yellow-50 text-yellow-700 font-semibold hover:bg-yellow-100 hover:border-yellow-400 transition-colors"
               >
-                ◑ Parcial
+                {t('◑ Parcial')}
               </button>
               <button
                 onClick={() => responder('nao')}
                 className="py-3 rounded-xl border-2 border-red-200 bg-red-50 text-red-700 font-semibold hover:bg-red-100 hover:border-red-400 transition-colors"
               >
-                ✗ Não
+                {t('✗ Não')}
               </button>
             </div>
           </div>
@@ -261,7 +261,7 @@ export default function OnboardingPage() {
               disabled={dimIndex === 0 && pergIndex === 0}
               className="text-sm text-gray-500 hover:text-gray-700 disabled:opacity-30"
             >
-              ← Voltar
+              {t('← Voltar')}
             </button>
             <div className="flex gap-1">
               {DIAGNOSTICO_DIMENSOES.map((d, i) => (
@@ -278,7 +278,7 @@ export default function OnboardingPage() {
               ))}
             </div>
             <p className="text-xs text-gray-400">
-              {pergIndex + 1}/{dimAtual.perguntas.length} nesta dimensão
+              {pergIndex + 1}/{dimAtual.perguntas.length} {t('nesta dimensão')}
             </p>
           </div>
         </div>
@@ -311,7 +311,7 @@ export default function OnboardingPage() {
             <p className="text-4xl font-black text-gray-900">
               <span className={scoreCor}>{score}%</span>
             </p>
-            <p className="text-sm text-gray-500 mt-1">índice geral de maturidade</p>
+            <p className="text-sm text-gray-500 mt-1">{t('índice geral de maturidade')}</p>
           </div>
 
           {selo ? (
@@ -322,9 +322,9 @@ export default function OnboardingPage() {
             </div>
           ) : (
             <div className="rounded-2xl border-2 border-gray-200 bg-gray-50 p-5 text-gray-500">
-              <p className="font-bold">Ainda sem selo elegível</p>
+              <p className="font-bold">{t('Ainda sem selo elegível')}</p>
               <p className="text-sm mt-1">
-                Pontuação abaixo de 40%. Foque nas dimensões com menor score para atingir o Selo Bronze.
+                {t('Pontuação abaixo de 40%. Foque nas dimensões com menor score para atingir o Selo Bronze.')}
               </p>
             </div>
           )}
@@ -332,7 +332,7 @@ export default function OnboardingPage() {
 
         {/* score por dimensão */}
         <div className="card p-5 space-y-4">
-          <h2 className="font-bold text-gray-900">Resultado por dimensão</h2>
+          <h2 className="font-bold text-gray-900">{t('Resultado por dimensão')}</h2>
           {scoresPorDim.map((dim) => {
             const cor =
               dim.score >= 80
@@ -368,20 +368,20 @@ export default function OnboardingPage() {
         {/* próximos passos */}
         {selo && (
           <div className="card p-5 space-y-3">
-            <h2 className="font-bold text-gray-900">Próximos passos para {selo.label}</h2>
+            <h2 className="font-bold text-gray-900">{t('Próximos passos para')} {selo.label}</h2>
             <p className="text-sm text-gray-600">{selo.proxPasso}</p>
             <div className="flex gap-3 flex-wrap">
               <Link
                 href="/diagnostico"
                 className="px-4 py-2 rounded-lg border border-brand-300 text-brand-700 text-sm font-medium hover:bg-brand-50"
               >
-                Ver diagnóstico completo
+                {t('Ver diagnóstico completo')}
               </Link>
               <Link
                 href="/organizacoes"
                 className="px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700"
               >
-                Cadastrar organização
+                {t('Cadastrar organização')}
               </Link>
             </div>
           </div>
@@ -389,8 +389,8 @@ export default function OnboardingPage() {
 
         {/* Caminho para o Diamante */}
         <div className="card p-5 space-y-3">
-          <h2 className="font-bold text-gray-900">Seu caminho para o Diamante</h2>
-          <p className="text-xs text-gray-500">{`Os 4 níveis de certificação da plataforma ${MARCA.nome}`}</p>
+          <h2 className="font-bold text-gray-900">{t('Seu caminho para o Diamante')}</h2>
+          <p className="text-xs text-gray-500">{t('Os 4 níveis de certificação da plataforma {0}', MARCA.nome)}</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {(['bronze', 'prata', 'ouro', 'diamante'] as const).map((s, idx) => {
               const ORDEM = ['bronze', 'prata', 'ouro', 'diamante'];
@@ -411,12 +411,12 @@ export default function OnboardingPage() {
                   <p className="font-bold text-sm leading-tight">{SELO_INFO[s].label}</p>
                   {isAtual && (
                     <span className="inline-block text-xs mt-1 px-2 py-0.5 bg-white/70 rounded-full font-medium">
-                      Nível atual
+                      {t('Nível atual')}
                     </span>
                   )}
                   {!isAtual && s === 'diamante' && (
                     <span className="inline-block text-xs mt-1 text-cyan-600 font-medium">
-                      Próximo horizonte
+                      {t('Próximo horizonte')}
                     </span>
                   )}
                 </div>
@@ -425,7 +425,7 @@ export default function OnboardingPage() {
           </div>
           {seloKey === 'ouro' && (
             <p className="text-xs text-cyan-700 font-medium">
-              💎 Você está próximo do Diamante! Conclua um projeto com captação e submeta a prestação de contas.
+              {t('💎 Você está próximo do Diamante! Conclua um projeto com captação e submeta a prestação de contas.')}
             </p>
           )}
         </div>
@@ -437,9 +437,9 @@ export default function OnboardingPage() {
           return (
             <div className="card p-5 space-y-4">
               <div>
-                <h2 className="font-bold text-gray-900">Plano de Ação Prioritário</h2>
+                <h2 className="font-bold text-gray-900">{t('Plano de Ação Prioritário')}</h2>
                 <p className="text-xs text-gray-500 mt-0.5">
-                  Dimensões com score abaixo de 70% — ações sugeridas para avançar
+                  {t('Dimensões com score abaixo de 70% — ações sugeridas para avançar')}
                 </p>
               </div>
               {dimsBaixas.map((dim) => (
@@ -474,13 +474,13 @@ export default function OnboardingPage() {
             }}
             className="px-4 py-2 rounded-lg border border-gray-300 text-gray-600 text-sm hover:bg-gray-50"
           >
-            ↺ Refazer diagnóstico
+            {t('↺ Refazer diagnóstico')}
           </button>
           <Link
             href="/"
             className="px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-medium hover:bg-brand-700"
           >
-            Ir para o painel →
+            {t('Ir para o painel →')}
           </Link>
         </div>
       </div>

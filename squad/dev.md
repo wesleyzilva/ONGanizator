@@ -22,7 +22,7 @@ O desenho do Arquiteto, ou um pedido pequeno direto do founder.
 
 - A mudança e o teste no mesmo commit.
 - Mensagem de commit que diz o porquê.
-- Tela montada com os blocos.
+- Tela montada com os blocos, com o texto dentro de `t()` e a tradução em `en.json`. Chave dos dados aparece por um rótulo de `apps/web/src/lib/rotulos.ts`, nunca crua.
 
 ## Porta de saída
 

@@ -1,5 +1,6 @@
 import { api } from '@/lib/api';
 import Link from 'next/link';
+import { LOCALE, t } from '@/i18n';
 
 const TIPO_ICON: Record<string, string> = {
   marco: '🚩',
@@ -38,21 +39,21 @@ export default async function MonitoramentoPage() {
       {/* Cabeçalho */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Monitoramento & Prestação de Contas</h1>
-          <p className="text-sm text-gray-500 mt-1">Acompanhamento em tempo real de todos os projetos financiados</p>
+          <h1 className="text-2xl font-bold text-gray-900">{t('Monitoramento & Prestação de Contas')}</h1>
+          <p className="text-sm text-gray-500 mt-1">{t('Acompanhamento em tempo real de todos os projetos financiados')}</p>
         </div>
         <Link href="/para-investidores" className="btn-secondary text-sm">
-          Ver página do investidor →
+          {t('Ver página do investidor →')}
         </Link>
       </div>
 
       {/* KPIs de monitoramento */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { v: consolidado.projetosMonitorados, l: 'Projetos monitorados', c: 'text-brand-600' },
-          { v: consolidado.totalRelatorios, l: 'Relatórios publicados', c: 'text-blue-600' },
-          { v: consolidado.totalEvidencias, l: 'Evidências registradas', c: 'text-amber-600' },
-          { v: consolidado.totalDepoimentos, l: 'Depoimentos coletados', c: 'text-violet-600' },
+          { v: consolidado.projetosMonitorados, l: t('Projetos monitorados'), c: 'text-brand-600' },
+          { v: consolidado.totalRelatorios, l: t('Relatórios publicados'), c: 'text-blue-600' },
+          { v: consolidado.totalEvidencias, l: t('Evidências registradas'), c: 'text-amber-600' },
+          { v: consolidado.totalDepoimentos, l: t('Depoimentos coletados'), c: 'text-violet-600' },
         ].map(k => (
           <div key={k.l} className="card text-center">
             <p className={`text-3xl font-bold ${k.c}`}>{k.v}</p>
@@ -63,7 +64,7 @@ export default async function MonitoramentoPage() {
 
       {/* Alertas */}
       <div className="card">
-        <h2 className="font-semibold text-gray-800 mb-3">Status de Conformidade</h2>
+        <h2 className="font-semibold text-gray-800 mb-3">{t('Status de Conformidade')}</h2>
         <div className="space-y-2">
           {consolidado.alertas?.map((a: any, i: number) => (
             <div key={i} className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm ${a.tipo === 'ok' ? 'bg-green-50 text-green-700' : 'bg-amber-50 text-amber-700'}`}>
@@ -76,7 +77,7 @@ export default async function MonitoramentoPage() {
 
       {/* Indicadores consolidados */}
       <div className="card">
-        <h2 className="font-semibold text-gray-800 mb-5">Indicadores de Impacto — Visão Geral</h2>
+        <h2 className="font-semibold text-gray-800 mb-5">{t('Indicadores de Impacto — Visão Geral')}</h2>
         <div className="space-y-4">
           {consolidado.performanceIndicadores?.map((ind: any) => (
             <div key={`${ind.projetoId}-${ind.nome}`}>
@@ -87,7 +88,7 @@ export default async function MonitoramentoPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-semibold text-gray-700">
-                    {ind.realizado.toLocaleString('pt-BR')} / {ind.meta.toLocaleString('pt-BR')} {ind.unidade}
+                    {ind.realizado.toLocaleString(LOCALE)} / {ind.meta.toLocaleString(LOCALE)} {ind.unidade}
                   </span>
                   <span className={`badge text-xs ${ind.status === 'atingido' ? 'bg-green-100 text-green-700' : ind.status === 'no_prazo' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>
                     {ind.percentual}%
@@ -107,7 +108,7 @@ export default async function MonitoramentoPage() {
 
       {/* Timeline global */}
       <div className="card">
-        <h2 className="font-semibold text-gray-800 mb-5">Linha do Tempo — Últimas Atualizações</h2>
+        <h2 className="font-semibold text-gray-800 mb-5">{t('Linha do Tempo — Últimas Atualizações')}</h2>
         <div className="space-y-3">
           {consolidado.ultimasAtualizacoes?.map((ev: any, i: number) => (
             <div key={i} className="flex gap-4 items-start">
@@ -122,7 +123,7 @@ export default async function MonitoramentoPage() {
               <div className="pb-3 flex-1">
                 <div className="flex items-center justify-between">
                   <p className="text-sm font-semibold text-gray-900">{ev.titulo}</p>
-                  <span className="text-xs text-gray-400">{new Date(ev.data).toLocaleDateString('pt-BR')}</span>
+                  <span className="text-xs text-gray-400">{new Date(ev.data).toLocaleDateString(LOCALE)}</span>
                 </div>
                 <p className="text-xs text-gray-500 mt-0.5">{ev.descricao}</p>
               </div>
@@ -140,9 +141,9 @@ export default async function MonitoramentoPage() {
               <p className="text-sm text-gray-400">{p.projeto.organizacaoNome} · {p.projeto.estado}</p>
             </div>
             <div className="text-right">
-              <p className="text-xs text-gray-400">Captado</p>
+              <p className="text-xs text-gray-400">{t('Captado')}</p>
               <p className="text-lg font-bold text-brand-600">
-                {p.resumo.percentualMeta}% da meta
+                {p.resumo.percentualMeta}{t('% da meta')}
               </p>
             </div>
           </div>
@@ -157,7 +158,7 @@ export default async function MonitoramentoPage() {
                     <p className="text-xs text-gray-400">{r.periodo}</p>
                   </div>
                   <span className={`badge text-xs ${r.status === 'publicado' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}`}>
-                    {r.status === 'publicado' ? '✓ Publicado' : 'Em elaboração'}
+                    {r.status === 'publicado' ? t('✓ Publicado') : t('Em elaboração')}
                   </span>
                 </div>
                 <p className="text-xs text-gray-600 leading-relaxed mb-4">{r.resumo}</p>
@@ -171,7 +172,7 @@ export default async function MonitoramentoPage() {
                         <div className="flex justify-between text-xs mb-0.5">
                           <span className="text-gray-600">{ind.nome}</span>
                           <span className="font-medium text-gray-800">
-                            {ind.realizado.toLocaleString('pt-BR')} / {ind.meta.toLocaleString('pt-BR')} {ind.unidade}
+                            {ind.realizado.toLocaleString(LOCALE)} / {ind.meta.toLocaleString(LOCALE)} {ind.unidade}
                           </span>
                         </div>
                         <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
@@ -187,7 +188,7 @@ export default async function MonitoramentoPage() {
 
                 {/* Evidências */}
                 <div className="border-t border-gray-100 pt-3">
-                  <p className="text-xs font-medium text-gray-500 mb-2">Evidências ({r.evidencias?.length})</p>
+                  <p className="text-xs font-medium text-gray-500 mb-2">{t('Evidências (')}{r.evidencias?.length})</p>
                   <div className="flex flex-wrap gap-2">
                     {r.evidencias?.map((ev: any, k: number) => (
                       <div key={k} className="relative group">
@@ -216,7 +217,7 @@ export default async function MonitoramentoPage() {
           {/* Depoimentos */}
           {p.depoimentos?.length > 0 && (
             <div className="bg-brand-50 rounded-2xl p-6 space-y-1">
-              <p className="text-xs font-semibold text-brand-600 uppercase tracking-wide mb-2">Voz dos beneficiários</p>
+              <p className="text-xs font-semibold text-brand-600 uppercase tracking-wide mb-2">{t('Voz dos beneficiários')}</p>
               {p.depoimentos.map((d: any, i: number) => (
                 <div key={i}>
                   <p className="text-gray-700 italic text-sm leading-relaxed">"{d.texto}"</p>

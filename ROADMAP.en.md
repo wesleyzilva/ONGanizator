@@ -15,6 +15,7 @@ Dates and targets are planning proposals, not commitments. The founder decides, 
 | Done | How to check |
 |---|---|
 | Live demo: 37 pages, 21 features in the menu and 6 user profiles | [Demo](https://wesleyzilva.github.io/ONGanizator/) |
+| Screens in Portuguese and in English, with the switch at the top of every screen | [English demo](https://wesleyzilva.github.io/ONGanizator/en/) |
 | Business rules in one place, with tests | `npm test` |
 | A product that runs with AI switched off | [`Arquitetura-IA-Independencia.md`](Arquitetura-IA-Independencia.md) (in Portuguese) |
 | Name, theme, features and page blocks in one place | [`Arquitetura-Design.md`](Arquitetura-Design.md) (in Portuguese) |
@@ -280,7 +281,7 @@ What has to be true by the first gate, on 26 Jan 2027.
 
 **O1. A presentable product.** Anyone understands the product in five minutes, in Portuguese or in English.
 
-- [ ] **KR1.** Every demo screen in both languages, with the switch at the top. _In progress._
+- [x] **KR1.** Every demo screen in both languages, with the switch at the top. _Done._
 - [ ] **KR2.** A public page for investors, with the source of every number. _To do._
 - [ ] **KR3.** Trademark (INPI) and domain search done for the name. _Needs the founder._
 
@@ -593,6 +594,7 @@ No figure in this section is a quote. The ceilings come from the grant calls. Co
 | Choose the target call: PIPE Jornada Tecnológica, with a January deadline, or PIPE Fase 1, with none | Founder | Pending |
 | Approve the payments design and the fee route: separate billing or split payout at the provider | Founder | Pending |
 | Review the founder's note and the identity texts, which went live as drafts | Founder | Pending |
+| Have a fluent reader go over the English screens before the first conversation with a foreign investor: the translation was done with AI | Founder | Pending |
 
 ### Immediate actions (December and January)
 

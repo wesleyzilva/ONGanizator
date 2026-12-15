@@ -6,7 +6,7 @@
 
 SinergIA puts social organizations, the people who invest in them and the professionals who support them at the same table. Everyone works from the same information, from the first assessment to the final accountability report.
 
-**[Open the demo](https://wesleyzilva.github.io/ONGanizator/)**. It runs on sample data and has six user profiles to enter with. The product screens are in Portuguese for now; English is the first item on the [roadmap](ROADMAP.en.md).
+**[Open the demo](https://wesleyzilva.github.io/ONGanizator/en/)**. It runs on sample data and has six user profiles to enter with. The screens are in English and in [Portuguese](https://wesleyzilva.github.io/ONGanizator/): the PT | EN button at the top of every screen switches between them.
 
 > The product was called ONGanizator until December 14, 2026. The repository, the site address and the technical names still use the old name.
 
@@ -43,7 +43,7 @@ What does not exist yet is stated further down, in [Where things stand on Decemb
 
 ## How I build
 
-I am a team of one. For that to work, the architecture has to warn me when I get something wrong, and it cannot depend on my memory. Six decisions hold this together:
+I am a team of one. For that to work, the architecture has to warn me when I get something wrong, and it cannot depend on my memory. Seven decisions hold this together:
 
 | Decision | What it means in practice | Where it lives |
 |---|---|---|
@@ -51,6 +51,7 @@ I am a team of one. For that to work, the architecture has to warn me when I get
 | A business rule is a pure function, with a test | Matching, maturity, seals and the tax estimate live in one place. Pages import them; they do not calculate | `packages/shared/src/regras/` |
 | Name, color and font in one file | Changing the product identity is changing one line. That is how ONGanizator became SinergIA | `apps/web/src/lib/brand.ts`, `apps/web/design/temas.json` |
 | Every feature is a module | One entry defines the menu and the permissions of the six profiles. A new feature is that entry plus the page | `apps/web/src/lib/perspective.ts` |
+| The language is chosen at build time | I write the text in Portuguese, inside `t()`. The translation is one file, and a test flags whatever is left without English. The site is built twice, with no new library | `apps/web/src/i18n/` |
 | Debt has a ratchet | What is still written by hand is counted by a test, and the number can only go down | `apps/web/src/components/ui/blocos.test.ts` |
 | Nothing ships without tests | Publishing runs the tests before the build. If one fails, the site stays as it was | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) |
 
@@ -66,6 +67,7 @@ apps/web                                 Next.js 15, exported as a static site. 
   src/components/ui                      blocks: Pagina, Cartao, Botao, Etiqueta, KpiCard, StatusBadge
   src/lib/perspective.ts                 modules: the menu and the permissions of each profile
   src/lib/brand.ts, design/temas.json    product name and theme (colors, fonts, corners)
+  src/i18n, src/lib/rotulos.ts           languages: t(), the translation in en.json and the labels for data keys
   src/lib/api.ts, src/lib/mockData.ts    sample data
 packages/shared/src/regras               business rules, each with its test next to it
 apps/api                                 NestJS 11, local API on sample data. The published site does not use it.
@@ -93,7 +95,13 @@ npm run dev
 | Local API | http://localhost:3001 |
 | Swagger | http://localhost:3001/docs |
 
-On the entry screen, pick one of the six profiles. To switch later, use "Trocar perfil" in the header or at the bottom of the menu.
+On the entry screen, pick one of the six profiles. To switch later, use "Switch profile" ("Trocar perfil" in Portuguese) in the header or at the bottom of the menu.
+
+The site opens in Portuguese. To open it in English:
+
+```bash
+npm run dev:en --workspace=apps/web
+```
 
 To see the site with another identity, without editing code:
 
@@ -109,11 +117,12 @@ NEXT_PUBLIC_IDENTIDADE=grace npm run dev:web
 npm test
 ```
 
-The tests cover five things:
+The tests cover six things:
 
 - **The business rules** in `packages/shared/src/regras/`: investor-project matching, maturity and seals, tax-benefit estimate.
 - **Identity and design:** every theme has every token, the colors used on screen have reading contrast, the fonts are installed, and the product name is written only in `brand.ts`.
 - **The structure of the screens:** the menu and the access of each profile, the rule that every page belongs to a module, and the count of what is still written by hand.
+- **The languages of the screens:** every screen text goes through `t()` and has an English translation, or is on the list of what is the same in both languages; no technical key from the data is shown raw; and no screen writes the site root, which changes with the language.
 - **The documents in two languages:** README and roadmap keep the same sections in Portuguese and in English.
 - **The squad and the roadmap:** every role card exists and is complete, the generated roadmap is up to date with its source, every text has both languages, every grant call, event and market figure has a source and a checked-on date, and every screen the roadmap mentions exists.
 
@@ -135,11 +144,11 @@ If `npm test` fails, publishing stops before the build and the site stays as it 
 |---|---|
 | Live | Static site on GitHub Pages, on sample data |
 | Size | 37 pages, 21 features in the menu, 6 profiles |
-| Tests | 184, run before every publication |
+| Tests | 203, run before every publication |
 | Not there yet | Database, real login and a backend in production |
 | Awaiting professional review | The tax-incentive estimate. Rates and calculation bases must be reviewed by an accountant or a lawyer, with the legal source |
 | Open | Trademark search (INPI, Brazil) and domain search for the name SinergIA |
-| Known debt | 30 pages do not use the blocks yet; status colors and icons are still written by hand on part of the screens; the screens are in Portuguese only |
+| Known debt | 30 pages do not use the blocks yet; status colors and icons are still written by hand on part of the screens; the English of the screens was translated with AI and has not been reviewed by a person yet |
 
 ---
 
@@ -167,7 +176,7 @@ Wesley, founder
 
 ## Reference
 
-The reference tables (routes, what each profile sees, local API endpoints and the rules for using AI in the product) are kept in one place, the [Portuguese README](README.md#referência), because they describe screens and rules written in Portuguese.
+The reference tables (routes, what each profile sees, local API endpoints and the rules for using AI in the product) are kept in one place, the [Portuguese README](README.md#referência), because they describe routes and rules that are named in Portuguese.
 
 ---
 

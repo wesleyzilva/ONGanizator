@@ -27,6 +27,7 @@ import {
   User,
   type LucideIcon,
 } from 'lucide-react';
+import { t } from '../i18n';
 
 export interface NavItem {
   label: string;
@@ -41,12 +42,12 @@ export interface NavGroup {
 }
 
 export const PERSPECTIVE_LABELS: Record<Perspective, { title: string; subtitle: string; Icon: LucideIcon }> = {
-  adm:       { title: 'Administrador',       subtitle: 'Visão completa de governança e operação',                   Icon: Settings },
-  ong:       { title: 'ONG',                 subtitle: 'Projetos, selos, evidências e prestação de contas',         Icon: HeartHandshake },
-  investidor:{ title: 'Investidor',          subtitle: 'Decisão de aporte com clareza, risco e contrapartida',      Icon: HandCoins },
-  advogado:  { title: 'Advogado',            subtitle: 'Prospecção de financiadores, compliance e contratos',       Icon: Scale },
-  contador:  { title: 'Contador',            subtitle: 'Validação financeira, comprovantes e prestação de contas',  Icon: Calculator },
-  fundacao:  { title: 'Fundação / Instituto',subtitle: 'Grants, chamadas, avaliação de projetos e impacto social',  Icon: Landmark },
+  adm:       { title: t('Administrador'),       subtitle: t('Visão completa de governança e operação'),                   Icon: Settings },
+  ong:       { title: t('ONG'),              subtitle: t('Projetos, selos, evidências e prestação de contas'),         Icon: HeartHandshake },
+  investidor:{ title: t('Investidor'),          subtitle: t('Decisão de aporte com clareza, risco e contrapartida'),      Icon: HandCoins },
+  advogado:  { title: t('Advogado'),            subtitle: t('Prospecção de financiadores, compliance e contratos'),       Icon: Scale },
+  contador:  { title: t('Contador'),            subtitle: t('Validação financeira, comprovantes e prestação de contas'),  Icon: Calculator },
+  fundacao:  { title: t('Fundação / Instituto'),subtitle: t('Grants, chamadas, avaliação de projetos e impacto social'),  Icon: Landmark },
 };
 
 const TODOS: Perspective[] = ['adm', 'ong', 'investidor', 'advogado', 'contador', 'fundacao'];
@@ -68,32 +69,32 @@ export interface Modulo extends NavItem {
 // contador: contabilidade, projetos e monitoramento (sem prospecção).
 // fundacao: financiador institucional, com projetos, financiadores, marketplace e impacto.
 export const MODULOS: Modulo[] = [
-  { grupo: 'Principal', label: 'Dashboard', href: '/', Icon: LayoutDashboard, perfis: TODOS },
-  { grupo: 'Principal', label: 'Organizações', href: '/organizacoes', Icon: Building2, perfis: ['adm', 'ong', 'advogado', 'contador'] },
-  { grupo: 'Principal', label: 'Projetos', href: '/projetos', Icon: Sprout, perfis: TODOS },
-  { grupo: 'Principal', label: 'Financiadores', href: '/investidores', Icon: HandCoins, perfis: ['adm', 'investidor', 'advogado', 'fundacao'] },
+  { grupo: t('Principal'), label: t('Dashboard'), href: '/', Icon: LayoutDashboard, perfis: TODOS },
+  { grupo: t('Principal'), label: t('Organizações'), href: '/organizacoes', Icon: Building2, perfis: ['adm', 'ong', 'advogado', 'contador'] },
+  { grupo: t('Principal'), label: t('Projetos'), href: '/projetos', Icon: Sprout, perfis: TODOS },
+  { grupo: t('Principal'), label: t('Financiadores'), href: '/investidores', Icon: HandCoins, perfis: ['adm', 'investidor', 'advogado', 'fundacao'] },
 
-  { grupo: 'Captação', label: 'Prospecção', href: '/crm', Icon: Target, perfis: ['adm', 'advogado'] },
-  { grupo: 'Captação', label: 'Incentivos Fiscais', href: '/captacao', Icon: Landmark, perfis: ['adm', 'advogado', 'contador'] },
-  { grupo: 'Captação', label: 'Marketplace', href: '/marketplace', Icon: Store, perfis: ['adm', 'ong', 'investidor', 'fundacao'] },
-  { grupo: 'Captação', label: 'Crowdfunding', href: '/crowdfunding', Icon: Gift, perfis: ['adm', 'ong', 'investidor'] },
+  { grupo: t('Captação'), label: t('Prospecção'), href: '/crm', Icon: Target, perfis: ['adm', 'advogado'] },
+  { grupo: t('Captação'), label: t('Incentivos Fiscais'), href: '/captacao', Icon: Landmark, perfis: ['adm', 'advogado', 'contador'] },
+  { grupo: t('Captação'), label: t('Marketplace'), href: '/marketplace', Icon: Store, perfis: ['adm', 'ong', 'investidor', 'fundacao'] },
+  { grupo: t('Captação'), label: t('Crowdfunding'), href: '/crowdfunding', Icon: Gift, perfis: ['adm', 'ong', 'investidor'] },
 
-  { grupo: 'Governança', label: 'Diagnóstico', href: '/diagnostico', Icon: ClipboardCheck, perfis: ['adm', 'ong', 'fundacao'] },
-  { grupo: 'Governança', label: 'Risco', href: '/risco', Icon: ShieldAlert, perfis: ['adm', 'advogado'] },
-  { grupo: 'Governança', label: 'Contabilidade', href: '/contabilidade', Icon: Calculator, perfis: ['adm', 'contador'] },
+  { grupo: t('Governança'), label: t('Diagnóstico'), href: '/diagnostico', Icon: ClipboardCheck, perfis: ['adm', 'ong', 'fundacao'] },
+  { grupo: t('Governança'), label: t('Risco'), href: '/risco', Icon: ShieldAlert, perfis: ['adm', 'advogado'] },
+  { grupo: t('Governança'), label: t('Contabilidade'), href: '/contabilidade', Icon: Calculator, perfis: ['adm', 'contador'] },
 
-  { grupo: 'Impacto', label: 'Monitoramento', href: '/monitoramento', Icon: Activity, perfis: ['adm', 'ong', 'contador', 'fundacao'] },
-  { grupo: 'Impacto', label: 'Impacto & ESG', href: '/impacto', Icon: Leaf, perfis: ['adm', 'ong', 'investidor', 'fundacao'] },
-  { grupo: 'Impacto', label: 'Mentoria', href: '/mentoria', Icon: GraduationCap, perfis: ['adm', 'ong'] },
+  { grupo: t('Impacto'), label: t('Monitoramento'), href: '/monitoramento', Icon: Activity, perfis: ['adm', 'ong', 'contador', 'fundacao'] },
+  { grupo: t('Impacto'), label: t('Impacto & ESG'), href: '/impacto', Icon: Leaf, perfis: ['adm', 'ong', 'investidor', 'fundacao'] },
+  { grupo: t('Impacto'), label: t('Mentoria'), href: '/mentoria', Icon: GraduationCap, perfis: ['adm', 'ong'] },
 
-  { grupo: 'Institucional', label: 'Para Investidores', href: '/para-investidores', Icon: Megaphone, perfis: ['adm', 'investidor', 'fundacao'] },
-  { grupo: 'Institucional', label: 'Para Profissionais', href: '/para-profissionais', Icon: Briefcase, perfis: ['adm', 'advogado', 'contador'] },
+  { grupo: t('Institucional'), label: t('Para Investidores'), href: '/para-investidores', Icon: Megaphone, perfis: ['adm', 'investidor', 'fundacao'] },
+  { grupo: t('Institucional'), label: t('Para Profissionais'), href: '/para-profissionais', Icon: Briefcase, perfis: ['adm', 'advogado', 'contador'] },
 
-  { grupo: 'Configuração', label: 'Usuários / Perfil', href: '/perfil', Icon: User, perfis: ['adm'] },
-  { grupo: 'Configuração', label: 'Permissões', href: '/permissoes', Icon: KeyRound, perfis: ['adm'] },
-  { grupo: 'Configuração', label: 'White-label', href: '/configuracoes', Icon: Palette, perfis: ['adm'] },
-  { grupo: 'Configuração', label: 'Identidade visual', href: '/identidade', Icon: SwatchBook, perfis: ['adm'] },
-  { grupo: 'Configuração', label: 'Demo', href: '/demo', Icon: Clapperboard, perfis: ['adm'] },
+  { grupo: t('Configuração'), label: t('Usuários / Perfil'), href: '/perfil', Icon: User, perfis: ['adm'] },
+  { grupo: t('Configuração'), label: t('Permissões'), href: '/permissoes', Icon: KeyRound, perfis: ['adm'] },
+  { grupo: t('Configuração'), label: t('White-label'), href: '/configuracoes', Icon: Palette, perfis: ['adm'] },
+  { grupo: t('Configuração'), label: t('Identidade visual'), href: '/identidade', Icon: SwatchBook, perfis: ['adm'] },
+  { grupo: t('Configuração'), label: t('Demo'), href: '/demo', Icon: Clapperboard, perfis: ['adm'] },
 ];
 
 /** Rotas que existem e não entram no menu. A permissão segue a mesma regra dos módulos. */
@@ -120,7 +121,7 @@ export function getMenuGroupsForPerspective(perspective: Perspective): NavGroup[
 }
 
 /**
- * Diz se o perfil pode abrir o caminho (já sem o basePath /ONGanizator).
+ * Diz se o perfil pode abrir o caminho (já sem a raiz do site: use caminhoSemRaiz, de src/i18n).
  * Vale para subrotas: '/projetos/123' é permitido a quem tem '/projetos'.
  */
 export function isRouteAllowed(perspective: Perspective, pathname: string): boolean {

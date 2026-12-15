@@ -3,6 +3,10 @@
 // Este é o único arquivo onde o nome do produto é escrito. As telas importam MARCA
 // e nunca escrevem o nome à mão. As cores e fontes de cada tema ficam em
 // design/temas.json. Ver Arquitetura-Design.md.
+//
+// Os textos da identidade moram aqui nos dois idiomas: o português é a fonte e `en` é a tradução.
+
+import { IDIOMA, type Idioma } from '../i18n';
 
 /** Gênero gramatical do nome: decide "no/na", "ao/à", "pelo/pela". */
 export type Genero = 'm' | 'f';
@@ -24,6 +28,17 @@ export interface Identidade {
   /** Frase grande da tela de entrada. Curta: cabe em três linhas. */
   chamada: string;
   /** Parágrafo da tela de entrada: o que é o produto, em palavras de gente. */
+  apresentacao: string;
+  /** Os mesmos textos em inglês, para o site em inglês. Sem eles, o site em inglês mostra o português. */
+  en?: TextosDaIdentidade;
+}
+
+/** Os textos da identidade que mudam com o idioma. */
+export interface TextosDaIdentidade {
+  titulo: string;
+  descricao: string;
+  assinatura: string;
+  chamada: string;
   apresentacao: string;
 }
 
@@ -47,6 +62,14 @@ export const IDENTIDADES = {
     chamada: 'Impacto social com governança e transparência.',
     apresentacao:
       'O ONGanizator conecta organizações sociais, investidores e os profissionais que as apoiam, com projetos estruturados e prestação de contas auditável.',
+    en: {
+      titulo: 'ONGanizator — Social Impact Platform',
+      descricao: 'Governance, fundraising and monitoring for social impact projects',
+      assinatura: 'Operational navigation',
+      chamada: 'Social impact with governance and transparency.',
+      apresentacao:
+        'ONGanizator connects social organizations, investors and the professionals who support them, with structured projects and auditable accountability.',
+    },
   },
   sinergia: {
     nome: 'SinergIA',
@@ -60,6 +83,15 @@ export const IDENTIDADES = {
     chamada: 'Ninguém faz o bem sozinho.',
     apresentacao:
       'A SinergIA põe na mesma mesa as organizações sociais, quem investe nelas e os profissionais que as apoiam. Todos trabalham com as mesmas informações, do diagnóstico à prestação de contas.',
+    en: {
+      titulo: 'SinergIA — social impact made together',
+      descricao:
+        'Social organizations, the people who invest in them and the professionals who support them, working from the same information.',
+      assinatura: 'Made together',
+      chamada: 'No one does good alone.',
+      apresentacao:
+        'SinergIA brings to the same table social organizations, the people who invest in them and the professionals who support them. Everyone works from the same information, from diagnosis to accountability.',
+    },
   },
   grace: {
     nome: 'Grace',
@@ -73,6 +105,14 @@ export const IDENTIDADES = {
     chamada: 'Quem cuida dos outros merece ser bem cuidado.',
     apresentacao:
       'A Grace ajuda organizações sociais a se organizar, prestar contas e encontrar quem quer apoiar, com contadores e advogados por perto e tudo às claras para quem investe.',
+    en: {
+      titulo: 'Grace — good done with care and in the open',
+      descricao: 'A place for social organizations to get organized, be accountable and find those who want to support them.',
+      assinatura: 'Caring for those who care',
+      chamada: 'Those who care for others deserve to be well cared for.',
+      apresentacao:
+        'Grace helps social organizations get organized, be accountable and find those who want to support them, with accountants and lawyers close by and everything in the open for those who invest.',
+    },
   },
 } satisfies Record<string, Identidade>;
 
@@ -89,7 +129,23 @@ export const CARTA_DO_FOUNDER = {
   ],
   assinatura: 'Wesley',
   papel: 'founder',
+  en: {
+    paragrafos: [
+      'I am building this platform on my own, with AI as my team.',
+      'I believe the same technology that worries so many people today can give time back to those who care for others, and open up dignified work for the professionals who want to serve these organizations. No one needs to be left behind.',
+    ],
+    papel: 'founder',
+  },
 };
+
+/** A apresentação do founder no idioma pedido. */
+export function cartaDoFounder(idioma: Idioma = 'pt') {
+  const { en, ...pt } = CARTA_DO_FOUNDER;
+  return idioma === 'en' ? { ...pt, ...en } : pt;
+}
+
+/** A apresentação do founder neste build. É isto que a tela de entrada importa. */
+export const CARTA = cartaDoFounder(IDIOMA);
 
 /** Identidade do build. Trocar o nome do produto é mudar esta linha. */
 export const IDENTIDADE_PADRAO: IdIdentidade = 'sinergia';
@@ -108,7 +164,11 @@ export function resolverIdentidade(pedido: string | undefined): IdIdentidade {
   return id as IdIdentidade;
 }
 
-/** Identidade pronta para as telas: o nome e o nome já combinado com artigo e preposição. */
+/**
+ * Identidade pronta para as telas: os textos no idioma do build, o nome e o nome já combinado
+ * com artigo e preposição. Em inglês não há artigo: todas as formas são só o nome, e a frase
+ * em inglês leva a própria preposição ("Welcome to {0}").
+ */
 export interface Marca extends Identidade {
   /** "o ONGanizator" · "a Grace" */
   oNome: string;
@@ -124,9 +184,12 @@ export interface Marca extends Identidade {
   doNome: string;
 }
 
-export function montarMarca(identidade: Identidade): Marca {
+export function montarMarca(identidade: Identidade, idioma: Idioma = 'pt'): Marca {
   const f = identidade.genero === 'f';
   const { nome } = identidade;
+  if (idioma === 'en') {
+    return { ...identidade, ...identidade.en, oNome: nome, ONome: nome, noNome: nome, aoNome: nome, peloNome: nome, doNome: nome };
+  }
   return {
     ...identidade,
     oNome: `${f ? 'a' : 'o'} ${nome}`,
@@ -139,4 +202,4 @@ export function montarMarca(identidade: Identidade): Marca {
 }
 
 /** A marca em uso neste build. É isto que as telas importam. */
-export const MARCA: Marca = montarMarca(IDENTIDADES[resolverIdentidade(process.env.NEXT_PUBLIC_IDENTIDADE)]);
+export const MARCA: Marca = montarMarca(IDENTIDADES[resolverIdentidade(process.env.NEXT_PUBLIC_IDENTIDADE)], IDIOMA);
